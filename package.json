@@ -7,8 +7,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "prebuild": "node scripts/generate-sketches.mjs",
-    "predev": "node scripts/generate-sketches.mjs",
+    "prebuild": "node scripts/generate-sketches.mjs && node scripts/generate-og.mjs",
+    "predev": "node scripts/generate-sketches.mjs && node scripts/generate-og.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
@@ -17,6 +17,7 @@
     "@astrojs/tailwind": "^5.1.0",
     "astro": "^4.16.0",
     "motion": "^10.18.0",
+    "sharp": "^0.35.1",
     "tailwindcss": "^3.4.0"
   },
   "devDependencies": {

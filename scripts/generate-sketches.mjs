@@ -12,7 +12,7 @@ if (!existsSync(OUT_DIR)) {
 
 const generator = rough.generator({
   options: {
-    roughness: 2.5,
+    roughness: 1.5,
     stroke: '#1A1A18',
     strokeWidth: 1.5,
     fill: 'none',
@@ -21,33 +21,42 @@ const generator = rough.generator({
 
 const sketches = [
   {
+    // Corner bracket marks — technical drawing style, top-left + bottom-right
     name: 'hero-decoration',
-    width: 200,
-    height: 80,
+    width: 280,
+    height: 100,
     generate: () => [
-      generator.rectangle(5, 5, 190, 70, { seed: 1 }),
-      generator.rectangle(15, 15, 170, 50, { seed: 2 }),
+      // top-left corner bracket
+      generator.line(8, 30, 8, 8, { seed: 10, roughness: 1.2, strokeWidth: 1.8 }),
+      generator.line(8, 8, 38, 8, { seed: 11, roughness: 1.2, strokeWidth: 1.8 }),
+      // bottom-right corner bracket
+      generator.line(242, 92, 272, 92, { seed: 12, roughness: 1.2, strokeWidth: 1.8 }),
+      generator.line(272, 92, 272, 62, { seed: 13, roughness: 1.2, strokeWidth: 1.8 }),
+      // subtle diagonal accent line
+      generator.line(60, 85, 160, 85, { seed: 14, roughness: 2.0, strokeWidth: 1.0 }),
     ],
   },
   {
+    // Single expressive underline — one confident stroke
     name: 'skills-underline',
-    width: 300,
-    height: 20,
+    width: 320,
+    height: 18,
     generate: () => [
-      generator.line(0, 10, 300, 5, { seed: 3 }),
-      generator.line(0, 10, 300, 10, { seed: 4 }),
-      generator.line(0, 5, 300, 15, { seed: 5 }),
+      generator.line(0, 12, 320, 9, { seed: 20, roughness: 1.8, strokeWidth: 1.6 }),
     ],
   },
   {
+    // Mountain silhouette — references landscape photography hobby
     name: 'about-decoration',
-    width: 80,
-    height: 80,
+    width: 160,
+    height: 70,
     generate: () => [
-      generator.circle(40, 40, 35, { seed: 6 }),
-      generator.circle(25, 25, 10, { seed: 7 }),
-      generator.circle(55, 55, 8, { seed: 8 }),
-      generator.circle(30, 55, 6, { seed: 9 }),
+      // main peak
+      generator.linearPath([[10, 65], [60, 15], [95, 42], [130, 8], [155, 65]], {
+        seed: 30, roughness: 1.4, strokeWidth: 1.6,
+      }),
+      // horizon base line
+      generator.line(5, 65, 155, 65, { seed: 31, roughness: 1.0, strokeWidth: 1.0 }),
     ],
   },
 ];
