@@ -1,0 +1,57 @@
+---
+import type { Lang } from '../../i18n/utils';
+
+interface Props {
+  currentLang: Lang;
+  currentPath: string;
+}
+
+const { currentLang, currentPath } = Astro.props;
+
+const otherLang = currentLang === 'es' ? 'en' : 'es';
+const otherPath =
+  currentLang === 'es'
+    ? currentPath.replace(/^\/$/, '/').replace(/\/$/, '') + '/en/'
+    : currentPath.replace(/\/en\/?$/, '/');
+
+const isHomeEs = !currentPath || currentPath === '/' || currentPath === '';
+const isHomeEn = currentPath === '/en/' || currentPath === '/en';
+
+let linkEs = '/';
+let linkEn = '/en/';
+
+if (!isHomeEs && !isHomeEn) {
+  linkEs = currentPath.replace(/\/en\//, '/');
+  linkEn = currentPath.replace(/^\/(?!en\/)/, '/en/');
+}
+---
+
+<nav class="flex items-center gap-1 text-sm font-medium" aria-label="Language selector">
+  <a
+    href={linkEs}
+    class:list={[
+      'px-1 py-0.5 transition-colors duration-200',
+      currentLang === 'es'
+        ? 'text-accent border-b-2 border-accent'
+        : 'text-slate hover:text-ink',
+    ]}
+    aria-current={currentLang === 'es' ? 'page' : undefined}
+    hreflang="es"
+  >
+    ES
+  </a>
+  <span class="text-slate select-none">|</span>
+  <a
+    href={linkEn}
+    class:list={[
+      'px-1 py-0.5 transition-colors duration-200',
+      currentLang === 'en'
+        ? 'text-accent border-b-2 border-accent'
+        : 'text-slate hover:text-ink',
+    ]}
+    aria-current={currentLang === 'en' ? 'page' : undefined}
+    hreflang="en"
+  >
+    EN
+  </a>
+</nav>
