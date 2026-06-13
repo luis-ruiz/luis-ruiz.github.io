@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import type { Lang } from '../../i18n/utils';
 import SketchSVG from '../sketch/SketchSVG.astro';
 import LanguageToggle from '../ui/LanguageToggle.astro';
+import heroBg from '../../assets/hero-bg.webp';
 
 interface Props {
   t: ReturnType<typeof import('../../i18n/utils').useTranslations>;
@@ -10,24 +12,23 @@ interface Props {
 
 const { t, lang } = Astro.props;
 const currentPath = lang === 'es' ? '/' : '/en/';
-
-const socialLinks = [
-  {
-    href: 'https://linkedin.com/in/luis-ruiz',
-    label: t.footer.linkedin,
-    icon: 'linkedin',
-  },
-  {
-    href: 'https://github.com/luis-ruiz',
-    label: t.footer.github,
-    icon: 'github',
-  },
-];
 ---
 
 <section
   class="min-h-screen flex flex-col items-center justify-center relative px-6 py-24 overflow-hidden"
 >
+  <!-- Hero background image -->
+  <div class="absolute inset-0 z-0">
+    <Image
+      src={heroBg}
+      alt=""
+      class="w-full h-full object-cover object-center"
+      loading="eager"
+      aria-hidden="true"
+    />
+    <!-- Subtle overlay to ensure text readability -->
+    <div class="absolute inset-0 bg-background/60"></div>
+  </div>
   <!-- Language Toggle -->
   <div class="absolute top-6 right-6 z-20">
     <LanguageToggle currentLang={lang} currentPath={currentPath} />
