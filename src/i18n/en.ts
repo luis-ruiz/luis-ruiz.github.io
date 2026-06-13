@@ -1,0 +1,42 @@
+export const en = {
+  meta: {
+    title: 'Luis Ruiz — Software Development Manager & IT Enthusiast',
+    description:
+      '+25 years building technology for education. AI, autonomous agent teams, and systems that actually matter.',
+  },
+  nav: {
+    skills: 'Skills',
+    photography: 'Photography',
+    about: 'About',
+  },
+  hero: {
+    name: 'Luis Ruiz',
+    title: 'Software Development Manager & IT Enthusiast',
+    passion:
+      '+25 years building technology for education. Now at the intersection of AI, autonomous agent teams, and systems that actually matter.',
+    cta: 'View skills',
+  },
+  skills: {
+    narrative:
+      "At the intersection of artificial intelligence, autonomous agent teams, and educational technology. I build systems that don't just work — they transform how we learn and teach.",
+    categories: {
+      frontend: 'Frontend',
+      backend: 'Backend',
+      cloud: 'Cloud & Data',
+      ai: 'AI & ML',
+    },
+  },
+  photography: {
+    title: 'Photography',
+    intro:
+      'Capturing moments that tell stories. Black and white photography lets me focus on what matters: light, form, and emotion.',
+  },
+  about: {
+    title: 'About',
+    body: "Over 25 years in technology, always close to education. I've led development teams, designed architectures, and built platforms that impact millions of students. Today I explore the intersection of artificial intelligence and autonomous agent teams — because I believe the future of software lies in systems that think, collaborate, and evolve.",
+  },
+  footer: {
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+  },
+};
