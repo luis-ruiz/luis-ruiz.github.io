@@ -1,0 +1,37 @@
+---
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  svgPath: string;
+  animateDraw?: boolean;
+  class?: string;
+}
+
+const { svgPath, animateDraw = true, class: className = '' } = Astro.props;
+
+const fullPath = join(process.cwd(), svgPath);
+const svgContent = existsSync(fullPath)
+  ? readFileSync(fullPath, 'utf-8')
+  : `<!-- Sketch not found: ${svgPath} -->`;
+---
+
+<div
+  class:list={['sketch-container', className, { 'sketch-draw': animateDraw }]}
+>
+  <Fragment set:html={svgContent} />
+</div>
+
+{animateDraw && (
+  <script>
+    import { inView } from 'motion';
+
+    const container = document.currentScript?.previousElementSibling;
+    if (container) {
+      inView(container, () => {
+        container.classList.add('is-visible');
+        return () => {};
+      });
+    }
+  </script>
+)}
