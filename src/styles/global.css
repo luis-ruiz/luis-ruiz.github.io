@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #FAFAF8;
+  --color-ink: #1A1A18;
+  --color-slate: #64748B;
+  --color-accent: #2B3A52;
+
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --sketch-draw-duration: 0.8s;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-ink font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes draw-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sketch-draw svg path,
+.sketch-draw svg circle,
+.sketch-draw svg line,
+.sketch-draw svg rect {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+}
+
+.sketch-draw.is-visible svg path,
+.sketch-draw.is-visible svg circle,
+.sketch-draw.is-visible svg line,
+.sketch-draw.is-visible svg rect {
+  animation: draw-in var(--sketch-draw-duration) ease-out forwards;
+}
