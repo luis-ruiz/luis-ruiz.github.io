@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# astro
+.astro/
+
 # generated sketches (built at prebuild time)
 src/assets/sketches/
 

@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config'
 import tailwind from '@astrojs/tailwind'
-import sitemap from '@astrojs/sitemap'
+
+// sitemap re-enabled in PR2 when pages exist
+// import sitemap from '@astrojs/sitemap'
 
 export default defineConfig({
   site: 'https://lruiz.mx',
   output: 'static',
-  integrations: [tailwind(), sitemap()],
+  integrations: [tailwind()],
 })
