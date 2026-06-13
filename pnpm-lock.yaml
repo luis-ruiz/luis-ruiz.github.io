@@ -4,13 +4,18 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@astrojs/sitemap@3.7.3':
+    hash: a411b42b11a76cb15f4ebf5d7775a7ffbf29d15c5f278ed5d206f8064c9d9699
+    path: patches/@astrojs__sitemap@3.7.3.patch
+
 importers:
 
   .:
     dependencies:
       '@astrojs/sitemap':
-        specifier: ^3.2.0
-        version: 3.7.3
+        specifier: ^3.7.3
+        version: 3.7.3(patch_hash=a411b42b11a76cb15f4ebf5d7775a7ffbf29d15c5f278ed5d206f8064c9d9699)
       '@astrojs/tailwind':
         specifier: ^5.1.0
         version: 5.1.5(astro@4.16.19(@types/node@24.13.2)(rollup@4.61.1)(typescript@5.9.3))(tailwindcss@3.4.19(tsx@4.22.4)(yaml@2.9.0))
@@ -2574,7 +2579,7 @@ snapshots:
     dependencies:
       prismjs: 1.30.0
 
-  '@astrojs/sitemap@3.7.3':
+  '@astrojs/sitemap@3.7.3(patch_hash=a411b42b11a76cb15f4ebf5d7775a7ffbf29d15c5f278ed5d206f8064c9d9699)':
     dependencies:
       sitemap: 9.0.1
       stream-replace-string: 2.0.0

@@ -13,7 +13,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.2.0",
+    "@astrojs/sitemap": "^3.7.3",
     "@astrojs/tailwind": "^5.1.0",
     "astro": "^4.16.0",
     "motion": "^10.18.0",
@@ -30,6 +30,9 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "patchedDependencies": {
+      "@astrojs/sitemap@3.7.3": "patches/@astrojs__sitemap@3.7.3.patch"
+    }
   }
 }
