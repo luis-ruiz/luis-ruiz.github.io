@@ -4,6 +4,8 @@ import type { Lang } from '../../i18n/utils';
 import SketchSVG from '../sketch/SketchSVG.astro';
 import LanguageToggle from '../ui/LanguageToggle.astro';
 import heroBg from '../../assets/hero-bg.webp';
+import avatar from '../../assets/avatar.webp';
+import logo from '../../assets/logo.webp';
 
 interface Props {
   t: ReturnType<typeof import('../../i18n/utils').useTranslations>;
@@ -45,6 +47,31 @@ const currentPath = lang === 'es' ? '/' : '/en/';
 
   <!-- Hero Content -->
   <div class="text-center relative z-10 max-w-3xl" data-hero-content>
+
+    <!-- Logo -->
+    <div class="flex justify-center mb-8" data-hero-animate>
+      <Image
+        src={logo}
+        alt="Luis Ruiz logo"
+        width={80}
+        height={80}
+        class="w-16 h-16 md:w-20 md:h-20 object-contain"
+        loading="eager"
+      />
+    </div>
+
+    <!-- Avatar -->
+    <div class="flex justify-center mb-6" data-hero-animate>
+      <Image
+        src={avatar}
+        alt="Luis Ruiz"
+        width={120}
+        height={120}
+        class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover grayscale contrast-[1.05] ring-2 ring-accent/20"
+        loading="eager"
+      />
+    </div>
+
     <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-ink mb-6 leading-[1.1]">
       <span class="block" data-hero-animate>{t.hero.name}</span>
     </h1>
