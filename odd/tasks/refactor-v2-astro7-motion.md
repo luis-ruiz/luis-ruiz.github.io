@@ -35,7 +35,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 | T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | `f59d88c` + `d16775a`, vendor sacado del índice en `e6ea747` ✅ |
 | T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | inline | `ce0b44f` + `61d64b5` ✅ |
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | worker | `?` ✅ |
-| T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | inline | — |
+| T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | worker | `c2b99ab` ✅ |
 | T5 | F3 | Sistema visual v2: tokens en `@theme`, escala tipográfica, piel nueva | S5 | worker | — |
 | T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | — |
 | T7 | F6 | Gates de `taste-skill` + `web-features` en verificación local/CI | S9 | inline | — |
@@ -82,3 +82,7 @@ L8 (corrección de S2): el árbol vendorizado ya **no se versiona**: `.agents/` 
 L9 (T3 cerrado, con corrección del padre): `<Picture>` con AVIF+WebP, `widths`/`sizes` derivados del grid real (1 col < 768px, 3 cols con dos celdas de span 2) y `fallbackFormat="webp"` — sin eso Astro cae a PNG. 27 `srcset` en `dist/index.html` (antes 0). Fuentes: Google Fonts eliminado (`grep fonts.googleapis.com` = 0), Lora 400/600 + Inter 400/500 por `@fontsource`, 3 preloads de pesos above-the-fold.
 **Corrección del padre:** el worker cumplió el presupuesto original bajando WebP a `q41`. Medido: a 660w, `q41` = 41,2 KB y `q65` = 55,8 KB. Como la fotografía B/N es firma del sitio, se subió a `q65` y se revisó S6: archivo máximo 99 KB, 24 variantes 1,07 MB, visita típica ~350 KB contra los ~2 MB anteriores. Tests: 5 Vitest + 9 Playwright en verde.
 Hallazgo colateral del worker: el CSS de 22,5 KB medido en T2 no era reproducible desde fuente limpia — 18,5 KB reales; el resto era detección de clases de Tailwind 4 sobre artefactos no ignorados en el árbol de trabajo.
+
+L10 (T4 cerrado, con corrección del padre): un `@graph` por ruta con `Person` (`@id` lruiz.mx#luis-ruiz) y `CreativeWork` para la fotografía, construido desde `src/i18n` — `/en/` no emite español. Se eligió `CreativeWork` y no `ImageGallery` (que es un subtipo de `WebPage`, no una obra). `llms.txt` con las dos rutas; `llms-full.txt` omitido a propósito. Skip-link traducido con clave `a11y` agregada a ambos idiomas para no romper el test de paridad.
+**Corrección del padre:** el `<footer>` había quedado dentro de `<main>`, lo que lo saca como landmark de página. `BaseLayout` ahora lo renderiza por slot con nombre después de `main` y las dos páginas pasan `FooterLinks` por ese slot. Verificado en el HTML emitido: skip-link antes de `main`, footer después de `</main>`, ld+json parsea en ambas rutas.
+Forma de publicación pendiente de decisión: la rama acumula 578 líneas autoradas en 13 commits, por encima del slice de ~400. Opciones al publicar: un PR por task (chained) o un PR único con commits por task.
