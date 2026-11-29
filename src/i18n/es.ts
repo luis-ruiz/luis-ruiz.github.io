@@ -39,4 +39,7 @@ export const es = {
     linkedin: 'LinkedIn',
     github: 'GitHub',
   },
+  a11y: {
+    skipToContent: 'Saltar al contenido',
+  },
 };
