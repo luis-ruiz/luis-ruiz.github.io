@@ -19,7 +19,8 @@ S4. **Dinamismo = movimiento y transiciones.** View Transitions nativas y scroll
 S5. **Identidad con el contenido como ancla.** Rediseño libre de piel, con el contenido como ancla: 25 años en tecnología educativa, IA y equipos de agentes, fotografía. Se preservan como firmas reconocibles la fotografía en blanco y negro y el trazo dibujado a mano generado con `rough.js`; cualquier decisión visual se justifica contra ese ancla y contra «sin perder la esencia del sitio actual».
    Origen: «Rediseño libre, contenido como ancla».
 
-S6. **Performance medible.** Toda imagen de contenido emite `srcset`/`sizes` (hoy `grep srcset dist/index.html` = 0). Ningún asset individual supera 200 KB y el grid de 6 fotos suma menos de 600 KB (hoy 350–370 KB por foto, ~2 MB). Las tipografías dejan de cargarse desde `fonts.googleapis.com`.
+S6. **Performance medible.** Toda imagen de contenido emite `srcset`/`sizes` (hoy `grep srcset dist/index.html` = 0). Ningún asset emitido supera 200 KB y una visita descarga una sola variante por foto. Las tipografías dejan de cargarse desde `fonts.googleapis.com`.
+   Presupuesto revisado en T3 con medición: el objetivo original de «grid < 600 KB» se cumplía solo bajando la calidad WebP a `q41` (41 KB a 660w contra 56 KB en `q65`), y la fotografía B/N es la firma del sitio. Se fija `q65`: el archivo más grande emitido es 99 KB, las 24 variantes del grid suman 1,07 MB y la visita típica baja ~350 KB. Presupuesto anterior: ~2 MB en 6 archivos.
 
 S7. **Agentes y buscadores.** El sitio publica `llms.txt` y JSON-LD (`Person`, `CreativeWork`) además de lo que ya tiene (canonical, hreflang, OG, sitemap).
 
@@ -33,7 +34,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 |---|---|---|---|---|---|
 | T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | `f59d88c` + `d16775a`, vendor sacado del índice en `e6ea747` ✅ |
 | T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | inline | `ce0b44f` + `61d64b5` ✅ |
-| T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | inline | — |
+| T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | worker | `?` ✅ |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | inline | — |
 | T5 | F3 | Sistema visual v2: tokens en `@theme`, escala tipográfica, piel nueva | S5 | worker | — |
 | T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | — |
@@ -77,3 +78,7 @@ Hallazgo de Astro 7: `astro dev` y `astro preview` corren como **daemons desacop
 Verificado: build (2 páginas + sitemap), 5 tests Vitest, 9 smoke Playwright, tokens y fuentes presentes en el CSS emitido. CSS pasó de 12.6 KB a 22.5 KB (Tailwind 4 emite más base); revisar en T3.
 
 L8 (corrección de S2): el árbol vendorizado ya **no se versiona**: `.agents/` está en `.gitignore` y los 2.461 archivos de terceros salieron del índice con `git rm -r --cached` (la copia de trabajo queda intacta, el piloto sigue funcionando). Solo se mantiene trackeado `.agents/skills/PROVENANCE.md` con `git add -f`, que documenta fuentes, commits, licencias, desvíos y los pasos de reinstalación. Efecto medido: el diff de la rama contra `origin/main` pasó de 62.8k a **326 líneas autoradas** (9 commits), dentro del slice revisable de ~400.
+
+L9 (T3 cerrado, con corrección del padre): `<Picture>` con AVIF+WebP, `widths`/`sizes` derivados del grid real (1 col < 768px, 3 cols con dos celdas de span 2) y `fallbackFormat="webp"` — sin eso Astro cae a PNG. 27 `srcset` en `dist/index.html` (antes 0). Fuentes: Google Fonts eliminado (`grep fonts.googleapis.com` = 0), Lora 400/600 + Inter 400/500 por `@fontsource`, 3 preloads de pesos above-the-fold.
+**Corrección del padre:** el worker cumplió el presupuesto original bajando WebP a `q41`. Medido: a 660w, `q41` = 41,2 KB y `q65` = 55,8 KB. Como la fotografía B/N es firma del sitio, se subió a `q65` y se revisó S6: archivo máximo 99 KB, 24 variantes 1,07 MB, visita típica ~350 KB contra los ~2 MB anteriores. Tests: 5 Vitest + 9 Playwright en verde.
+Hallazgo colateral del worker: el CSS de 22,5 KB medido en T2 no era reproducible desde fuente limpia — 18,5 KB reales; el resto era detección de clases de Tailwind 4 sobre artefactos no ignorados en el árbol de trabajo.
