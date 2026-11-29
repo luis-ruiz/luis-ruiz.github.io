@@ -31,7 +31,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 
 | ID | Fase | Qué | Specs | Ruta | Commit |
 |---|---|---|---|---|---|
-| T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | `f59d88c` + `d16775a` ✅ |
+| T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | `f59d88c` + `d16775a`, vendor sacado del índice en `e6ea747` ✅ |
 | T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | inline | `ce0b44f` + `61d64b5` ✅ |
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | inline | — |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | inline | — |
@@ -75,3 +75,5 @@ L6 (prerrequisito detectado para T2): el `pnpm` local es 12.23.0 y rechaza el ca
 L7 (T2 cerrado): Astro 4.16 → 5 (`ce0b44f`) → 7.4.13 + Tailwind 4.3.5 por `@tailwindcss/vite` + Motion 14.14 (`61d64b5`). El patch local de `@astrojs/sitemap` se eliminó: con sitemap 3.7.6 el build genera `sitemap-index.xml` y `sitemap-0.xml` sin él. Node quedó en **24.22.2**, no 22.22.0: Astro 7 exige `>= 22.23.4`. `tailwind.config.mjs` desapareció; los tokens viven en `@theme` dentro de `global.css`.
 Hallazgo de Astro 7: `astro dev` y `astro preview` corren como **daemons desacoplados**, lo que rompe el `webServer` de Playwright. Los smoke tests ahora sirven `dist/` con `scripts/serve-dist.mjs` en primer plano y se restringen a `*.spec.ts` (antes Playwright intentaba ejecutar el suite de Vitest).
 Verificado: build (2 páginas + sitemap), 5 tests Vitest, 9 smoke Playwright, tokens y fuentes presentes en el CSS emitido. CSS pasó de 12.6 KB a 22.5 KB (Tailwind 4 emite más base); revisar en T3.
+
+L8 (corrección de S2): el árbol vendorizado ya **no se versiona**: `.agents/` está en `.gitignore` y los 2.461 archivos de terceros salieron del índice con `git rm -r --cached` (la copia de trabajo queda intacta, el piloto sigue funcionando). Solo se mantiene trackeado `.agents/skills/PROVENANCE.md` con `git add -f`, que documenta fuentes, commits, licencias, desvíos y los pasos de reinstalación. Efecto medido: el diff de la rama contra `origin/main` pasó de 62.8k a **326 líneas autoradas** (9 commits), dentro del slice revisable de ~400.
