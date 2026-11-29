@@ -5,6 +5,7 @@ export const en = {
       '+25 years building technology for education. AI, autonomous agent teams, and systems that actually matter.',
   },
   nav: {
+    label: 'Sections',
     skills: 'Skills',
     photography: 'Photography',
     about: 'About',
@@ -17,6 +18,8 @@ export const en = {
     cta: 'View skills',
   },
   skills: {
+    title: 'Skills',
+    intro: 'Frontend, backend, cloud and data, and artificial intelligence.',
     narrative:
       "At the intersection of artificial intelligence, autonomous agent teams, and educational technology. I build systems that don't just work — they transform how we learn and teach.",
     categories: {

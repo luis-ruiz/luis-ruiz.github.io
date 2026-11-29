@@ -13,6 +13,28 @@
 
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
+
+  /*
+   * Editorial type scale (design/v2-directions/01-editorial-press.html).
+   * Fluid sizes as rem clamps — min/max ≤ 2.5× apart so browser zoom keeps
+   * working (WCAG 1.4.4). Modifiers carry the artboard's line-height and
+   * letter-spacing so every use gets the same rhythm.
+   */
+  --text-display: clamp(3rem, 8.4vw, 7.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.015em;
+
+  --text-heading: clamp(1.875rem, 3vw, 2.25rem);
+  --text-heading--line-height: 1.2;
+
+  --text-narrative: clamp(1.125rem, 1.4vw, 1.25rem);
+  --text-narrative--line-height: 1.65;
+
+  --text-lede: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --text-lede--line-height: 1.7;
+
+  --text-category: 1.375rem;
+  --text-category--line-height: 1.3;
 }
 
 :root {
@@ -22,6 +44,7 @@
 @layer base {
   body {
     @apply bg-background text-ink font-sans;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -33,6 +56,13 @@
   h5,
   h6 {
     @apply font-serif;
+    /* Short text blocks wrap evenly; progressive enhancement, ignored where unsupported. */
+    text-wrap: balance;
+  }
+
+  p {
+    /* Long-form body text avoids orphaned last words. */
+    text-wrap: pretty;
   }
 }
 
@@ -41,9 +71,22 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* The dealt entrance collapses to its settled state. */
+  .sketch-draw.is-visible svg path,
+  .sketch-draw.is-visible svg circle,
+  .sketch-draw.is-visible svg line,
+  .sketch-draw.is-visible svg rect {
+    stroke-dashoffset: 0;
+  }
+
+  .plate-reveal {
+    clip-path: none;
   }
 }
 
@@ -71,6 +114,62 @@
   transform: translate(-50%, 0);
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/*
+ * Hand-drawn strokes scale with their container (the editorial underline
+ * narrows on small screens); intrinsic size keeps every other sketch as-is.
+ */
+.sketch-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+ * Editorial entrance: the single dealt moment of the page. The hero
+ * assembles once on load — type rises, the avatar plate unmasks, strokes
+ * draw — never by opacity fade (design/v2-directions/01-editorial-press.html,
+ * .rise / .plate unmask). Scroll-revealed blocks use revelado, not fades.
+ */
+@keyframes rise-in {
+  from {
+    transform: translateY(0.45em);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.rise-d1 {
+  animation-delay: 0.05s;
+}
+
+.rise-d2 {
+  animation-delay: 0.18s;
+}
+
+.rise-d3 {
+  animation-delay: 0.34s;
+}
+
+@keyframes plate-unmask {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.plate-reveal {
+  clip-path: inset(0 0 100% 0);
+  animation: plate-unmask 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.25s both;
+}
+
+/* The hero underline draws once the name has risen into place. */
+.sketch-draw.hero-underline.is-visible svg path {
+  animation-delay: 0.4s;
 }
 
 @keyframes draw-in {

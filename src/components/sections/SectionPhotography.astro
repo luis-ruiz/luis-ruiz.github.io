@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import SketchSVG from '../sketch/SketchSVG.astro';
 import photo1 from '../../assets/photos/landscape-01.webp';
 import photo2 from '../../assets/photos/landscape-02.webp';
 import photo3 from '../../assets/photos/landscape-03.webp';
@@ -49,33 +50,26 @@ const photos = [
   { src: photo6, alt: 'Landscape 6', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
 ];
 ---
----
 
-<section id="photography" class="py-24 md:py-32 px-6 bg-background">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-16">
-      <h2 class="font-serif text-3xl md:text-4xl text-ink mb-4">
-        {t.photography.title}
-      </h2>
-      <p class="font-sans text-base md:text-lg text-slate max-w-lg mx-auto">
-        {t.photography.intro}
-      </p>
+<!--
+  Parrilla fotográfica (design/v2-directions/01-editorial-press.html): the
+  production grid geometry on the paper margins — same columns, spans and
+  aspect crops as before. Photographs live on the page; no scroll fade.
+-->
+<section id="photography" class="bg-background px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div
+      class="mb-10 grid gap-4 md:mb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-baseline md:gap-16"
+    >
+      <h2 class="text-heading text-ink">{t.photography.title}</h2>
+      <p class="max-w-[34em] text-base text-slate">{t.photography.intro}</p>
     </div>
 
     <!-- Asymmetric photo grid -->
-    <div
-      class="grid grid-cols-1 md:grid-cols-3 auto-rows-[200px] gap-4"
-      data-photo-grid
-    >
+    <div class="grid auto-rows-[200px] grid-cols-1 gap-4 md:grid-cols-3">
       {
         photos.map((photo) => (
-          <div
-            class:list={[
-              'photo-item relative overflow-hidden',
-              photo.colSpan,
-            ]}
-            data-photo-item
-          >
+          <div class:list={['photo-item relative overflow-hidden', photo.colSpan]}>
             <Picture
               src={photo.src}
               alt={photo.alt}
@@ -87,51 +81,22 @@ const photos = [
               height={photo.height}
               fit="cover"
               quality={65}
-              class="w-full h-full object-cover grayscale contrast-[1.1] hover:grayscale-0 transition-all duration-500"
+              decoding="sync"
+              class="h-full w-full object-cover grayscale contrast-[1.1] transition-all duration-500 hover:scale-[1.03] hover:grayscale-0"
               loading="lazy"
             />
           </div>
         ))
       }
     </div>
+
+    <!-- Closing mountain stroke, as on the artboard -->
+    <div class="mt-18 flex justify-center opacity-90" aria-hidden="true">
+      <SketchSVG
+        svgPath="src/assets/sketches/about-decoration.svg"
+        animateDraw={false}
+        class="w-40"
+      />
+    </div>
   </div>
 </section>
-
-<script>
-  import { inView, animate, stagger } from 'motion';
-
-  const grid = document.querySelector('[data-photo-grid]');
-  if (grid) {
-    const items = grid.querySelectorAll('[data-photo-item]');
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (reducedMotion) {
-      // Show everything immediately
-      items.forEach((el) => {
-        (el as HTMLElement).style.opacity = '1';
-      });
-    } else {
-      // Start invisible, reveal on scroll
-      items.forEach((el) => {
-        (el as HTMLElement).style.opacity = '0';
-      });
-
-      inView(grid, () => {
-        if (items.length) {
-          animate(
-            items,
-            { opacity: [0, 1], y: [24, 0] },
-            {
-              delay: stagger(0.1),
-              duration: 0.5,
-              easing: [0.25, 0.1, 0.25, 1],
-            },
-          );
-        }
-        return () => {};
-      });
-    }
-  }
-</script>

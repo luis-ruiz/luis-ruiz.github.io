@@ -5,6 +5,7 @@ export const es = {
       '+25 años construyendo tecnología para la educación. IA, equipos autónomos de agentes y sistemas que realmente importan.',
   },
   nav: {
+    label: 'Secciones',
     skills: 'Habilidades',
     photography: 'Fotografía',
     about: 'Sobre mí',
@@ -17,6 +18,8 @@ export const es = {
     cta: 'Ver habilidades',
   },
   skills: {
+    title: 'Habilidades',
+    intro: 'Frontend, backend, cloud y datos, e inteligencia artificial.',
     narrative:
       'En la intersección entre la inteligencia artificial, los equipos autónomos de agentes y la tecnología educativa. Construyo sistemas que no solo funcionan — transforman cómo aprendemos y enseñamos.',
     categories: {
