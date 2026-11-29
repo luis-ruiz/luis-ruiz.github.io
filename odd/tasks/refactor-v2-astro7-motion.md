@@ -36,7 +36,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 | T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | inline | `ce0b44f` + `61d64b5` ✅ |
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | worker | `?` ✅ |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | worker | `c2b99ab` ✅ |
-| T5 | F3 | Sistema visual v2 + tres direcciones | S5 | worker | `?` (direcciones en `design/v2-directions/`) |
+| T5 | F3 | Sistema visual v2 + dirección 01 implementada | S5 | worker | `bc61a58` + `b8d92f1` ✅ |
 | T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | — |
 | T7 | F6 | Gates de `taste-skill` + `web-features` en verificación local/CI | S9 | inline | — |
 
@@ -92,3 +92,9 @@ Elección de dirección: **pendiente del humano**, en revisión sobre el canvas.
 Nota de repo: las copias de imágenes para que los artboards sean autocontenidos quedaron en `design/**/assets/` y se ignoran en git (2,3 MB duplicados de `src/assets`).
 
 L12 (decisión de publicación, verbatim): «pr unico». La rama `feat/refactor-v2` se publica como **un solo PR** con los commits por task dentro. No se abren PRs encadenados.
+
+L13 (T5b cerrado tras una ronda de rechazo): el humano eligió la dirección **01 Prensa editorial**. Primera entrega: números verdes pero **render roto** — el nombre del hero se veía rebanado y el mosaico de fotografía parecía dos columnas angostas con un vacío. Se rechazó con capturas y se devolvió.
+Causas reales de la segunda ronda: (1) el mask del h1 era la caja de línea de 1.02, más ajustada que la extensión real de los glifos de Lora — se resolvió con padding dentro del mask compensado con margen negativo; (2) el grid **nunca estuvo mal**: 3 columnas medidas, photo1 con span 2×2 desde el borde del contenedor. El vacío era de **pintado**: las imágenes decodificaban pero el compositor no las pintaba en capturas full-page; `decoding="sync"` lo corrigió; (3) el hueco de ~300px era el centrado del hero apilado sobre el padding de la sección, no el ritmo; (4) los filetes del ledger terminaban 256px antes que la columna de intro — ahora comparten el borde del contenedor.
+Bugs preexistentes corregidos de paso: `SketchSVG` usaba `document.currentScript.previousElementSibling`, que es `null` en módulos empaquetados por Astro, así que el trazo nunca se dibujaba fuera del hero; y un nodo de texto `---` de un frontmatter duplicado se renderizaba como una marca suelta entre secciones.
+Verificación del padre: miré el render a 1440 (viewport y página completa) y a 390 antes de aceptar; gates en el commit final: 27 `srcset`, 1 `ld+json`, 0 fuentes externas, 24 variantes en 1,07 MB, 5 Vitest + 9 Playwright.
+Follow-up anotado, no bloqueante: `dist/` arrastra **1,25 MB de originales crudos** que solo referencia el JSON-LD; ningún visitante los descarga, pero engordan el deploy. Se puede apuntar el `CreativeWork` a las URLs transformadas.
