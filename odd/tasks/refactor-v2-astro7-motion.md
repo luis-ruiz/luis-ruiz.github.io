@@ -1,0 +1,68 @@
+# Feature: refactor v2 — Astro 7 + movimiento nativo, sin perder la esencia
+
+Refactor integral de lruiz.mx asistido por IA, con skills de proyecto (piloto) y gates de verificación.
+Rama: `feat/refactor-v2`. Fuera de alcance: DNS, CNAME y cualquier cambio de dominio.
+
+## Specs
+
+S1. **Stack al día.** Migrar `astro@4.16` a la línea 7.x con `@astrojs/upgrade` major por major (4→5→6→7, sin saltos). Tailwind `3.4` + `@astrojs/tailwind` se reemplaza por `tailwindcss@4` mediante `@tailwindcss/vite`. `motion@10.18` sube a 14.x. El proyecto exige Node 22.12+ en `.nvmrc` y en el workflow de GitHub Actions.
+   Origen: «Migrar todo a Astro 7 + Tailwind 4».
+
+S2. **Piloto de skills, solo Pi, solo este proyecto.** Los skills se vendorizan en `.agents/skills/` del repositorio y quedan versionados en git. No se escribe en `~/.claude/skills`, `~/.config/opencode/skills` ni `~/.pi/agent/skills`: Claude Code y OpenCode siguen viendo exactamente lo de antes.
+   Origen: «si es necesario habilitar skills, habilitalas solo para pi en este proyecto como piloto» y «Los dos + derivar motionmaxxing».
+
+S3. **Qué se habilita.** `modern-web-guidance` (GoogleChrome, Apache-2.0), `taste-skill` (Leonxlnx, MIT, skill `design-taste-frontend`) y un skill propio `web-craft` derivado de `~/Develop/video-factory/.pi/skills/motionmaxxing/references/` (`slop.md`, `type.md`, `layout.md`, `brand.md`) con provenance y adaptación a web.
+
+S4. **Dinamismo = movimiento y transiciones.** View Transitions nativas y scroll-driven CSS como *progressive enhancement* (nunca como único camino al contenido), transición entre ES/EN, lightbox de fotografía. En esta iteración **no** se agregan secciones de contenido nuevas.
+   Origen: «Movimiento y transiciones».
+
+S5. **Identidad con el contenido como ancla.** Rediseño libre de piel, con el contenido como ancla: 25 años en tecnología educativa, IA y equipos de agentes, fotografía. Se preservan como firmas reconocibles la fotografía en blanco y negro y el trazo dibujado a mano generado con `rough.js`; cualquier decisión visual se justifica contra ese ancla y contra «sin perder la esencia del sitio actual».
+   Origen: «Rediseño libre, contenido como ancla».
+
+S6. **Performance medible.** Toda imagen de contenido emite `srcset`/`sizes` (hoy `grep srcset dist/index.html` = 0). Ningún asset individual supera 200 KB y el grid de 6 fotos suma menos de 600 KB (hoy 350–370 KB por foto, ~2 MB). Las tipografías dejan de cargarse desde `fonts.googleapis.com`.
+
+S7. **Agentes y buscadores.** El sitio publica `llms.txt` y JSON-LD (`Person`, `CreativeWork`) además de lo que ya tiene (canonical, hreflang, OG, sitemap).
+
+S8. **Accesibilidad.** Skip-link presente. Toda animación nueva respeta `prefers-reduced-motion`, igual que la existente.
+
+S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright siguen pasando en cada task. El build de Astro 7 termina sin errores ni warnings nuevos. Los gates de `taste-skill` (`consistency.mjs`, `gate.mjs`) corren al menos una vez sobre la versión final.
+
+## Tasks
+
+| ID | Fase | Qué | Specs | Ruta | Commit |
+|---|---|---|---|---|---|
+| T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | — |
+| T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | worker | — |
+| T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | inline | — |
+| T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | inline | — |
+| T5 | F3 | Sistema visual v2: tokens en `@theme`, escala tipográfica, piel nueva | S5 | worker | — |
+| T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | — |
+| T7 | F6 | Gates de `taste-skill` + `web-features` en verificación local/CI | S9 | inline | — |
+
+## Log
+
+L1 (pedido original, verbatim):
+> antes de arreglar el DNS, vamos a hacer un refactor del sitio, completamente con IA y para ello vamos a utilizar estos repos, si es necesario habilitar skills, habilitalas solo para pi en este proyecto como piloto
+>
+> https://developer.chrome.com/docs/modern-web-guidance/get-started?hl=es-419
+> https://github.com/Leonxlnx/taste-skill
+>
+> investiga los proyectos top en github para estás necesidad
+>
+> revisa tambien en engram por proyectos de github que hayamos tomado nota para este fin de diseño web, y también el proyecto ~/Develop/video-factory/
+>
+> tienes disponible también un agente para generar imágenes con gemini
+>
+> avancemos primero con el análisis, el objetivo es construir un sitio web mas dinámico acorde a los tiempos que vivimos rodeados de IA, sin perder la esencia del sitio actual, si tienes dudas pregunta
+>
+> no construyas nada hasta completar el análisis
+
+L2 (decisiones, verbatim de las respuestas):
+- Stack: «Migrar todo a Astro 7 + Tailwind 4»
+- Dinamismo: «Movimiento y transiciones»
+- Skills: «Los dos + derivar motionmaxxing»
+- Identidad: «Rediseño libre, contenido como ancla»
+
+L3 (auditoría, evidencia): one-pager de 856 líneas en 14 archivos; tokens `#FAFAF8` / `#1A1A18` / `#64748B` / `#2B3A52`; Lora + Inter; 3 SVG de trazo con `rough.js`; `/tmp` shows `grep srcset dist/index.html` = 0; fotos 220 KB fuente → 357 KB en dist; `application/ld+json` = 0; sin skip-link; `.nvmrc` 20.19.0; 5 tests i18n + 9 smoke.
+
+L4 (entorno): node 24.22.2 activo, nvm con 22.19.0 y 22.22.0; pnpm 12.23.0; repos clonados con `--depth 1` en `/tmp/sk-mwg` y `/tmp/sk-taste` para vendorizar.
