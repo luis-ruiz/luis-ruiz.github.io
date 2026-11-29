@@ -26,7 +26,11 @@ if (!isHomeEs && !isHomeEn) {
 }
 ---
 
-<nav class="flex items-center gap-1 text-sm font-medium" aria-label="Language selector">
+<!--
+  .lang-toggle carries the view-transition-name that keeps the toggle pinned
+  across the ES/EN cross-fade (global.css).
+-->
+<nav class="lang-toggle flex items-center gap-1 text-sm font-medium" aria-label="Language selector">
   <a
     href={linkEs}
     class:list={[

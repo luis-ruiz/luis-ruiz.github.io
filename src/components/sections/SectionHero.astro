@@ -22,7 +22,12 @@ const currentPath = lang === 'es' ? '/' : '/en/';
   avatar plate on the right. One dealt entrance on load — .rise / .plate-reveal
   / stroke draw — never an opacity fade.
 -->
-<section class="relative flex min-h-svh flex-col overflow-hidden px-6">
+<!--
+  id="hero": the render-block target for <link rel="expect"> in BaseLayout,
+  so a cross-document view transition waits for the above-the-fold spread
+  before capturing the new page (consistent-cross-document-transitions guide).
+-->
+<section id="hero" class="relative flex min-h-svh flex-col overflow-hidden px-6">
   <!-- Hero background image -->
   <div class="absolute inset-0 z-0">
     <Picture

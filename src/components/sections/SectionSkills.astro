@@ -32,7 +32,7 @@ const categoryKeys = ['frontend', 'backend', 'cloud', 'ai'] as const;
 <section id="skills" class="px-6 py-24 md:py-32">
   <div class="mx-auto max-w-5xl">
     <div
-      class="mb-10 grid gap-4 md:mb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-baseline md:gap-16"
+      class="reveal-unmask mb-10 grid gap-4 md:mb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-baseline md:gap-16"
     >
       <h2 class="text-heading text-ink">{t.skills.title}</h2>
       <p class="max-w-[34em] text-base text-slate">{t.skills.intro}</p>
@@ -44,14 +44,20 @@ const categoryKeys = ['frontend', 'backend', 'cloud', 'ai'] as const;
       measure inside it.
     -->
     <div>
-      <p class="mb-14 max-w-[38em] font-serif text-narrative text-ink/85">
+      <p class="reveal-unmask mb-14 max-w-[38em] font-serif text-narrative text-ink/85">
         {t.skills.narrative}
       </p>
 
       <div>
         {
           categoryKeys.map((key) => (
-            <div class="border-t border-ink/10 py-7 last:border-b">
+            /*
+             * Ledger row: the hairline rules are pseudo-elements
+             * (.ledger-row in global.css) so they can draw in on scroll;
+             * the row itself rises. Same visual hairline as the removed
+             * `border-t border-ink/10` / `last:border-b`.
+             */
+            <div class="ledger-row relative py-7">
               <h3 class="mb-4 text-category text-ink">
                 {t.skills.categories[key]}
               </h3>

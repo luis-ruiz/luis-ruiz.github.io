@@ -154,6 +154,16 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <link rel="preload" as="font" type="font/woff2" href={inter400Woff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={inter500Woff2} crossorigin />
 
+    <!--
+      Cross-document view transitions: keep the incoming page's snapshot
+      stable. global.css opts in with `@view-transition { navigation: auto }`
+      (both routes share this layout); #hero marks the end of the
+      above-the-fold content, so the transition does not animate to a
+      partially parsed page. Browsers without rel=expect ignore it and just
+      navigate normally. See the consistent-cross-document-transitions guide.
+    -->
+    <link rel="expect" href="#hero" blocking="render" />
+
   </head>
   <body>
     <!-- Skip link: first focusable element, visible only on focus -->

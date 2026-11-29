@@ -39,6 +39,17 @@
 
 :root {
   --sketch-draw-duration: 0.8s;
+
+  /*
+   * Indirection for `animation-timeline`. The scroll-driven rules below write
+   * the timeline as a var() because Lightning CSS (Tailwind 4's minifier)
+   * folds a literal `animation-timeline: view()` into the `animation`
+   * shorthand — `animation: … view()` — which Chromium rejects (the timeline
+   * is not accepted inside the shorthand), silently killing every
+   * scroll-driven animation. var() is opaque to the minifier, so the
+   * longhand survives; the browser substitutes `view()`.
+   */
+  --view-timeline: view();
 }
 
 @layer base {
@@ -66,6 +77,34 @@
   }
 }
 
+/*
+ * Cross-document view transitions (ES / <-> /en/). Progressive enhancement:
+ * browsers without support perform the standard instant navigation. The
+ * reduced-motion opt-out is the copy-paste safety the
+ * modern-web-guidance `consistent-cross-document-transitions` guide marks as
+ * mandatory, so reduced-motion users never get an animated navigation.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/*
+ * The language toggle is the only piece that visibly persists across the two
+ * routes: giving it a view-transition-name keeps it pinned in place while the
+ * pages cross-fade, instead of letting it blink with the root snapshot.
+ */
+.lang-toggle {
+  view-transition-name: lang-toggle;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -77,11 +116,11 @@
     scroll-behavior: auto !important;
   }
 
-  /* The dealt entrance collapses to its settled state. */
-  .sketch-draw.is-visible svg path,
-  .sketch-draw.is-visible svg circle,
-  .sketch-draw.is-visible svg line,
-  .sketch-draw.is-visible svg rect {
+  /* Every drawn stroke settles to its final state. */
+  .sketch-draw svg path,
+  .sketch-draw svg circle,
+  .sketch-draw svg line,
+  .sketch-draw svg rect {
     stroke-dashoffset: 0;
   }
 
@@ -168,7 +207,7 @@
 }
 
 /* The hero underline draws once the name has risen into place. */
-.sketch-draw.hero-underline.is-visible svg path {
+.sketch-draw.sketch-load.hero-underline svg path {
   animation-delay: 0.4s;
 }
 
@@ -178,17 +217,250 @@
   }
 }
 
-.sketch-draw svg path,
-.sketch-draw svg circle,
-.sketch-draw svg line,
-.sketch-draw svg rect {
+/*
+ * Stroke draw, now CSS-only (no motion script):
+ * - sketch-load: the hero's two sketches are above the fold on load, so they
+ *   draw on a plain time-based animation with the same delay rhythm as the
+ *   dealt entrance.
+ * - sketch-scroll: sketches further down the page draw as they enter the
+ *   viewport, on a scroll-driven view() timeline. The dashed base state only
+ *   applies inside the @supports block below, so browsers without
+ *   scroll-driven animations simply see the finished stroke.
+ */
+.sketch-draw.sketch-load svg path,
+.sketch-draw.sketch-load svg circle,
+.sketch-draw.sketch-load svg line,
+.sketch-draw.sketch-load svg rect {
   stroke-dasharray: 2000;
   stroke-dashoffset: 2000;
+  animation: draw-in var(--sketch-draw-duration) ease-out forwards;
 }
 
-.sketch-draw.is-visible svg path,
-.sketch-draw.is-visible svg circle,
-.sketch-draw.is-visible svg line,
-.sketch-draw.is-visible svg rect {
-  animation: draw-in var(--sketch-draw-duration) ease-out forwards;
+/*
+ * Scroll-driven revelado (design tokens only, no new colours). Guarded by
+ * @supports with the `animation-range` check the modern-web-guidance
+ * `scroll-entry-exit-effects` guide marks as mandatory — it filters out
+ * browsers with only partial support. Everything here is decorative on top
+ * of content that is already readable: without support the sections simply
+ * show settled, with no JS involved.
+ */
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Unmask downward from a hidden plate, arriving from slightly below. */
+    @keyframes reveal-unmask {
+      from {
+        clip-path: inset(0 0 100% 0);
+        translate: 0 1.25rem;
+      }
+      to {
+        clip-path: inset(0 0 0 0);
+        translate: 0 0;
+      }
+    }
+
+    /* Ledger rows rise while their hairline rule draws from the left. */
+    @keyframes row-rise {
+      from {
+        translate: 0 1.5rem;
+      }
+    }
+
+    @keyframes rule-draw {
+      from {
+        scale: 0 1;
+      }
+    }
+
+    /* Photo plates settle from oversize inside their frame while unmasking. */
+    @keyframes settle-scale {
+      from {
+        scale: 1.06;
+      }
+    }
+
+    @keyframes stroke-draw-scroll {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .reveal-unmask {
+      animation: reveal-unmask auto both;
+      animation-timeline: var(--view-timeline);
+      animation-range: entry 0% entry 55%;
+    }
+
+    .ledger-row {
+      animation: row-rise auto both;
+      animation-timeline: var(--view-timeline);
+      animation-range: entry 0% entry 45%;
+    }
+
+    .ledger-row::before,
+    .ledger-row:last-child::after {
+      animation: rule-draw auto linear both;
+      animation-timeline: var(--view-timeline);
+      animation-range: entry 0% entry 45%;
+      transform-origin: left center;
+    }
+
+    .photo-item {
+      animation:
+        reveal-unmask auto both,
+        settle-scale auto both;
+      animation-timeline: var(--view-timeline), var(--view-timeline);
+      animation-range: entry 0% entry 55%, entry 0% entry 55%;
+    }
+
+    /*
+     * The dashed base state lives here, inside the guard: unsupported
+     * browsers never hide the stroke, they just see it finished.
+     */
+    .sketch-draw.sketch-scroll svg path,
+    .sketch-draw.sketch-scroll svg circle,
+    .sketch-draw.sketch-scroll svg line,
+    .sketch-draw.sketch-scroll svg rect {
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: stroke-draw-scroll auto linear both;
+      animation-timeline: var(--view-timeline);
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+/*
+ * Print: scroll-driven animations do not advance in print rendering, so the
+ * clip-path reveals would print as blank plates. Settle everything the same
+ * way prefers-reduced-motion does (keyframes above are scoped to
+ * no-preference, so this only has to cancel the applied states).
+ */
+@media print {
+  .reveal-unmask,
+  .ledger-row,
+  .ledger-row::before,
+  .ledger-row:last-child::after,
+  .photo-item,
+  .sketch-draw.sketch-scroll svg path,
+  .sketch-draw.sketch-scroll svg circle,
+  .sketch-draw.sketch-scroll svg line,
+  .sketch-draw.sketch-scroll svg rect {
+    animation: none !important;
+    clip-path: none;
+    translate: none;
+    scale: none;
+  }
+
+  .sketch-draw.sketch-scroll svg path,
+  .sketch-draw.sketch-scroll svg circle,
+  .sketch-draw.sketch-scroll svg line,
+  .sketch-draw.sketch-scroll svg rect {
+    stroke-dashoffset: 0;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/*
+ * Ledger hairlines: the rows' `border-t` / `last:border-b` become absolutely
+ * positioned pseudo-elements so the rules can draw in (scaleX) on scroll.
+ * Same 1px hairline, same 10% ink alpha as the border it replaces.
+ */
+.ledger-row {
+  position: relative;
+}
+
+.ledger-row::before,
+.ledger-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(26 26 24 / 0.1);
+}
+
+.ledger-row::before {
+  top: 0;
+}
+
+.ledger-row::after {
+  bottom: 0;
+  display: none;
+}
+
+.ledger-row:last-child::after {
+  display: block;
+}
+
+/* Grid thumbnails are buttons; keyboard focus stays visible on the paper. */
+.photo-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/*
+ * Photography lightbox: one native modal <dialog> for the whole grid. The
+ * browser provides Esc, focus containment and focus return; `closedby="any"`
+ * adds backdrop-click dismissal where supported (script covers the rest).
+ */
+.photo-lightbox {
+  width: min(92vw, 960px);
+  /*
+   * Tailwind's preflight zeroes every margin, including the UA stylesheet's
+   * `margin: auto` that centers a modal <dialog> — restore it explicitly.
+   */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-background);
+}
+
+.photo-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  margin: 0 auto;
+}
+
+.photo-lightbox figcaption {
+  padding: 0.75rem 0.25rem 0;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.photo-lightbox form {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 0.25rem 0.25rem;
+}
+
+.photo-lightbox form button {
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--color-background);
+  border: 1px solid rgb(250 250 248 / 0.3);
+  border-radius: 0.125rem;
+}
+
+.photo-lightbox form button:hover {
+  border-color: rgb(250 250 248 / 0.6);
+}
+
+/* Scroll containment, per the prevent-page-scroll-under-modal-dialog guide. */
+.photo-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+.photo-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(26 26 24 / 0.92);
 }

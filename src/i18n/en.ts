@@ -33,6 +33,7 @@ export const en = {
     title: 'Photography',
     intro:
       'Capturing moments that tell stories. Black and white photography lets me focus on what matters: light, form, and emotion.',
+    close: 'Close',
   },
   about: {
     title: 'About',

@@ -33,6 +33,7 @@ export const es = {
     title: 'Fotografía',
     intro:
       'Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.',
+    close: 'Cerrar',
   },
   about: {
     title: 'Sobre mí',

@@ -5,10 +5,17 @@ import { join } from 'node:path';
 interface Props {
   svgPath: string;
   animateDraw?: boolean;
+  /**
+   * When the stroke draws in. `load` = plain time-based animation (used above
+   * the fold, where the hero entrance deals it); `scroll` = scroll-driven
+   * view() timeline for sketches further down the page. The CSS lives in
+   * global.css; unsupported browsers simply see the finished stroke.
+   */
+  drawOn?: 'load' | 'scroll';
   class?: string;
 }
 
-const { svgPath, animateDraw = true, class: className = '', ...rest } = Astro.props;
+const { svgPath, animateDraw = true, drawOn = 'load', class: className = '', ...rest } = Astro.props;
 
 const fullPath = join(process.cwd(), svgPath);
 const svgContent = existsSync(fullPath)
@@ -17,29 +24,12 @@ const svgContent = existsSync(fullPath)
 ---
 
 <div
-  class:list={['sketch-container', className, { 'sketch-draw': animateDraw }]}
+  class:list={[
+    'sketch-container',
+    className,
+    { 'sketch-draw': animateDraw, 'sketch-load': animateDraw && drawOn === 'load', 'sketch-scroll': animateDraw && drawOn === 'scroll' },
+  ]}
   {...rest}
 >
   <Fragment set:html={svgContent} />
 </div>
-
-{animateDraw && (
-  <script>
-    import { inView } from 'motion';
-
-    /*
-     * Attach by class, not by document.currentScript: Astro bundles this
-     * script into an external module, where currentScript is null, so the
-     * previousElementSibling lookup never fired and only explicitly driven
-     * sketches (the hero) ever drew in. Every sketch-draw container now
-     * draws on entry; the CSS animation itself is unchanged.
-     */
-    const containers = document.querySelectorAll('.sketch-draw');
-    for (const container of containers) {
-      inView(container, () => {
-        container.classList.add('is-visible');
-        return () => {};
-      });
-    }
-  </script>
-)}
