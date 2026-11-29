@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import photo1 from '../../assets/photos/landscape-01.webp';
 import photo2 from '../../assets/photos/landscape-02.webp';
 import photo3 from '../../assets/photos/landscape-03.webp';
@@ -20,13 +20,33 @@ interface Props {
 
 const { t } = Astro.props;
 
+/*
+ * `sizes`, derived from the grid (not guessed):
+ * - < 768px: 1 column. Each cell is the full grid width = 100vw - 48px
+ *   (the section has px-6).
+ * - >= 768px: 3 columns, 16px (gap-4) gutters, inside max-w-5xl (1024px).
+ *   The grid caps at 1024px once the viewport reaches 1024 + 48 = 1072px.
+ *   1-col cell = (grid - 32px) / 3; 2-col cell (photo 1) = 2 cols + one gutter.
+ */
+const oneColSizes =
+  '(min-width: 1072px) 330px, (min-width: 768px) calc((100vw - 80px) / 3), calc(100vw - 48px)';
+const twoColSizes =
+  '(min-width: 1072px) 677px, (min-width: 768px) calc((100vw - 80px) * 2 / 3 + 16px), calc(100vw - 48px)';
+
+/*
+ * Generated variants are center-cropped to the grid cell aspect: 1.653 for
+ * 1-col cells (330.67×200), 0.795 for photo 4 (1 col × 2 rows), 1.628 for the
+ * 2×2 cell (677.33×416). `object-cover` center-crops what is displayed and
+ * center-crops compose, so the pixels served are exactly the pixels shown —
+ * no visual change, fewer bytes.
+ */
 const photos = [
-  { src: photo1, alt: 'Landscape 1', colSpan: 'md:col-span-2 md:row-span-2' },
-  { src: photo2, alt: 'Landscape 2', colSpan: '' },
-  { src: photo3, alt: 'Landscape 3', colSpan: '' },
-  { src: photo4, alt: 'Landscape 4', colSpan: 'md:row-span-2' },
-  { src: photo5, alt: 'Landscape 5', colSpan: '' },
-  { src: photo6, alt: 'Landscape 6', colSpan: '' },
+  { src: photo1, alt: 'Landscape 1', colSpan: 'md:col-span-2 md:row-span-2', sizes: twoColSizes, widths: [720, 960], width: 960, height: 590 },
+  { src: photo2, alt: 'Landscape 2', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo3, alt: 'Landscape 3', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo4, alt: 'Landscape 4', colSpan: 'md:row-span-2', sizes: oneColSizes, widths: [480, 640], width: 640, height: 805 },
+  { src: photo5, alt: 'Landscape 5', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo6, alt: 'Landscape 6', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
 ];
 ---
 ---
@@ -56,9 +76,17 @@ const photos = [
             ]}
             data-photo-item
           >
-            <Image
+            <Picture
               src={photo.src}
               alt={photo.alt}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={photo.widths}
+              sizes={photo.sizes}
+              width={photo.width}
+              height={photo.height}
+              fit="cover"
+              quality={65}
               class="w-full h-full object-cover grayscale contrast-[1.1] hover:grayscale-0 transition-all duration-500"
               loading="lazy"
             />

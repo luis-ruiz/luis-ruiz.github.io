@@ -1,6 +1,18 @@
 ---
 import '../styles/global.css';
 
+// Self-hosted fonts (replaces fonts.googleapis.com). Latin subsets only — the
+// site is ES/EN. @font-face rules carry `font-display: swap`. Only the weights
+// used above the fold are preloaded: Lora 400 (hero name/headings), Inter 400
+// (body) and Inter 500 (hero CTA). Lora 600 is hosted but never preloaded.
+import '@fontsource/lora/latin-400.css';
+import '@fontsource/lora/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import lora400Woff2 from '@fontsource/lora/files/lora-latin-400-normal.woff2?url';
+import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter500Woff2 from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
+
 export interface Props {
   title: string;
   description: string;
@@ -48,13 +60,10 @@ const ogLocale = lang === 'es' ? 'es_MX' : 'en_US';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts: preconnect removed, families are self-hosted below -->
+    <link rel="preload" as="font" type="font/woff2" href={lora400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={inter400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={inter500Woff2} crossorigin />
 
   </head>
   <body>
