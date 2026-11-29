@@ -31,7 +31,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 
 | ID | Fase | Qué | Specs | Ruta | Commit |
 |---|---|---|---|---|---|
-| T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | — |
+| T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | `f59d88c` + `d16775a` ✅ |
 | T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | worker | — |
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | inline | — |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | inline | — |
@@ -66,3 +66,8 @@ L2 (decisiones, verbatim de las respuestas):
 L3 (auditoría, evidencia): one-pager de 856 líneas en 14 archivos; tokens `#FAFAF8` / `#1A1A18` / `#64748B` / `#2B3A52`; Lora + Inter; 3 SVG de trazo con `rough.js`; `/tmp` shows `grep srcset dist/index.html` = 0; fotos 220 KB fuente → 357 KB en dist; `application/ld+json` = 0; sin skip-link; `.nvmrc` 20.19.0; 5 tests i18n + 9 smoke.
 
 L4 (entorno): node 24.22.2 activo, nvm con 22.19.0 y 22.22.0; pnpm 12.23.0; repos clonados con `--depth 1` en `/tmp/sk-mwg` y `/tmp/sk-taste` para vendorizar.
+
+L5 (T1 cerrado): vendorizados `modern-web-guidance` (211 guías) y `design-taste-frontend` (21 references + 5 gates autocontenidos), más `web-craft` derivado de `motionmaxxing`. Node a 22.22.0 en `.nvmrc` y en el workflow de deploy. Build verificado bajo Node 22.22.0 con `pnpm@10`: 2 páginas + sitemap, sin errores. Commits `d16775a`, `f59d88c`, `9e2fc29`.
+Nota de slice: el conteo de líneas de `f59d88c` (62.6k) es **contenido vendorizado de terceros**, no autoría. Los slices revisables de aquí en adelante se cortan por task.
+
+L6 (prerrequisito detectado para T2): el `pnpm` local es 12.23.0 y rechaza el campo `pnpm.patchedDependencies` de `package.json` (`ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`); el workflow fija pnpm 10. Antes de migrar hay que mover esa config a `pnpm-workspace.yaml` y fijar `packageManager` para que local y CI coincidan.
