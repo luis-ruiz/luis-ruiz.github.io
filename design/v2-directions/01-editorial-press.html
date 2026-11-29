@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Ruiz — Director de Desarrollo de Software &amp; Entusiasta de TI</title>
+<meta name="description" content="+25 años construyendo tecnología para la educación. IA, equipos autónomos de agentes y sistemas que realmente importan.">
+<!--
+  01 — Prensa editorial (editorial press)
+  Argumento: la página es una prueba de imprenta. El papel manda; el trabajo está en la
+  tipografía, el ritmo de baseline y el trazo a mano. Amplía el sistema actual: mismas
+  cuatro tintas, serif para declaraciones, sans para aparato, y el subrayado rough.js
+  como única licencia decorativa.
+  Tradeoff: menos impacto fotográfico inicial — la foto entra en su sección, no en el hero.
+-->
+<style>
+  :root{
+    --color-background:#fafaf8;
+    --color-ink:#1a1a18;
+    --color-slate:#64748b;
+    --color-accent:#2b3a52;
+    --font-serif:'Lora', Georgia, serif;
+    --font-sans:'Inter', system-ui, sans-serif;
+    --sketch-draw-duration:0.8s;
+    --gutter:24px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{
+    background:var(--color-background);color:var(--color-ink);
+    font-family:var(--font-sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  img{display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+
+  .skip-link{
+    position:fixed;top:0;left:50%;z-index:100;transform:translate(-50%,-100%);
+    padding:8px 16px;background-color:var(--color-ink);color:var(--color-background);
+    font-family:var(--font-sans);font-size:.875rem;text-decoration:none;
+    border-radius:0 0 .25rem .25rem;transition:transform .2s ease;
+  }
+  .skip-link:focus{transform:translate(-50%,0)}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gutter)}
+
+  /* ---------- hero: pliego editorial ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+  .hero .wrap{width:100%}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px;align-items:end;position:relative}
+  .hero-sketch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    opacity:.08;pointer-events:none;z-index:0}
+  .hero-sketch svg{width:280px;height:100px}
+  h1{
+    font-family:var(--font-serif);font-weight:400;
+    font-size:clamp(3rem, 8.4vw, 7.5rem);
+    line-height:1.02;letter-spacing:-0.015em;
+  }
+  h1 .line{display:block;overflow:hidden}
+  h1 .line span{display:inline-block}
+  .underline{display:block;margin-top:20px;width:min(320px,60%);height:18px}
+  .hero-role{margin-top:28px;font-size:clamp(1.125rem,1.4vw,1.25rem);color:var(--color-slate);max-width:32em}
+  .hero-passion{
+    font-family:var(--font-serif);font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.7;
+    color:rgba(26,26,24,.8);max-width:34em;margin-top:20px;
+  }
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:8px;margin-top:40px;
+    font-size:.875rem;font-weight:500;text-decoration:none;color:var(--color-slate);
+    border:1px solid rgba(26,26,24,.2);border-radius:.25rem;padding:10px 18px;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  .hero-cta:hover{color:var(--color-accent);border-color:rgba(43,58,82,.4)}
+  .hero-cta svg{transition:transform .2s ease}
+  .hero-cta:hover svg{transform:translateY(2px)}
+
+  .plate{position:relative}
+  .plate img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;
+    filter:grayscale(1) contrast(1.05);
+    border:1px solid rgba(26,26,24,.2);
+  }
+
+  .hero-links{display:flex;gap:16px;margin-top:24px}
+  .hero-links a{color:var(--color-slate);transition:color .2s ease}
+  .hero-links a:hover{color:var(--color-accent)}
+
+  /* aparato superior dentro del hero (sin barra persistente) */
+  .hero-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:28px 0 0;font-size:.875rem;color:var(--color-slate);
+  }
+  .hero-top nav{display:flex;gap:20px}
+  .hero-top a{text-decoration:none;transition:color .2s ease}
+  .hero-top a:hover{color:var(--color-accent)}
+
+  /* ---------- secciones ---------- */
+  section{padding:128px 0}
+  .sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:64px;align-items:baseline;margin-bottom:64px}
+  h2{font-family:var(--font-serif);font-weight:400;font-size:clamp(1.875rem,3vw,2.25rem);line-height:1.2}
+  .sec-intro{font-size:1rem;color:var(--color-slate);max-width:34em}
+
+  /* índice de oficio */
+  .ledger{max-width:768px}
+  .ledger p.narrative{
+    font-family:var(--font-serif);font-size:clamp(1.125rem,1.4vw,1.25rem);line-height:1.65;
+    color:rgba(26,26,24,.85);margin-bottom:56px;max-width:38em;
+  }
+  .cat{padding:28px 0;border-top:1px solid rgba(26,26,24,.1)}
+  .cat:last-child{border-bottom:1px solid rgba(26,26,24,.1)}
+  .cat h3{
+    font-family:var(--font-serif);font-weight:400;font-size:1.375rem;line-height:1.3;margin-bottom:16px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-block;padding:4px 12px;font-size:.875rem;color:var(--color-ink);
+    border:1px solid rgba(26,26,24,.2);border-radius:.25rem;background:transparent;
+    transition:border-color .2s ease;
+  }
+  .chip:hover{border-color:rgba(43,58,82,.4)}
+
+  /* parrilla fotográfica: geometría real del sitio */
+  .photo-grid{display:grid;grid-template-columns:1fr;grid-auto-rows:200px;gap:16px}
+  .cell{overflow:hidden;position:relative}
+  .cell img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .5s ease,transform .5s ease}
+  .cell:hover img{filter:grayscale(0) contrast(1.1);transform:scale(1.03)}
+  .sec-end{display:flex;justify-content:center;margin-top:72px;opacity:.9}
+  .sec-end svg{width:160px;height:70px}
+
+  footer{padding:40px 0;border-top:1px solid rgba(26,26,24,.1)}
+  .foot-row{display:flex;align-items:center;justify-content:center;gap:24px;font-size:.875rem}
+  .foot-row a{display:inline-flex;align-items:center;gap:8px;color:var(--color-slate);text-decoration:none;transition:color .2s ease}
+  .foot-row a:hover{color:var(--color-accent)}
+  .foot-row .dot{color:rgba(100,116,139,.3);user-select:none}
+
+  /* ---------- entrada única: el héroe se compone al cargar ---------- */
+  .rise{animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
+  .rise.d1{animation-delay:.05s}
+  .rise.d2{animation-delay:.18s}
+  .rise.d3{animation-delay:.34s}
+  @keyframes rise{from{transform:translateY(.45em)}to{transform:translateY(0)}}
+  .underline path{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw-in var(--sketch-draw-duration) ease-out .45s forwards}
+  @keyframes draw-in{to{stroke-dashoffset:0}}
+  .plate{clip-path:inset(0 0 100% 0);animation:unmask .6s cubic-bezier(.22,.61,.36,1) .25s both}
+  @keyframes unmask{to{clip-path:inset(0 0 0 0)}}
+  .hero-sketch path{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw-in .9s ease-out .6s forwards}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms!important;animation-delay:0ms!important;
+      animation-iteration-count:1!important;transition-duration:.01ms!important;
+      scroll-behavior:auto!important;
+    }
+    .underline path,.hero-sketch path{stroke-dashoffset:0}
+    .plate{clip-path:none}
+  }
+
+  /* ---------- 768: plegado a una columna de aparato ---------- */
+  @media (min-width:768px){
+    .photo-grid{grid-template-columns:repeat(3,1fr)}
+    .cell.wide{grid-column:span 2}
+    .cell.tall{grid-row:span 2}
+  }
+  @media (max-width:767px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .plate{max-width:420px}
+    .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:40px}
+    section{padding:96px 0}
+  }
+  @media (max-width:390px){
+    .hero-top{flex-wrap:wrap;gap:8px}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top rise d1">
+      <nav aria-label="Secciones">
+        <a href="#skills">Habilidades</a>
+        <a href="#fotografia">Fotografía</a>
+        <a href="#about">Sobre mí</a>
+        <a href="/en/" lang="en" hreflang="en">EN</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="hero-sketch" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 100" width="280" height="100" fill="none">
+      <path d="M 6.287161372601986 29.566616870462894 C 6.377982785567641 27.557066087052227 8.293544509276748 22.036042220145465 5.6768641218543054 10.30802602916956 M 8.616013241559267 29.575183307379483 C 7.084104175671935 24.266977253183722 7.647381587132811 19.933489674329756 7.035508561879396 8.633790480345487" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 9.715877509862185 6.323278557509184 C 14.580733069591224 8.87134115692228 22.209334509447217 9.079302835427224 37.124550534039734 8.378828632086515 M 9.037614565715193 9.092701638117433 C 16.046897876821458 8.871238405965268 23.23262733966112 8.551559896729886 37.53905941806734 8.337169528380036" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 242.3445936471224 93.87994024455547 C 245.79716334864497 92.15419035300613 253.13745582848787 93.69014854773879 272.5722369462252 90.44963123500347 M 241.05921588987113 92.21021996885538 C 250.01479768380523 92.85226007923484 257.4174116432667 91.84897443279624 272.04261027425525 92.04054857641458" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 270.9733097843826 92.63660193160176 C 272.0959366294369 84.9437183720991 273.14616687025875 81.80591980405151 274.0199233584106 63.320433837920426 M 271.48081721402707 91.32773829959334 C 272.0038357042894 84.36647367682308 271.2960963391885 74.35234307199717 272.54616113044324 61.743927624449135" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 56.0033765360713 83.98877269774675 C 83.0531867556274 81.89441517367959 96.3291245996952 88.88100055232644 157.77934961766005 83.9853940680623 M 59.837364230304956 86.40876105055213 C 88.19731979072094 87.69554352760315 120.20428233966231 87.74471032619476 161.7495199777186 84.07884445413947" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="wrap" style="position:relative;z-index:1;flex:1;display:flex;align-items:center;padding-top:48px;padding-bottom:64px">
+    <div class="hero-grid">
+      <div>
+        <h1>
+          <span class="line rise d1"><span>Luis Ruiz</span></span>
+        </h1>
+        <span class="underline" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 18" width="320" height="18" fill="none">
+            <path d="M -1.076860438810411 13.609744928369905 C 63.51585429003476 16.808925606996077 126.52740077116904 13.85680259395506 317.6416351460885 11.326637137375487 M 0.03362466360964329 12.36785055410914 C 72.36992211981281 11.878501743308677 146.20480193800162 11.961566905866125 319.2346395356593 9.070953375093985" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <p class="hero-role rise d2">Director de Desarrollo de Software &amp; Entusiasta de TI</p>
+        <p class="hero-passion rise d2">+25 años construyendo tecnología para la educación. Hoy en el cruce entre IA, equipos autónomos de agentes y sistemas que realmente importan.</p>
+        <a class="hero-cta rise d3" href="#skills">Ver habilidades
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+      </div>
+      <figure class="plate">
+        <img src="assets/avatar.webp" alt="Luis Ruiz" width="112" height="140">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Habilidades</h2>
+        <p class="sec-intro">Frontend, backend, cloud y datos, e inteligencia artificial.</p>
+      </div>
+      <div class="ledger">
+        <p class="narrative">En la intersección entre la inteligencia artificial, los equipos autónomos de agentes y la tecnología educativa. Construyo sistemas que no solo funcionan — transforman cómo aprendemos y enseñamos.</p>
+        <div class="cat">
+          <h3>Frontend</h3>
+          <div class="chips"><span class="chip">Angular</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+        </div>
+        <div class="cat">
+          <h3>Backend</h3>
+          <div class="chips"><span class="chip">.NET</span><span class="chip">Node.js</span><span class="chip">Python</span></div>
+        </div>
+        <div class="cat">
+          <h3>Cloud &amp; Datos</h3>
+          <div class="chips"><span class="chip">Azure</span><span class="chip">AWS</span><span class="chip">Oracle</span><span class="chip">Snowflake</span></div>
+        </div>
+        <div class="cat">
+          <h3>IA &amp; ML</h3>
+          <div class="chips"><span class="chip">OpenAI</span><span class="chip">Claude/Anthropic</span><span class="chip">Azure AI</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fotografia">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Fotografía</h2>
+        <p class="sec-intro">Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.</p>
+      </div>
+      <div class="photo-grid">
+        <div class="cell wide tall"><img src="assets/landscape-01.webp" alt="Landscape 1" loading="lazy"></div>
+        <div class="cell"><img src="assets/landscape-02.webp" alt="Landscape 2" loading="lazy"></div>
+        <div class="cell"><img src="assets/landscape-03.webp" alt="Landscape 3" loading="lazy"></div>
+        <div class="cell tall"><img src="assets/landscape-04.webp" alt="Landscape 4" loading="lazy"></div>
+        <div class="cell"><img src="assets/landscape-05.webp" alt="Landscape 5" loading="lazy"></div>
+        <div class="cell"><img src="assets/landscape-06.webp" alt="Landscape 6" loading="lazy"></div>
+      </div>
+      <div class="sec-end" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 70" width="160" height="70" fill="none">
+          <path d="M 9.60506480410695 63.48315904662013 C 20.50571993831545 56.890664452873175 31.616929352097213 42.96379914004356 57.469024426490066 17.478091102093458 M 9.356046345457434 66.3131415758282 C 22.17883960399777 52.181508426927024 33.37814831789583 41.42742085102945 59.424279966577885 14.418266681209207 M 60.14157825186849 17.12379594370723 C 69.60949536461011 22.324593115244063 82.03142437293754 33.71740878170357 94.60300567820669 41.887092714756726 M 59.90246380828321 13.63048963882029 C 69.34865914345905 21.031966317426413 79.15252327327802 28.70459446774796 93.888827541098 41.39423634149134 M 97.21766765788198 41.43551362082362 C 105.33715971891581 32.77476384913548 112.80434686184674 23.160801156740632 131.53117714598775 10.652013974636793 M 95.97608425877988 42.96325556375086 C 105.2709722391069 33.63700459616259 115.69862663901597 24.004666108433156 128.83588816188276 8.357462242618203 M 130.53462696745993 10.178346257656813 C 135.47527917722985 20.159367400687188 140.62006552784516 30.75513227479533 154.65561402514578 67.54460781142116 M 129.3541904117912 9.325367573276163 C 137.00921867636217 24.686046210769568 146.48820577838643 43.37119964575395 155.31110391877593 65.89726323224605" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 3.575166879221797 66.88042691536248 C 33.10853594262153 64.63478495972231 63.67797487601638 62.941361628938466 154.39856564812362 65.1624005753547 M 4.891367540694773 65.202556877397 C 43.90932592935861 65.14990037726238 84.2507563410327 65.49004933284596 155.00839711818844 64.33729207422584" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="wrap">
+    <div class="foot-row">
+      <a href="https://linkedin.com/in/luis-ruiz" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="https://github.com/luis-ruiz" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

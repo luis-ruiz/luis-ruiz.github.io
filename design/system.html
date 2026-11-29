@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema — lruiz.mx</title>
+<style>
+  :root{
+    /* Tokens — verbatim from src/styles/global.css @theme / :root */
+    --color-background:#fafaf8;
+    --color-ink:#1a1a18;
+    --color-slate:#64748b;
+    --color-accent:#2b3a52;
+    --font-serif:'Lora', Georgia, serif;
+    --font-sans:'Inter', system-ui, sans-serif;
+    --sketch-draw-duration:0.8s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--color-background);color:var(--color-ink);font-family:var(--font-sans);
+       -webkit-font-smoothing:antialiased}
+  .board{width:1440px;margin:0 auto;padding:64px 48px 96px}
+  h1{font-family:var(--font-serif);font-size:48px;font-weight:400;letter-spacing:-0.01em}
+  .lede{font-family:var(--font-sans);color:var(--color-slate);font-size:14px;margin-top:8px}
+  h2{font-family:var(--font-serif);font-size:30px;font-weight:400;margin:0 0 24px}
+  section{margin-top:72px;padding-top:40px;border-top:1px solid rgba(26,26,24,.1)}
+  .note{font-size:12px;color:var(--color-slate);margin-top:12px;max-width:70ch;line-height:1.6}
+  code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;color:var(--color-ink)}
+
+  /* swatches */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .swatch .chip{height:96px;border:1px solid rgba(26,26,24,.2)}
+  .swatch .name{font-size:13px;margin-top:10px}
+  .swatch .val{font-size:12px;color:var(--color-slate)}
+  .derived{display:flex;gap:24px;margin-top:24px;font-size:13px}
+  .derived span{padding:8px 14px;border:1px solid rgba(26,26,24,.2)}
+
+  /* type scale */
+  .spec{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:baseline;margin-bottom:20px}
+  .spec .role{font-size:13px;color:var(--color-slate)}
+  .t-hero{font-family:var(--font-serif);font-size:72px;line-height:1.1}
+  .t-h2{font-family:var(--font-serif);font-size:36px;line-height:1.2}
+  .t-narr{font-family:var(--font-serif);font-size:20px;line-height:1.6;color:rgba(26,26,24,.85)}
+  .t-role{font-size:20px;color:var(--color-slate)}
+  .t-intro{font-size:18px;color:var(--color-slate)}
+  .t-label{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--color-slate)}
+  .t-chip{font-size:14px}
+
+  /* spacing rhythm */
+  .rhythm{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center;font-size:13px}
+  .rhythm .bar{height:16px;background:var(--color-accent);opacity:.85}
+
+  /* radius + durations */
+  .rads{display:flex;gap:24px;align-items:flex-end;font-size:13px}
+  .rads figure{text-align:center}
+  .rads .box{width:120px;height:64px;border:1.5px solid var(--color-ink);background:var(--color-background)}
+  .durs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px;font-size:13px}
+  .durs .lane{border:1px solid rgba(26,26,24,.2);padding:16px}
+  .durs .track{height:2px;background:rgba(26,26,24,.15);margin-top:10px;position:relative}
+  .durs .fill{position:absolute;inset:0;background:var(--color-ink);transform-origin:left}
+
+  /* components */
+  .demo-heading{text-align:center;font-family:var(--font-serif);font-size:36px}
+  .demo-intro{text-align:center;font-size:16px;color:var(--color-slate);max-width:32rem;margin:12px auto 0;line-height:1.6}
+  .demo-narr{font-family:var(--font-serif);font-size:20px;line-height:1.65;color:rgba(26,26,24,.85);max-width:48rem}
+  .demo-chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .demo-chip{display:inline-block;padding:4px 12px;font-size:14px;color:var(--color-ink);
+             border:1px solid rgba(26,26,24,.2);border-radius:.25rem;background:transparent;
+             transition:border-color .2s ease}
+  .demo-chip:hover{border-color:rgba(43,58,82,.4)}
+  .demo-cats{display:grid;gap:40px;max-width:48rem;margin-top:40px}
+  .demo-cats h3{font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--color-slate);margin-bottom:0}
+  .demo-photo{max-width:1024px;margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);
+              grid-auto-rows:200px;gap:16px}
+  .demo-photo .cell{overflow:hidden}
+  .demo-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);
+                  transition:all .5s ease;display:block}
+  .demo-photo .cell:hover img{filter:grayscale(0) contrast(1)}
+  .demo-footer{max-width:42rem;margin:64px auto 0;padding-top:40px;border-top:1px solid rgba(26,26,24,.1);
+               display:flex;align-items:center;justify-content:center;gap:24px;font-size:14px}
+  .demo-footer a{display:inline-flex;align-items:center;gap:8px;color:var(--color-slate);
+                 text-decoration:none;transition:color .2s ease}
+  .demo-footer a:hover{color:var(--color-accent)}
+  .demo-footer .dot{color:rgba(100,116,139,.3);user-select:none}
+  .demo-sketch{display:flex;justify-content:center;margin-top:32px}
+  .demo-sketch svg path{stroke-dasharray:2000;stroke-dashoffset:2000;
+    animation:draw-in var(--sketch-draw-duration) ease-out forwards}
+  @keyframes draw-in{to{stroke-dashoffset:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .demo-sketch svg path{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<main class="board">
+  <h1>Sistema — lruiz.mx</h1>
+  <p class="lede">Tokens reales de <code>src/styles/global.css</code> y los componentes de secciones. Ningún valor inventado.
+     Las pilas tipográficas se declaran como en producción (<code>'Lora', Georgia, serif</code> / <code>'Inter', system-ui</code>);
+     sin CDN, este tablero muestra las reservas Georgia y system-ui.</p>
+
+  <section id="color">
+    <h2>Color</h2>
+    <div class="swatches">
+      <figure class="swatch"><div class="chip" style="background:#fafaf8"></div>
+        <figcaption class="name">--color-background</figcaption><div class="val">#fafaf8 · papel</div></figure>
+      <figure class="swatch"><div class="chip" style="background:#1a1a18"></div>
+        <figcaption class="name">--color-ink</figcaption><div class="val">#1a1a18 · negro cálido</div></figure>
+      <figure class="swatch"><div class="chip" style="background:#64748b"></div>
+        <figcaption class="name">--color-slate</figcaption><div class="val">#64748b · aparato</div></figure>
+      <figure class="swatch"><div class="chip" style="background:#2b3a52"></div>
+        <figcaption class="name">--color-accent</figcaption><div class="val">#2b3a52 · foco/hover</div></figure>
+    </div>
+    <div class="derived">
+      <span style="color:rgba(26,26,24,.85);border-color:rgba(26,26,24,.2)">text-ink/85</span>
+      <span style="color:rgba(26,26,24,.8)">text-ink/80</span>
+      <span style="color:#1a1a18">border-ink/20</span>
+      <span style="color:#1a1a18">border-ink/10</span>
+      <span style="background:rgba(250,250,248,.6);color:#1a1a18">bg-background/60</span>
+      <span style="color:#64748b">ring-accent/20</span>
+      <span style="color:rgba(100,116,139,.3)">text-slate/30</span>
+    </div>
+  </section>
+
+  <section id="type">
+    <h2>Escala tipográfica</h2>
+    <div class="spec"><div class="role">Hero name — serif 96/72/48 px</div><div class="t-hero">Luis Ruiz</div></div>
+    <div class="spec"><div class="role">Section heading — serif 36/30 px</div><div class="t-h2">Fotografía</div></div>
+    <div class="spec"><div class="role">Narrative — serif 20/18 px · ink/85</div>
+      <p class="t-narr">+25 años construyendo tecnología para la educación. Hoy en el cruce entre IA, equipos autónomos de agentes y sistemas que realmente importan.</p></div>
+    <div class="spec"><div class="role">Role line — sans 20/18 px · slate</div><p class="t-role">Director de Desarrollo de Software &amp; Entusiasta de TI</p></div>
+    <div class="spec"><div class="role">Section intro — sans 18/16 px · slate</div>
+      <p class="t-intro">Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.</p></div>
+    <div class="spec"><div class="role">Category label — sans 14 px caps</div><p class="t-label">Cloud &amp; Datos</p></div>
+    <div class="spec"><div class="role">Chip / footer — sans 14 px</div><p class="t-chip">Angular · React · TypeScript</p></div>
+  </section>
+
+  <section id="spacing">
+    <h2>Espaciado</h2>
+    <p class="note" style="margin:0 0 24px">Sin custom properties de espaciado en las fuentes: valores observados de las utilidades Tailwind v4.</p>
+    <div class="rhythm">
+      <div>Gutter página · 24 px</div><div><div class="bar" style="width:24px"></div></div>
+      <div>Sección py · 96 / 128 px</div><div><div class="bar" style="width:96px"></div></div>
+      <div>Gutter foto · 16 px</div><div><div class="bar" style="width:16px"></div></div>
+      <div>Chips · 8 px</div><div><div class="bar" style="width:8px"></div></div>
+      <div>Fila de foto · 200 px</div><div><div class="bar" style="width:200px"></div></div>
+      <div>Contenido · 768 / 1024 px</div><div><div class="bar" style="width:400px;opacity:.4"></div></div>
+    </div>
+  </section>
+
+  <section id="radius">
+    <h2>Radio y duraciones</h2>
+    <div class="rads">
+      <figure><div class="box" style="border-radius:.25rem"></div><figcaption>0.25rem · chip / skip link</figcaption></figure>
+      <figure><div class="box" style="border-radius:9999px"></div><figcaption>9999px · avatar</figcaption></figure>
+      <figure><div class="box"></div><figcaption>0 · todo lo demás</figcaption></figure>
+    </div>
+    <div class="durs">
+      <div class="lane"><code>200ms</code> · hover chip/enlace<div class="track"><span class="fill" style="width:25%"></span></div></div>
+      <div class="lane"><code>500ms</code> · hover fotografía<div class="track"><span class="fill" style="width:62%"></span></div></div>
+      <div class="lane"><code>0.8s</code> · <code>--sketch-draw-duration</code><div class="track"><span class="fill"></span></div></div>
+    </div>
+  </section>
+
+  <section id="components">
+    <h2>Componentes</h2>
+
+    <p class="t-label" style="margin-bottom:8px">Section heading + intro</p>
+    <h2 class="demo-heading">Fotografía</h2>
+    <p class="demo-intro">Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.</p>
+
+    <p class="t-label" style="margin:40px 0 8px">Body — dos voces</p>
+    <p class="demo-narr">En la intersección entre la inteligencia artificial, los equipos autónomos de agentes y la tecnología educativa. Construyo sistemas que no solo funcionan — transforman cómo aprendemos y enseñamos.</p>
+
+    <p class="t-label" style="margin:40px 0 4px">Tech chip</p>
+    <div class="demo-cats">
+      <div><h3>Frontend</h3>
+        <div class="demo-chiprow"><span class="demo-chip">Angular</span><span class="demo-chip">React</span><span class="demo-chip">TypeScript</span></div>
+      </div>
+      <div><h3>IA &amp; ML</h3>
+        <div class="demo-chiprow"><span class="demo-chip">OpenAI</span><span class="demo-chip">Claude/Anthropic</span><span class="demo-chip">Azure AI</span></div>
+      </div>
+    </div>
+
+    <p class="t-label" style="margin:40px 0 4px">Photo cell — geometría real del grid</p>
+    <div class="demo-photo">
+      <div class="cell" style="grid-column:span 2;grid-row:span 2"><img src="assets/landscape-01.webp" alt="Paisaje 1" loading="lazy"></div>
+      <div class="cell"><img src="assets/landscape-02.webp" alt="Paisaje 2" loading="lazy"></div>
+      <div class="cell"><img src="assets/landscape-03.webp" alt="Paisaje 3" loading="lazy"></div>
+    </div>
+
+    <p class="t-label" style="margin:40px 0 4px">Footer link</p>
+    <footer class="demo-footer">
+      <a href="https://linkedin.com/in/luis-ruiz" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span></a>
+      <span class="dot">·</span>
+      <a href="https://github.com/luis-ruiz" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span>GitHub</span></a>
+    </footer>
+
+    <p class="t-label" style="margin:40px 0 4px">Sketch stroke — draw-in 0.8 s (rough.js real, `skills-underline.svg`)</p>
+    <div class="demo-sketch">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 18" width="320" height="18" fill="none" aria-hidden="true">
+        <path d="M -1.076860438810411 13.609744928369905 C 63.51585429003476 16.808925606996077 126.52740077116904 13.85680259395506 317.6416351460885 11.326637137375487 M 0.03362466360964329 12.36785055410914 C 72.36992211981281 11.878501743308677 146.20480193800162 11.961566905866125 319.2346395356593 9.070953375093985" stroke="#1A1A18" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+</main>
+</body>
+</html>

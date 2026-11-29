@@ -45,3 +45,6 @@ coverage/
 # .pnpm-patches/ → intentionally committed
 
 .atl
+
+# duplicated image copies for self-contained design artboards (originals live in src/assets)
+design/**/assets/

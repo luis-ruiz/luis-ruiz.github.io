@@ -36,7 +36,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 | T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | inline | `ce0b44f` + `61d64b5` ✅ |
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | worker | `?` ✅ |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | worker | `c2b99ab` ✅ |
-| T5 | F3 | Sistema visual v2: tokens en `@theme`, escala tipográfica, piel nueva | S5 | worker | — |
+| T5 | F3 | Sistema visual v2 + tres direcciones | S5 | worker | `?` (direcciones en `design/v2-directions/`) |
 | T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | — |
 | T7 | F6 | Gates de `taste-skill` + `web-features` en verificación local/CI | S9 | inline | — |
 
@@ -86,3 +86,7 @@ Hallazgo colateral del worker: el CSS de 22,5 KB medido en T2 no era reproducibl
 L10 (T4 cerrado, con corrección del padre): un `@graph` por ruta con `Person` (`@id` lruiz.mx#luis-ruiz) y `CreativeWork` para la fotografía, construido desde `src/i18n` — `/en/` no emite español. Se eligió `CreativeWork` y no `ImageGallery` (que es un subtipo de `WebPage`, no una obra). `llms.txt` con las dos rutas; `llms-full.txt` omitido a propósito. Skip-link traducido con clave `a11y` agregada a ambos idiomas para no romper el test de paridad.
 **Corrección del padre:** el `<footer>` había quedado dentro de `<main>`, lo que lo saca como landmark de página. `BaseLayout` ahora lo renderiza por slot con nombre después de `main` y las dos páginas pasan `FooterLinks` por ese slot. Verificado en el HTML emitido: skip-link antes de `main`, footer después de `</main>`, ld+json parsea en ambas rutas.
 Forma de publicación pendiente de decisión: la rama acumula 578 líneas autoradas en 13 commits, por encima del slice de ~400. Opciones al publicar: un PR por task (chained) o un PR único con commits por task.
+
+L11 (T5a entregado): `design/system.md` + `design/system.html` sincronizados desde `src/styles/global.css` (4 colores, 2 familias, sin sombras; espaciado y radio registrados como valores observados en utilidades, no inventados). Tres direcciones en `design/v2-directions/`: 01 Prensa editorial (profundiza el clima de papel), 02 Cuarto de pruebas (fotográfica/cinematográfica, placas B/N sobre negro cálido con marcas de corte dibujadas), 03 Mesa de trabajo (dos voces, serif humana + mono de máquina, sin fondo oscuro ni gradientes). Manifiesto `design.json` con `feature` apuntando a este documento.
+Elección de dirección: **pendiente del humano**, en revisión sobre el canvas. Las tres usan solo los 4 colores del sistema (más pasos alfa) y conservan fotografía B/N real y trazos `rough.js` inlineados verbatim; 03 declara un token nuevo, `--font-mono`, con stack del sistema y sin CDN.
+Nota de repo: las copias de imágenes para que los artboards sean autocontenidos quedaron en `design/**/assets/` y se ignoran en git (2,3 MB duplicados de `src/assets`).
