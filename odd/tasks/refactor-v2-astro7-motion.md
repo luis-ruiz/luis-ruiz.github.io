@@ -32,7 +32,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 | ID | Fase | Qué | Specs | Ruta | Commit |
 |---|---|---|---|---|---|
 | T1 | F0 | Piloto de skills en `.agents/skills/` + Node 22 en `.nvmrc` | S2, S3 | inline | `f59d88c` + `d16775a` ✅ |
-| T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | worker | — |
+| T2 | F1 | Astro 4.16 → 7.x, Tailwind 4 por Vite, Motion 14 | S1 | inline | `ce0b44f` + `61d64b5` ✅ |
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | inline | — |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | inline | — |
 | T5 | F3 | Sistema visual v2: tokens en `@theme`, escala tipográfica, piel nueva | S5 | worker | — |
@@ -71,3 +71,7 @@ L5 (T1 cerrado): vendorizados `modern-web-guidance` (211 guías) y `design-taste
 Nota de slice: el conteo de líneas de `f59d88c` (62.6k) es **contenido vendorizado de terceros**, no autoría. Los slices revisables de aquí en adelante se cortan por task.
 
 L6 (prerrequisito detectado para T2): el `pnpm` local es 12.23.0 y rechaza el campo `pnpm.patchedDependencies` de `package.json` (`ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`); el workflow fija pnpm 10. Antes de migrar hay que mover esa config a `pnpm-workspace.yaml` y fijar `packageManager` para que local y CI coincidan.
+
+L7 (T2 cerrado): Astro 4.16 → 5 (`ce0b44f`) → 7.4.13 + Tailwind 4.3.5 por `@tailwindcss/vite` + Motion 14.14 (`61d64b5`). El patch local de `@astrojs/sitemap` se eliminó: con sitemap 3.7.6 el build genera `sitemap-index.xml` y `sitemap-0.xml` sin él. Node quedó en **24.22.2**, no 22.22.0: Astro 7 exige `>= 22.23.4`. `tailwind.config.mjs` desapareció; los tokens viven en `@theme` dentro de `global.css`.
+Hallazgo de Astro 7: `astro dev` y `astro preview` corren como **daemons desacoplados**, lo que rompe el `webServer` de Playwright. Los smoke tests ahora sirven `dist/` con `scripts/serve-dist.mjs` en primer plano y se restringen a `*.spec.ts` (antes Playwright intentaba ejecutar el suite de Vitest).
+Verificado: build (2 páginas + sitemap), 5 tests Vitest, 9 smoke Playwright, tokens y fuentes presentes en el CSS emitido. CSS pasó de 12.6 KB a 22.5 KB (Tailwind 4 emite más base); revisar en T3.
