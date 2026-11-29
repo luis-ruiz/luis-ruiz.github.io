@@ -1,16 +1,21 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  --color-background: #FAFAF8;
-  --color-ink: #1A1A18;
-  --color-slate: #64748B;
-  --color-accent: #2B3A52;
+/*
+ * Design tokens. In Tailwind 4 these are the source of truth: `--color-*`
+ * generates bg-/text-/border-/ring- utilities and `--font-*` generates the
+ * font-family utilities, so no tailwind.config.mjs is needed.
+ */
+@theme {
+  --color-background: #fafaf8;
+  --color-ink: #1a1a18;
+  --color-slate: #64748b;
+  --color-accent: #2b3a52;
 
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
+}
 
+:root {
   --sketch-draw-duration: 0.8s;
 }
 
@@ -21,7 +26,12 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-serif;
   }
 }
