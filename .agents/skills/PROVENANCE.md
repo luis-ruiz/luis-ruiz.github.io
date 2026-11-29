@@ -4,6 +4,12 @@ Pilot of project-scoped agent skills for **Pi only**. Nothing here is installed 
 
 Pi discovers project skills at `.agents/skills/<name>/SKILL.md` (Agent Skills spec; searched from the working directory up to the repository root).
 
+## Version control
+
+`.agents/` is listed in `.gitignore`: the vendored trees are third-party content and are **not** committed. This file is the only exception — it is tracked explicitly with `git add -f .agents/skills/PROVENANCE.md`, so the pilot can be reproduced from the repository without carrying ~2,500 upstream files and their diffs.
+
+Anything that changes the skill set has to be recorded here, because a fresh clone will not have the skills until the clone step below runs.
+
 | Skill | Source | Commit | Licence | What was kept |
 |---|---|---|---|---|
 | `modern-web-guidance` | https://github.com/GoogleChrome/modern-web-guidance | `2b4aa13` | Apache-2.0 (`LICENSE`) | `SKILL.md` + `guides/` (211 guides, 269 features across 17 disciplines). Unmodified. |
