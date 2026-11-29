@@ -13,11 +13,16 @@ Anything that changes the skill set has to be recorded here, because a fresh clo
 | Skill | Source | Commit | Licence | What was kept |
 |---|---|---|---|---|
 | `modern-web-guidance` | https://github.com/GoogleChrome/modern-web-guidance | `2b4aa13` | Apache-2.0 (`LICENSE`) | `SKILL.md` + `guides/` (211 guides, 269 features across 17 disciplines). Unmodified. |
-| `design-taste-frontend` | https://github.com/Leonxlnx/taste-skill | `952435f` | MIT (`LICENSE`) | `SKILL.md` (frontmatter trimmed, see below), `references/` (21 files), `scripts/` (12 gates), `library/` (`palettes.json`, `type.json`). |
+| `design-taste-frontend` | https://github.com/Leonxlnx/taste-skill | `952435f` | MIT (`LICENSE`) | `SKILL.md` (frontmatter trimmed, see below), `references/` (21 files), `scripts/` (5 gates), `library/` (`palettes.json`, `type.json`). |
 | `web-craft` | `~/Develop/video-factory/.pi/skills/motionmaxxing` (local) | n/a | Apache-2.0 (`LICENSE`) | `references/{slop,type,layout,brand}.md` verbatim; `SKILL.md` written for this project. |
 
 ## Deliberate deviations
 
+0. **`scripts/gate.mjs` is not vendored.** It is the interactive build-loop gate: it needs a
+`.taste-skill/build.json` ledger that `--start` creates and that our workflow never produces (this
+project tracks work as tasks plus commits). `scripts/consistency.mjs` is the audit that matters
+here — it renders the page and prints PASS/WARN/FAIL per rule — and it is self-contained. Dropping
+`gate.mjs` keeps the skill honest about what it can actually enforce.
 1. **`design-taste-frontend/SKILL.md`: the `hooks:` frontmatter block was removed.** It declares a Claude Code `Stop` hook; Pi has no such hook mechanism, and a stale hook in a vendored file is worse than none. The gates are run explicitly instead:
    - `node .agents/skills/design-taste-frontend/scripts/consistency.mjs <url>`
    - `node .agents/skills/design-taste-frontend/scripts/gate.mjs`

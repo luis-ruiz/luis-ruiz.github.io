@@ -37,7 +37,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 | T3 | F2 | Imágenes responsivas (`srcset`/`sizes`, AVIF) + fuentes self-hosted | S6 | worker | `?` ✅ |
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | worker | `c2b99ab` ✅ |
 | T5 | F3 | Sistema visual v2 + dirección 01 implementada | S5 | worker | `bc61a58` + `b8d92f1` ✅ |
-| T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | — |
+| T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | `e4bb324` ✅ |
 | T7 | F6 | Gates de `taste-skill` + `web-features` en verificación local/CI | S9 | inline | — |
 
 ## Log
@@ -98,3 +98,9 @@ Causas reales de la segunda ronda: (1) el mask del h1 era la caja de línea de 1
 Bugs preexistentes corregidos de paso: `SketchSVG` usaba `document.currentScript.previousElementSibling`, que es `null` en módulos empaquetados por Astro, así que el trazo nunca se dibujaba fuera del hero; y un nodo de texto `---` de un frontmatter duplicado se renderizaba como una marca suelta entre secciones.
 Verificación del padre: miré el render a 1440 (viewport y página completa) y a 390 antes de aceptar; gates en el commit final: 27 `srcset`, 1 `ld+json`, 0 fuentes externas, 24 variantes en 1,07 MB, 5 Vitest + 9 Playwright.
 Follow-up anotado, no bloqueante: `dist/` arrastra **1,25 MB de originales crudos** que solo referencia el JSON-LD; ningún visitante los descarga, pero engordan el deploy. Se puede apuntar el `CreativeWork` a las URLs transformadas.
+
+L14 (T6 cerrado): transición cross-document por CSS (`@view-transition { navigation: auto }`) entre `/` y `/en/`, con el toggle de idioma como único elemento nombrado; sin router de cliente. Reveals de sección con `animation-timeline: view()` dentro de `@supports` y `no-preference`, revelando por clip-path y escala —nunca por fade—, sin JS de fallback y sin estados iniciales ocultos en navegadores sin soporte. Lightbox con `<dialog>` nativo (`closedby`, `showModal`, `method=dialog`), 47 líneas de script inline y sin dependencias; carga una variante **sin recortar** generada en build (960/1280w, q60) en vez de agrandar un thumbnail; foco entra y vuelve solo.
+`motion` quedó eliminado: tras T5b ningún componente lo importaba.
+Dos trampas resueltas: Lightning CSS pliega `animation-timeline` dentro del shorthand `animation`, que Chromium rechaza —se resolvió con indirección por `var()`—; y el preflight de Tailwind anula el centrado nativo del `dialog`, restaurado explícitamente. Guarda de impresión para que las secciones no salgan en blanco.
+Verificación del padre: build propio, `srcset="` = 27 (el conteo de 29 incluye dos asignaciones `.srcset=` en el JS del lightbox), 1 ld+json, 0 fuentes externas, 5 Vitest + 9 Playwright, re-ejecución del chequeo de 15 aserciones en navegador (todas PASS) y revisión visual del lightbox.
+L15 (deuda técnica del piloto, cerrada sin parchear terceros): `scripts/gate.mjs` dejó de vendorizarse. No es un workaround para el linter: es el gate del *build-loop* interactivo, que exige un ledger `.taste-skill/build.json` que `--start` crea y que este flujo —tareas y commits— nunca produce. `consistency.mjs` es el auditor que sí corre y produce PASS/WARN/FAIL por regla. Con eso desapareció el hallazgo de severidad alta que se venía arrastrando sobre código vendorizado.
