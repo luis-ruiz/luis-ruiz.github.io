@@ -1,0 +1,34 @@
+{
+  "ignore": [
+    "/.agents/skills/",
+    "/dist/",
+    "/node_modules/"
+  ],
+  "rules": {
+    "no-unused-vars": {
+      "ignorePaths": [
+        "/.agents/skills/"
+      ]
+    },
+    "unchecked-throwing-call-js": {
+      "ignorePaths": [
+        "/.agents/skills/"
+      ]
+    },
+    "no-conditional-empty-object-spread-js": {
+      "ignorePaths": [
+        "/.agents/skills/"
+      ]
+    },
+    "no-await-expression-member-js": {
+      "ignorePaths": [
+        "/.agents/skills/"
+      ]
+    },
+    "slop": {
+      "ignorePaths": [
+        "/.agents/skills/"
+      ]
+    }
+  }
+}
