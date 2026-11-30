@@ -1,5 +1,5 @@
 {
-  "title": "v3 — la entrada, el monograma, su acento y su trazo",
+  "title": "v3 — la entrada, el monograma, su acento y el método del dibujo técnico",
   "brief": "Trabajar la marca LR en el idioma de este sitio: storyboard de la entrada, variantes sobre el logo original, color del acento y el trazo escribiéndose. Los cuatro tableros están aprobados e implementados en la rama feat/v3-intro.",
   "feature": "odd/tasks/v3-intro.md",
   "artboards": [
@@ -30,6 +30,13 @@
       "tradeoff": "Nueve ejes derivados del dibujo real, 5.982 px de trazo. El esqueleto no reproduce el interior del monograma con exactitud, así que el último cuadro cambia al vector exacto en un solo frame.",
       "width": 1440,
       "height": 1894
+    },
+    {
+      "file": "05-integraciones.html",
+      "title": "Traer el método del dibujo técnico",
+      "tradeoff": "Cuatro integraciones: la caja de construcción en el lightbox, el filete tramado en el ledger, la caja del monograma en el hero y un diagrama del método. Cada una aporta método, no motivo; el riesgo es el pastiche si se suman todas a la vez.",
+      "width": 1440,
+      "height": 2031
     }
   ]
 }
