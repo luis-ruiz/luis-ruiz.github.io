@@ -17,7 +17,10 @@ export const en = {
     name: 'Luis Ruiz',
     title: 'Software Development Manager & IT Enthusiast',
     passion:
-      '+25 years building technology for education. Now at the intersection of AI, autonomous agent teams, and systems that actually matter.',
+      '+25 years building technology for {rotate}. Now at the intersection of AI, autonomous agent teams, and systems that actually matter.',
+    // The rotating word: true variants of similar length, so the paragraph does
+    // not reflow on every swap.
+    rotate: ['education', 'teaching', 'training'],
     cta: 'View skills',
   },
   skills: {

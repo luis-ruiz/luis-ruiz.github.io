@@ -17,7 +17,10 @@ export const es = {
     name: 'Luis Ruiz',
     title: 'Director de Desarrollo de Software & Entusiasta de TI',
     passion:
-      '+25 años construyendo tecnología para la educación. Hoy en el cruce entre IA, equipos autónomos de agentes y sistemas que realmente importan.',
+      '+25 años construyendo tecnología para la {rotate}. Hoy en el cruce entre IA, equipos autónomos de agentes y sistemas que realmente importan.',
+    // La palabra que rota: variantes verdaderas, de largo parecido, para que el
+    // párrafo no se reacomode en cada cambio.
+    rotate: ['educación', 'enseñanza', 'formación'],
     cta: 'Ver habilidades',
   },
   skills: {

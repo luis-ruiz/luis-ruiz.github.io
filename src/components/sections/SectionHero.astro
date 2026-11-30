@@ -14,6 +14,10 @@ interface Props {
 
 const { t, lang } = Astro.props;
 const currentPath = lang === 'es' ? '/' : '/en/';
+
+// La frase del hero lleva un marcador donde va la palabra que rota: así el
+// texto sigue viviendo en i18n y el componente no lo parte a mano.
+const [passionBefore, passionAfter] = t.hero.passion.split('{rotate}');
 ---
 
 <!--
@@ -135,7 +139,9 @@ const currentPath = lang === 'es' ? '/' : '/en/';
         </p>
 
         <p class="rise rise-d2 mt-5 max-w-[34em] text-lede font-serif text-ink/80">
-          {t.hero.passion}
+          {passionBefore}<span class="rotate" data-rotate data-words={JSON.stringify(t.hero.rotate)}>{t.hero.rotate[0]}</span>{
+            passionAfter
+          }
         </p>
 
         <!-- CTA -->
@@ -187,3 +193,54 @@ const currentPath = lang === 'es' ? '/' : '/en/';
     </div>
   </div>
 </section>
+
+<style>
+  /* La palabra que rota ocupa un ancho fijo, el de la variante más larga: así el
+     párrafo no se reacomoda cada vez que cambia. */
+  .rotate {
+    display: inline-block;
+    /* la reserva exacta la fija el script midiendo las variantes */
+    text-align: center;
+    transition: opacity 200ms ease-out;
+  }
+
+  .rotate.is-swapping {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rotate {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const slot = document.querySelector<HTMLElement>('[data-rotate]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (slot && !reduced) {
+    const words: string[] = JSON.parse(slot.dataset.words ?? '[]');
+    if (words.length > 1) {
+      // reservar el ancho de la variante más larga con la tipografía real: así
+      // el párrafo no se reacomoda y no queda aire de más alrededor
+      const styles = getComputedStyle(slot);
+      const canvas = document.createElement('canvas').getContext('2d');
+      if (canvas) {
+        canvas.font = `${styles.fontStyle} ${styles.fontWeight} ${styles.fontSize} ${styles.fontFamily}`;
+        const widest = Math.max(...words.map((word) => canvas.measureText(word).width));
+        slot.style.minWidth = `${Math.ceil(widest)}px`;
+      }
+
+      let index = 0;
+      setInterval(() => {
+        slot.classList.add('is-swapping');
+        setTimeout(() => {
+          index = (index + 1) % words.length;
+          slot.textContent = words[index];
+          slot.classList.remove('is-swapping');
+        }, 200);
+      }, 1800);
+    }
+  }
+</script>
