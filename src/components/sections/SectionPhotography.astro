@@ -226,8 +226,25 @@ const lightbox = await Promise.all(
    * primero la medida, después la evidencia. Con prefers-reduced-motion no hay
    * ceremonia y la foto aparece de una.
    */
+  /*
+   * La caja se ajusta a la foto, no al diálogo: el diálogo incluye el pie y el
+   * botón de cerrar, y por eso quedaba cargada hacia abajo.
+   */
+  function layoutBox() {
+    if (!box || !img || !dialog) return;
+    const ir = img.getBoundingClientRect();
+    const dr = dialog.getBoundingClientRect();
+    if (!ir.width || !ir.height) return;
+    box.style.inset = 'auto';
+    box.style.left = `${ir.left - dr.left}px`;
+    box.style.top = `${ir.top - dr.top}px`;
+    box.style.width = `${ir.width}px`;
+    box.style.height = `${ir.height}px`;
+  }
+
   function drawConstructionBox() {
     if (!figure) return;
+    layoutBox();
     if (reducedMotion || boxPaths.length === 0) {
       if (box) box.style.opacity = '0';
       figure.style.opacity = '1';
@@ -246,12 +263,15 @@ const lightbox = await Promise.all(
       path.style.transition = 'stroke-dashoffset 420ms cubic-bezier(0.4, 0, 0.2, 1)';
       path.style.strokeDashoffset = '0';
     }
+    img?.addEventListener('load', layoutBox, { once: true });
     window.setTimeout(() => {
       figure.style.opacity = '1';
       // la caja cede: queda como lámina, no como retícula encima de la foto
       box!.style.opacity = '0.55';
     }, 380);
   }
+
+  window.addEventListener('resize', layoutBox);
 
   dialog?.addEventListener('close', () => {
     if (figure) figure.style.opacity = '0';
@@ -278,6 +298,7 @@ const lightbox = await Promise.all(
     if (fade && figure) {
       const reveal = () => {
         figure.style.opacity = '1';
+        layoutBox();
         img.removeEventListener('load', reveal);
       };
       img.addEventListener('load', reveal);
@@ -395,7 +416,7 @@ const lightbox = await Promise.all(
   /* La caja se apoya sobre el fondo oscuro del diálogo, en el color del papel. */
   .photo-lightbox__box {
     position: absolute;
-    inset: 5%;
+    /* la posición y el tamaño los fija el script contra la foto */
     opacity: 0;
     pointer-events: none;
     transition: opacity 420ms ease-out;
