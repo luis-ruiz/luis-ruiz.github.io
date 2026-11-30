@@ -1,0 +1,120 @@
+---
+// El método, dibujado a mano.
+//
+// Las formas y las flechas vienen de scripts/generate-method-diagram.mjs, que las
+// traza con roughjs: el mismo pulso de las decoraciones, sin librería en el
+// navegador. Los textos se ponen acá, desde i18n, sobre las anclas del generador.
+import layout from '../../assets/sketches/method-diagram.json';
+
+interface Step {
+  title: string;
+  sub: string;
+}
+
+interface Method {
+  title: string;
+  intro: string;
+  steps: Step[];
+  edges: string[];
+  feedback: string;
+  band: string;
+}
+
+interface Props {
+  t: { method: Method };
+}
+
+const { t } = Astro.props;
+const m = t.method;
+---
+
+<section id="method" class="px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-12 grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-end md:gap-16">
+      <h2 class="font-serif text-heading text-ink">{m.title}</h2>
+      <p class="text-narrative text-slate">{m.intro}</p>
+    </div>
+
+    <!-- en pantallas chicas el diagrama se desplaza; nunca se achica hasta ser ilegible -->
+    <div class="-mx-6 overflow-x-auto px-6 pb-2">
+      <svg
+        class="block h-auto w-full min-w-[720px]"
+        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        role="img"
+        aria-label={`${m.title}: ${m.steps.map((s) => s.title).join(' → ')}`}
+        fill="none"
+      >
+        {
+          layout.paths.map((path) => (
+            <path
+              d={path.d}
+              stroke={path.stroke}
+              stroke-width={path.strokeWidth}
+              fill={path.fill}
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          ))
+        }
+
+        {
+          layout.nodes.map((node, i) => (
+            <g>
+              <text
+                x={node.cx}
+                y={node.titleY}
+                text-anchor="middle"
+                class="fill-ink font-sans text-[13px] font-medium tracking-[0.1em] uppercase"
+              >
+                {m.steps[i].title}
+              </text>
+              <text
+                x={node.cx}
+                y={node.subY}
+                text-anchor="middle"
+                class="fill-slate font-sans text-[11.5px]"
+              >
+                {m.steps[i].sub}
+              </text>
+            </g>
+          ))
+        }
+
+        {
+          layout.edges.map((edge, i) => (
+            <text
+              x={edge.cx}
+              y={edge.y}
+              text-anchor="middle"
+              class="fill-slate font-mono text-[9px] tracking-[0.12em] uppercase"
+            >
+              {m.edges[i]}
+            </text>
+          ))
+        }
+
+        <text
+          x={layout.feedback.cx}
+          y={layout.feedback.y}
+          text-anchor="middle"
+          class="fill-slate font-mono text-[9px] tracking-[0.12em] uppercase"
+        >
+          {m.feedback}
+        </text>
+
+        <text
+          x={layout.band.cx}
+          y={layout.band.y}
+          text-anchor="middle"
+          class="fill-ink font-mono text-[10px] tracking-[0.16em] uppercase"
+          stroke="var(--color-background)"
+          stroke-width="5"
+          paint-order="stroke"
+          stroke-linejoin="round"
+        >
+          {m.band}
+        </text>
+      </svg>
+    </div>
+  </div>
+</section>

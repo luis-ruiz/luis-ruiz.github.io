@@ -2,6 +2,21 @@ export const es = {
   intro: {
     words: 'aprender · construir · enseñar',
   },
+  method: {
+    title: 'Cómo trabajo',
+    intro:
+      'Un problema entra, se explora antes de tocarlo, las decisiones que no son mías vuelven a quien corresponde, se construye en unidades chicas y se entrega con evidencia. Nada de eso ocurre fuera de los límites y permisos que alguien definió antes.',
+    steps: [
+      { title: 'Pedido', sub: 'qué hay que lograr' },
+      { title: 'Explorar', sub: 'leer antes de tocar' },
+      { title: 'Decidir', sub: 'lo tuyo, no lo mío' },
+      { title: 'Construir', sub: 'unidades chicas' },
+      { title: 'Verificar', sub: 'evidencia, no opinión' },
+    ],
+    edges: ['entender', 'acordar', 'acotar', 'medir'],
+    feedback: 'si falla, vuelve',
+    band: 'límites y permisos',
+  },
   meta: {
     title: 'Luis Ruiz — Director de Desarrollo de Software & Entusiasta de TI',
     description:

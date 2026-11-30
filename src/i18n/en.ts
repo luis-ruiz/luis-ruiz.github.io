@@ -2,6 +2,21 @@ export const en = {
   intro: {
     words: 'learn · build · teach',
   },
+  method: {
+    title: 'How I work',
+    intro:
+      'A problem arrives, the ground is read before anything is touched, the decisions that are not mine go back to whoever owns them, the work is built in small units, and it ships with evidence. None of that happens outside the limits and permissions someone set first.',
+    steps: [
+      { title: 'Request', sub: 'what must be achieved' },
+      { title: 'Explore', sub: 'read before touching' },
+      { title: 'Decide', sub: 'yours, not mine' },
+      { title: 'Build', sub: 'small units' },
+      { title: 'Verify', sub: 'evidence, not opinion' },
+    ],
+    edges: ['understand', 'agree', 'bound', 'measure'],
+    feedback: 'if it fails, go back',
+    band: 'limits and permissions',
+  },
   meta: {
     title: 'Luis Ruiz — Software Development Manager & IT Enthusiast',
     description:
