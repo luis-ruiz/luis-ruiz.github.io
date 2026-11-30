@@ -56,6 +56,8 @@ export const es = {
     title: 'Fotografía',
     intro:
       'Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.',
+    previous: 'Fotografía anterior',
+    next: 'Fotografía siguiente',
     close: 'Cerrar',
     // Alt de las seis fotos, en el orden del grid de SectionPhotography.
     // Solo lo visible en el cuadro: sin lugares, fechas ni datos de cámara.

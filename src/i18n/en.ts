@@ -56,6 +56,8 @@ export const en = {
     title: 'Photography',
     intro:
       'Capturing moments that tell stories. Black and white photography lets me focus on what matters: light, form, and emotion.',
+    previous: 'Previous photograph',
+    next: 'Next photograph',
     close: 'Close',
     // Alt text for the six photographs, in the grid order of SectionPhotography.
     // Only what is visible in the frame: no places, dates or camera details.
