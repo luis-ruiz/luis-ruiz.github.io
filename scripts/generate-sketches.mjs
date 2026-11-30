@@ -37,6 +37,25 @@ const sketches = [
     ],
   },
   {
+    // Caja de construcción del lightbox: el rectángulo que contiene la foto, sus
+    // ejes y sus marcas de medida. Se traza antes de que la foto aparezca.
+    name: 'lightbox-box',
+    width: 640,
+    height: 460,
+    generate: () => [
+      generator.line(18, 18, 622, 18, { seed: 900, roughness: 1.1 }),
+      generator.line(622, 18, 622, 442, { seed: 901, roughness: 1.1 }),
+      generator.line(622, 442, 18, 442, { seed: 902, roughness: 1.1 }),
+      generator.line(18, 442, 18, 18, { seed: 903, roughness: 1.1 }),
+      // ejes
+      generator.line(320, 18, 320, 442, { seed: 904, roughness: 1.4, strokeWidth: 0.9 }),
+      generator.line(18, 230, 622, 230, { seed: 905, roughness: 1.4, strokeWidth: 0.9 }),
+      // marcas de medida sobre el eje horizontal
+      generator.line(169, 221, 169, 239, { seed: 906, roughness: 0.8, strokeWidth: 0.9 }),
+      generator.line(471, 221, 471, 239, { seed: 907, roughness: 0.8, strokeWidth: 0.9 }),
+    ],
+  },
+  {
     // Single expressive underline — one confident stroke
     name: 'skills-underline',
     width: 320,
