@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "6sy3zmcr",
+      "file": "02-monogram.html",
+      "selector": "body > div > div:nth-of-type(2) > div:nth-of-type(1)",
+      "excerpt": "A · DIRECCIÓN Un solo trazo 200 96 32 16",
+      "comment": "exploremos más sobre esta idea, si es necesario usa el agente de gemini",
+      "createdAt": "2026-11-30T15:46:17.446Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T15:49:07.408Z",
+      "resolvedAt": "2026-11-30T15:52:40.955Z",
+      "resolution": "A abierta en seis variantes (temblor leve, lomo a mano, contorno+relleno, tiza de carbón con feTurbulence, pluma modulada, una sola línea) con veredicto a 16 px; storyboard ahora en 8 cuadros con contorno→relleno y el marco dibujado a carbón."
+    },
+    {
+      "id": "0be8pc9n",
+      "file": "01-storyboard.html",
+      "selector": "body > div > div:nth-of-type(4) > div:nth-of-type(1) > svg",
+      "excerpt": "",
+      "comment": "En el ejemplo, las letras primero se dibuja el contorno y luego se rellenan con una animación",
+      "createdAt": "2026-11-30T15:48:11.547Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T15:49:07.408Z",
+      "resolvedAt": "2026-11-30T15:52:40.955Z",
+      "resolution": "A abierta en seis variantes (temblor leve, lomo a mano, contorno+relleno, tiza de carbón con feTurbulence, pluma modulada, una sola línea) con veredicto a 16 px; storyboard ahora en 8 cuadros con contorno→relleno y el marco dibujado a carbón."
+    },
+    {
+      "id": "y30ll7c8",
+      "file": "01-storyboard.html",
+      "selector": "body > div > div:nth-of-type(3) > div:nth-of-type(1) > svg",
+      "excerpt": "",
+      "comment": "genera una versión como si el cuadrado estuviera dibujada con lapiz o con tiza de carbón",
+      "createdAt": "2026-11-30T15:49:02.001Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T15:49:07.408Z",
+      "resolvedAt": "2026-11-30T15:52:40.955Z",
+      "resolution": "A abierta en seis variantes (temblor leve, lomo a mano, contorno+relleno, tiza de carbón con feTurbulence, pluma modulada, una sola línea) con veredicto a 16 px; storyboard ahora en 8 cuadros con contorno→relleno y el marco dibujado a carbón."
+    },
+    {
+      "id": "mg6zcvx4",
+      "file": "02-monogram.html",
+      "selector": "body > div > div:nth-of-type(2) > div:nth-of-type(1)",
+      "excerpt": "A1 Temblor leve 150 96 32 16",
+      "comment": "has una prueba con el logo actual",
+      "createdAt": "2026-11-30T16:03:22.688Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T16:03:28.130Z",
+      "resolvedAt": "2026-11-30T16:06:14.907Z",
+      "resolution": "Agregado A0: el logo actual a 150/96/32/16 en raster y la misma geometría con el temblor de A1 aplicado, más la comparación en papel y en tinta. Confirma que el doble trazo fino muere a 32 px."
+    },
+    {
+      "id": "jbhfrg23",
+      "file": "02-monogram.html",
+      "selector": "body > div > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+      "excerpt": "150 · actual 96 · actual 32 · actual 16 · actual",
+      "comment": "me sigue gustando más la versión original que las propuestas, genera algunas variantes sobre el original",
+      "createdAt": "2026-11-30T17:08:01.946Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T17:08:01.986Z",
+      "resolvedAt": "2026-11-30T17:11:21.661Z",
+      "resolution": "Reescrito el tablero: cinco variantes derivadas del logo original (separación óptica, extremos abiertos, dos tamaños ópticos, tick estructural, hueco solo en el asta) más A0 como referencia y una tira de comparación con las de trazo a mano."
+    },
+    {
+      "id": "1na71wsk",
+      "file": "01-storyboard.html",
+      "selector": "body > div > div:nth-of-type(3) > div:nth-of-type(1) > svg",
+      "excerpt": "",
+      "comment": "dejalo como estaba, no me gusto el efecto",
+      "createdAt": "2026-11-30T17:08:47.212Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T17:08:47.242Z",
+      "resolvedAt": "2026-11-30T17:12:28.118Z",
+      "resolution": "Revertido: el cuadro 3 vuelve al monograma dibujado en un solo gesto (sin contorno ni relleno separados) y el storyboard vuelve a siete cuadros y 4,6 s."
+    },
+    {
+      "id": "lpvglyaw",
+      "file": "01-storyboard.html",
+      "selector": "body > div",
+      "excerpt": "La entrada, cuadro por cuadro Siete cuadros, 4,6 segundos. El principio que tomamos del referente no es su paleta sino su mecánica: la entrada se gana, la marca se escribe, y el marco que la contiene termina siendo la página. El marco del cuadro 2 se traza como una línea limpia, de un solo trazo: el",
+      "comment": "genera esta version pero con el logo original",
+      "createdAt": "2026-11-30T17:26:22.480Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T17:26:22.526Z",
+      "resolvedAt": "2026-11-30T17:27:47.022Z",
+      "resolution": "El storyboard ahora usa el logo original en los cinco cuadros donde aparece: doble línea por dos trazos superpuestos, asta duplicada, R hueca y el tick gris."
+    },
+    {
+      "id": "gqf6pqc8",
+      "file": "01-storyboard.html",
+      "selector": "body > div",
+      "excerpt": "La entrada, cuadro por cuadro Siete cuadros, 4,6 segundos, con tu logo actual —doble línea, asta duplicada, contorno hueco y el tick gris—. El principio que tomamos del referente no es su paleta sino su mecánica: la entrada se gana, la marca se escribe, y el marco que la contiene termina siendo la p",
+      "comment": "utiliza la version a0 - referencia, del logo",
+      "createdAt": "2026-11-30T17:27:54.265Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T17:27:54.301Z",
+      "resolvedAt": "2026-11-30T17:29:06.111Z",
+      "resolution": "Las cinco apariciones del monograma usan ahora el archivo real del logo (A0 referencia); el cuadro 3 explica que con un mapa de bits la entrada es revelado por máscara, no trazo."
+    },
+    {
+      "id": "lz2dor6a",
+      "file": "03-accent.html",
+      "selector": "body > div > div:nth-of-type(3) > div:nth-of-type(1)",
+      "excerpt": "02 · ROJO CORRECCIÓN #B3261E 180 96 48",
+      "comment": "no se ve el acento en el logo",
+      "createdAt": "2026-11-30T18:22:58.794Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T18:22:58.854Z",
+      "resolvedAt": "2026-11-30T18:24:50.009Z",
+      "resolution": "El acento ahora se hornea: un SVG por color (logo-gris/rojo/cianotipo/verde.svg) con los paths acentuados sustituidos, más un recorte de detalle por zoom."
+    },
+    {
+      "id": "qgv9vk81",
+      "file": "04-stroke.html",
+      "selector": "#live > svg",
+      "excerpt": "",
+      "comment": "la linea roja al dibuarse, se pinta en negro y al final cambia de color repentinamente, se puede escribir desde el inicio en rojo?",
+      "createdAt": "2026-11-30T18:58:15.592Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T18:58:15.641Z",
+      "resolvedAt": "2026-11-30T18:59:18.848Z",
+      "resolution": "Los ejes del acento llevan clase propia y se dibujan en rojo desde el primer píxel; el punto se agregó como círculo relleno que aparece cuando arranca el acento."
+    },
+    {
+      "id": "bqsdvbap",
+      "file": "04-stroke.html",
+      "selector": "#live > svg > circle",
+      "excerpt": "",
+      "comment": "al dibujarse aparece un circulo semitransparente negro, mas grande que el circulo final, se puede eliminar y dejar solo el circulo rojo?",
+      "createdAt": "2026-11-30T19:03:03.894Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T19:03:03.942Z",
+      "resolvedAt": "2026-11-30T19:03:39.035Z",
+      "resolution": "El círculo heredaba el stroke de tinta del SVG (20 px), que era el aro oscuro; ahora lleva stroke: none y queda sólo el punto rojo."
+    },
+    {
+      "id": "5odq8p4p",
+      "file": "04-stroke.html",
+      "selector": "#live > svg",
+      "excerpt": "",
+      "comment": "Al finalizar de dibujarse aparece un parpadeo que hace que se vea raro",
+      "createdAt": "2026-11-30T19:08:00.302Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T19:08:00.354Z",
+      "resolvedAt": "2026-11-30T19:08:34.977Z",
+      "resolution": "Se quitaron las transiciones de 220 ms del cruce: el cambio de ejes a vector exacto ocurre en un solo cuadro, sin superposición de las dos capas."
+    },
+    {
+      "id": "ge02ayoo",
+      "file": "04-stroke.html",
+      "selector": "#frames > figure:nth-of-type(1) > div > svg > path:nth-of-type(1)",
+      "excerpt": "",
+      "comment": "Al finalizar este trazo, la R tiene una terminación en la parte inferior derecha que no coincide con el logo original",
+      "createdAt": "2026-11-30T19:13:07.033Z",
+      "status": "resolved",
+      "sentAt": "2026-11-30T19:13:07.084Z",
+      "resolvedAt": "2026-11-30T19:15:40.683Z",
+      "resolution": "El trazador ahora limpia espolones finales: el eje de la pata de la R ya no dobla sobre el pie. Además descarta fragmentos de menos de 25 px, así quedan 9 ejes largos en lugar de 39 migas."
+    }
+  ]
+}

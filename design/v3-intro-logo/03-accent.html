@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El acento del monograma — cuatro colores</title>
+<style>
+  :root {
+    --paper: #fafaf8; --ink: #1a1a18; --slate: #64748b; --accent: #2b3a52;
+    --serif: 'Lora', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { max-width: 1080px; margin: 0 auto; padding: 72px 32px 110px; }
+  .lede { display: grid; grid-template-columns: 1fr 330px; gap: 46px; align-items: end; border-bottom: 1px solid rgb(26 26 24 / .12); padding-bottom: 28px; margin-bottom: 8px; }
+  h1 { font-family: var(--serif); font-size: 50px; line-height: 1.05; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  .lede p { margin: 0; color: var(--slate); font-size: 15px; line-height: 1.6; }
+  .lead-note { font-family: var(--mono); font-size: 11.5px; color: var(--slate); line-height: 1.7; margin: 22px 0 0; }
+  .var { display: grid; grid-template-columns: 420px 1fr; gap: 44px; padding: 38px 0; border-bottom: 1px solid rgb(26 26 24 / .1); align-items: start; }
+  .var:last-of-type { border-bottom: 0; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+  .hexline { display: flex; align-items: center; gap: 10px; margin: 10px 0 16px; }
+  .swatch { width: 22px; height: 22px; display: inline-block; border-radius: 2px; }
+  .hexline code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .scale { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+  .scale figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .scale figcaption { font-family: var(--mono); font-size: 10px; color: var(--slate); }
+  .detail { width: 150px; height: 110px; background-repeat: no-repeat; background-size: 330%; background-position: 46% 63%; }
+  .arg { font-size: 14.5px; line-height: 1.65; margin: 0 0 10px; }
+  .note { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0 0 12px; }
+  .ct { font-family: var(--mono); font-size: 11px; color: var(--slate); letter-spacing: .05em; }
+  footer { margin-top: 44px; font-family: var(--mono); font-size: 11px; color: var(--slate); line-height: 1.7; }
+  @media (max-width: 900px) { .lede, .var { grid-template-columns: 1fr; gap: 24px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="lede">
+    <h1>El acento: cuatro colores para el punto y la línea</h1>
+    <p>El punto del encuentro y la línea que baja son la única pieza del monograma que no es tinta. Cada variante es un archivo SVG propio con el acento horneado: se ve igual en cualquier navegador, sin variables ni herencia.</p>
+  </div>
+  <p class="lead-note">Cuatro archivos de ~10 KB en <code>assets/logo-{gris,rojo,cianotipo,verde}.svg</code>. Ninguno toca la tinta del monograma.</p>
+
+  <div class="var">
+    <div>
+      <div class="tag">01 · gris actual</div>
+      <div class="hexline"><span class="swatch" style="background:#64748B"></span><code>#64748B</code></div>
+      <div class="scale">
+        <figure><img src="assets/logo-gris.svg" alt="Monograma LR con acento gris actual" width="180" height="180"><figcaption>180</figcaption></figure>
+        <figure><img src="assets/logo-gris.svg" alt="" width="96" height="96"><figcaption>96</figcaption></figure>
+        <figure><img src="assets/logo-gris.svg" alt="" width="48" height="48"><figcaption>48</figcaption></figure>
+        <figure><div class="detail" style="background-image:url(assets/logo-gris.svg)" role="img" aria-label="Detalle del acento"></div><figcaption>detalle</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <p class="arg">El de hoy. Neutro, no compite con nada, pero tampoco dice nada.</p>
+      <p class="note">Es el `#64748b` de tu paleta: funciona como detalle, no como acento.</p>
+      <p class="ct">Contraste: 4.55:1 sobre papel · 3.66:1 sobre tinta</p>
+    </div>
+  </div>
+  <div class="var">
+    <div>
+      <div class="tag">02 · rojo corrección</div>
+      <div class="hexline"><span class="swatch" style="background:#B3261E"></span><code>#B3261E</code></div>
+      <div class="scale">
+        <figure><img src="assets/logo-rojo.svg" alt="Monograma LR con acento rojo corrección" width="180" height="180"><figcaption>180</figcaption></figure>
+        <figure><img src="assets/logo-rojo.svg" alt="" width="96" height="96"><figcaption>96</figcaption></figure>
+        <figure><img src="assets/logo-rojo.svg" alt="" width="48" height="48"><figcaption>48</figcaption></figure>
+        <figure><div class="detail" style="background-image:url(assets/logo-rojo.svg)" role="img" aria-label="Detalle del acento"></div><figcaption>detalle</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <p class="arg">El rojo de la prueba de imprenta y del lápiz del docente: la marca del ojo humano sobre el papel.</p>
+      <p class="note">Conceptualmente es el más fuerte de los cuatro: en educación, el rojo es la señal de «esto se revisó».</p>
+      <p class="ct">Contraste: 6.25:1 sobre papel · 2.67:1 sobre tinta</p>
+    </div>
+  </div>
+  <div class="var">
+    <div>
+      <div class="tag">03 · azul cianotipo</div>
+      <div class="hexline"><span class="swatch" style="background:#1B3A6B"></span><code>#1B3A6B</code></div>
+      <div class="scale">
+        <figure><img src="assets/logo-cianotipo.svg" alt="Monograma LR con acento azul cianotipo" width="180" height="180"><figcaption>180</figcaption></figure>
+        <figure><img src="assets/logo-cianotipo.svg" alt="" width="96" height="96"><figcaption>96</figcaption></figure>
+        <figure><img src="assets/logo-cianotipo.svg" alt="" width="48" height="48"><figcaption>48</figcaption></figure>
+        <figure><div class="detail" style="background-image:url(assets/logo-cianotipo.svg)" role="img" aria-label="Detalle del acento"></div><figcaption>detalle</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <p class="arg">El azul del plano técnico. Tu logo ya está dibujado como un plano: esto lo declara.</p>
+      <p class="note">El más coherente con la geometría de la marca; pero compite con el `#2b3a52` que el sitio ya usa como acento.</p>
+      <p class="ct">Contraste: 10.78:1 sobre papel · 1.55:1 sobre tinta</p>
+    </div>
+  </div>
+  <div class="var">
+    <div>
+      <div class="tag">04 · verde tinta</div>
+      <div class="hexline"><span class="swatch" style="background:#2F5D4A"></span><code>#2F5D4A</code></div>
+      <div class="scale">
+        <figure><img src="assets/logo-verde.svg" alt="Monograma LR con acento verde tinta" width="180" height="180"><figcaption>180</figcaption></figure>
+        <figure><img src="assets/logo-verde.svg" alt="" width="96" height="96"><figcaption>96</figcaption></figure>
+        <figure><img src="assets/logo-verde.svg" alt="" width="48" height="48"><figcaption>48</figcaption></figure>
+        <figure><div class="detail" style="background-image:url(assets/logo-verde.svg)" role="img" aria-label="Detalle del acento"></div><figcaption>detalle</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <p class="arg">El segundo color de la imprenta tradicional: el verde botella de las correcciones y los registros.</p>
+      <p class="note">El más silencioso de los tres colores. Si el rojo te parece demasiado, este es el paso intermedio.</p>
+      <p class="ct">Contraste: 7.21:1 sobre papel · 2.31:1 sobre tinta</p>
+    </div>
+  </div>
+  <footer>
+    Contraste calculado con la fórmula WCAG sobre <code>#fafaf8</code> (papel).<br>
+    El acento es decorativo: no carga información por sí solo, así que el contraste no es un requisito de accesibilidad, pero conviene que se vea.<br>
+    El monograma está pensado para papel. Una versión para fondo oscuro necesita su propia exportación con la tinta en claro.
+  </footer>
+</div>
+</body>
+</html>

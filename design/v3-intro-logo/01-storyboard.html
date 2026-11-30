@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard — la entrada, cuadro por cuadro</title>
+<style>
+  :root {
+    --paper: #fafaf8; --ink: #1a1a18; --slate: #64748b; --accent: #2b3a52;
+    --serif: 'Lora', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { max-width: 1180px; margin: 0 auto; padding: 72px 32px 120px; }
+  .lede { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: end; border-bottom: 1px solid rgb(26 26 24 / .12); padding-bottom: 28px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 54px; line-height: 1.04; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  .lede p { margin: 0; color: var(--slate); font-size: 15px; line-height: 1.6; }
+  .note { font-family: var(--mono); font-size: 11.5px; color: var(--slate); line-height: 1.7; margin: 26px 0 0; }
+  .beat { display: grid; grid-template-columns: 1fr 268px; gap: 40px; padding: 34px 0; border-bottom: 1px solid rgb(26 26 24 / .08); align-items: start; }
+  .frame { position: relative; aspect-ratio: 16 / 10; background: var(--paper); border: 1px solid rgb(26 26 24 / .16); overflow: hidden; }
+  .meta .n { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+  .meta h2 { font-family: var(--serif); font-size: 22px; margin: 8px 0 10px; }
+  .meta p { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0 0 12px; }
+  .meta .t { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .06em; }
+  .meta code { font-family: var(--mono); font-size: 12px; color: var(--ink); background: rgb(26 26 24 / .06); padding: 1px 4px; }
+  .frame svg { display: block; width: 100%; height: 100%; }
+  .word { font-family: var(--mono); font-size: 9px; letter-spacing: .3em; text-transform: uppercase; fill: var(--slate); }
+  .headline { font-family: var(--serif); fill: var(--ink); }
+  .hud { font-family: var(--mono); font-size: 8px; fill: var(--slate); letter-spacing: .12em; }
+  .mk { fill: var(--ink); }
+  .word-rot { font-family: var(--serif); fill: var(--accent); }
+  footer { margin-top: 48px; font-family: var(--mono); font-size: 11px; color: var(--slate); line-height: 1.7; }
+  @media (max-width: 900px) { .lede, .beat { grid-template-columns: 1fr; gap: 22px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+
+<!-- El filtro de carbón se retiró: la línea del marco va limpia, a pedido del
+     dueño. El dibujo se percibe en el movimiento del trazo, no en la textura. -->
+
+<div class="board">
+  <div class="lede">
+    <h1>La entrada, cuadro por cuadro</h1>
+    <p>Siete cuadros, 4,6 segundos, <strong>con tu logo actual</strong> —doble línea, asta duplicada, contorno hueco y el tick gris—. El principio que tomamos del referente no es su paleta sino su mecánica: la entrada se gana, la marca se escribe, y el marco que la contiene termina siendo la página.</p>
+  </div>
+  <p class="note">El marco del cuadro 2 se traza como una línea limpia, de un solo trazo. Las iniciales son el archivo real del logo, no una reconstrucción: se nota en el borde blanco, que es el fondo del WebP y no del papel.</p>
+
+  <!-- 1 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="Papel vacío con cuatro marcas de registro">
+        <g stroke="#1a1a18" stroke-width="1.6" opacity=".5">
+          <path d="M56 40v14M49 47h14"/><path d="M584 40v14M577 47h14"/>
+          <path d="M56 360v-14M49 353h14"/><path d="M584 360v-14M577 353h14"/>
+        </g>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 1</div>
+      <h2>Papel y marcas de registro</h2>
+      <p>La página abre vacía, con cuatro marcas de imprenta en los márgenes. No es decoración: son las guías que van a construir el marco.</p>
+      <div class="t">0,0 s → 0,9 s</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="Las marcas convergen en un marco de línea limpia">
+        <rect x="176" y="106" width="288" height="188" fill="none" stroke="#1a1a18" stroke-width="1.5"/>
+        <g stroke="#1a1a18" stroke-width="1.3" opacity=".22">
+          <path d="M176 106h-46M176 106v-40"/><path d="M464 106h46M464 106v-40"/>
+          <path d="M176 294h-46M176 294v40"/><path d="M464 294h46M464 294v40"/>
+        </g>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 2</div>
+      <h2>Las marcas convergen y el marco se cierra</h2>
+      <p>Las cuatro cruces se desplazan al centro y se unen en un marco de línea limpia, de un solo trazo. La textura no hace falta: el trabajo lo hace el movimiento.</p>
+      <div class="t">0,9 s → 1,6 s</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="El monograma se dibuja dentro del marco">
+        <g opacity=".5">
+          <rect x="176" y="106" width="288" height="188" fill="none" stroke="#1a1a18" stroke-width="1.5"/>
+        </g>
+                <image href="assets/logo.webp" x="245" y="126" width="150" height="150"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 3</div>
+      <h2>El monograma se dibuja</h2>
+      <p>Dentro del marco, las iniciales aparecen de una sola vez, con el archivo real del logo. Como es un mapa de bits, entra por <strong>revelado con máscara</strong> —de arriba hacia abajo, como si se destapara— y no dibujándose: el trazo trazo a trazo exige el SVG original.</p>
+      <div class="t">1,6 s → 2,6 s</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="Tres palabras bajo el marco">
+        <g opacity=".45">
+          <rect x="176" y="96" width="288" height="176" fill="none" stroke="#1a1a18" stroke-width="1.5"/>
+        </g>
+                <image href="assets/logo.webp" x="250" y="114" width="140" height="140"/>
+        <text class="word" x="320" y="308" text-anchor="middle">APRENDER · CONSTRUIR · ENSEÑAR</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 4</div>
+      <h2>Las tres palabras</h2>
+      <p>Bajo el marco, en versalitas monoespaciadas, el ciclo real de tu trabajo: <strong>aprender · construir · enseñar</strong>. No es el trío del referente traducido.</p>
+      <div class="t">2,6 s → 3,2 s</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="El marco se mantiene quieto">
+        <g opacity=".45">
+          <rect x="176" y="96" width="288" height="176" fill="none" stroke="#1a1a18" stroke-width="1.5"/>
+        </g>
+                <image href="assets/logo.webp" x="250" y="114" width="140" height="140"/>
+        <text class="word" x="320" y="308" text-anchor="middle">APRENDER · CONSTRUIR · ENSEÑAR</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 5</div>
+      <h2>Se mantiene</h2>
+      <p>Nada se mueve. La pausa es lo que hace que el cuadro siguiente se sienta como una consecuencia y no como otra animación.</p>
+      <div class="t">3,2 s → 3,9 s · 0,7 s quieto</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="El marco se expande y se convierte en la página">
+        <rect x="0" y="0" width="640" height="400" fill="none" stroke="#1a1a18" stroke-width="1.2" opacity=".3"/>
+                <image href="assets/logo.webp" x="40" y="22" width="54" height="54"/>
+        <text class="hud" x="600" y="40" text-anchor="end">HABILIDADES · FOTOGRAFÍA · SOBRE MÍ</text>
+        <text class="headline" x="40" y="212" font-size="54">Luis Ruiz</text>
+        <text class="hud" x="40" y="248">DIRECTOR DE DESARROLLO DE SOFTWARE</text>
+        <text class="hud" x="40" y="368">TOCÁ EL TRAZO · VER HABILIDADES ↓</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 6</div>
+      <h2>El marco se vuelve la página</h2>
+      <p>El marco crece hasta los bordes y deja de ser marco: ahora es el límite de la hoja. El monograma migra a la esquina superior izquierda como cabecera, y el titular entra detrás.</p>
+      <div class="t">3,9 s → 4,6 s</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="beat">
+    <div class="frame">
+      <svg viewBox="0 0 640 400" aria-label="El titular con la última palabra rotando">
+                <image href="assets/logo.webp" x="40" y="22" width="54" height="54"/>
+        <text class="headline" x="40" y="196" font-size="42">25 años construyendo</text>
+        <text class="headline" x="40" y="244" font-size="42">tecnología para la</text>
+        <text class="word-rot" x="40" y="292" font-size="42" font-style="italic">educación.</text>
+        <line x1="40" y1="316" x2="150" y2="316" stroke="#64748b" stroke-width="1" opacity=".5"/>
+        <text class="hud" x="40" y="336">ESTADO 1 DE 4 · 1,8 S POR VARIANTE</text>
+        <text class="hud" x="360" y="220">aprendizaje.</text>
+        <text class="hud" x="360" y="240">próxima generación.</text>
+        <text class="hud" x="360" y="260">las personas que enseñan.</text>
+        <text class="hud" x="360" y="280">quienes vienen después.</text>
+      </svg>
+    </div>
+    <div class="meta">
+      <div class="n">Cuadro 7</div>
+      <h2>La palabra que nunca se queda quieta</h2>
+      <p>La última palabra del titular rota cada 1,8 s entre cuatro variantes, entrando con el mismo dibujo disperso del referente. El hero deja de ser una foto fija.</p>
+      <p>Las tres primeras variantes son verdad: la educación, el aprendizaje y las personas que enseñan.</p>
+      <div class="t">4,6 s → ∞ · ciclo continuo</div>
+    </div>
+  </div>
+
+  <footer>
+    Total hasta la página usable: <strong>4,6 s</strong>. Sin sonido, sin 3D, sin fondo negro.<br>
+    El monograma es el archivo real del logo (<code>assets/logo.webp</code>), revelado con una máscara. Para el trazo trazo a trazo hace falta el SVG original del diseñador, que además resolvería el fondo blanco del archivo actual.<br>
+    Con <code>prefers-reduced-motion</code> todo se resuelve en un solo cuadro: la página aparece armada, con la cabecera y el titular puestos.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,6 +1,7 @@
 ---
 import { Picture, getImage } from 'astro:assets';
 import SketchSVG from '../sketch/SketchSVG.astro';
+import lightboxBox from '../../assets/sketches/lightbox-box.svg?raw';
 import photo1 from '../../assets/photos/landscape-01.webp';
 import photo2 from '../../assets/photos/landscape-02.webp';
 import photo3 from '../../assets/photos/landscape-03.webp';
@@ -171,6 +172,26 @@ const lightbox = await Promise.all(
       closedby="any"
       aria-labelledby="photo-lightbox-caption"
     >
+      <!-- La caja de construcción se traza antes de que la foto aparezca -->
+      <div class="photo-lightbox__box" data-lb-box aria-hidden="true">
+        <Fragment set:html={lightboxBox} />
+      </div>
+      <button
+        type="button"
+        class="photo-lightbox__nav photo-lightbox__nav--prev"
+        data-lb-prev
+        aria-label={t.photography.previous}
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button
+        type="button"
+        class="photo-lightbox__nav photo-lightbox__nav--next"
+        data-lb-next
+        aria-label={t.photography.next}
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
       <figure>
         <picture>
           <source type="image/avif" />
@@ -195,20 +216,136 @@ const lightbox = await Promise.all(
   const img = picture?.querySelector('img');
   const caption = document.getElementById('photo-lightbox-caption');
 
+  const box = dialog?.querySelector<HTMLElement>('[data-lb-box]');
+  const boxPaths = box ? Array.from(box.querySelectorAll<SVGPathElement>('path')) : [];
+  const figure = dialog?.querySelector('figure');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /*
+   * La caja se escribe con stroke-dashoffset y la foto entra cuando termina:
+   * primero la medida, después la evidencia. Con prefers-reduced-motion no hay
+   * ceremonia y la foto aparece de una.
+   */
+  /*
+   * La caja se ajusta a la foto, no al diálogo: el diálogo incluye el pie y el
+   * botón de cerrar, y por eso quedaba cargada hacia abajo.
+   */
+  function layoutBox() {
+    if (!box || !img || !dialog) return;
+    const ir = img.getBoundingClientRect();
+    const dr = dialog.getBoundingClientRect();
+    if (!ir.width || !ir.height) return;
+    box.style.inset = 'auto';
+    box.style.left = `${ir.left - dr.left}px`;
+    box.style.top = `${ir.top - dr.top}px`;
+    box.style.width = `${ir.width}px`;
+    box.style.height = `${ir.height}px`;
+  }
+
+  function drawConstructionBox() {
+    if (!figure) return;
+    layoutBox();
+    if (reducedMotion || boxPaths.length === 0) {
+      if (box) box.style.opacity = '0';
+      figure.style.opacity = '1';
+      return;
+    }
+    box!.style.opacity = '1';
+    figure.style.opacity = '0';
+    for (const path of boxPaths) {
+      const length = path.getTotalLength();
+      path.style.transition = 'none';
+      path.style.strokeDasharray = String(length);
+      path.style.strokeDashoffset = String(length);
+    }
+    void box!.offsetWidth; // fuerza el reflow antes de animar
+    for (const path of boxPaths) {
+      path.style.transition = 'stroke-dashoffset 420ms cubic-bezier(0.4, 0, 0.2, 1)';
+      path.style.strokeDashoffset = '0';
+    }
+    img?.addEventListener('load', layoutBox, { once: true });
+    window.setTimeout(() => {
+      figure.style.opacity = '1';
+      // la caja cede: queda como lámina, no como retícula encima de la foto
+      box!.style.opacity = '0.55';
+    }, 380);
+  }
+
+  window.addEventListener('resize', layoutBox);
+
+  dialog?.addEventListener('close', () => {
+    if (figure) figure.style.opacity = '0';
+    if (box) box.style.opacity = '0';
+  });
+
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-lightbox]'));
+  let current = 0;
+
+  /** Copia la foto de la posición actual al diálogo. */
+  function applyPhoto(fade = false) {
+    const d = triggers[current]?.dataset;
+    if (!d || !img || !caption) return;
+    if (fade && figure) figure.style.opacity = '0';
+    sources[0].srcset = d.lbAvif ?? '';
+    sources[1].srcset = d.lbWebp ?? '';
+    sources[0].sizes = d.lbSizes ?? '';
+    sources[1].sizes = d.lbSizes ?? '';
+    img.src = d.lbSrc ?? '';
+    img.alt = d.lbAlt ?? '';
+    img.width = Number(d.lbWidth);
+    img.height = Number(d.lbHeight);
+    caption.textContent = d.lbAlt ?? '';
+    if (fade && figure) {
+      const reveal = () => {
+        figure.style.opacity = '1';
+        layoutBox();
+        img.removeEventListener('load', reveal);
+      };
+      img.addEventListener('load', reveal);
+      // si ya estaba en caché el load no llega: no dejamos la foto invisible
+      window.setTimeout(reveal, 260);
+    }
+  }
+
+  /** Navegación circular: la última vuelve a la primera. */
+  function go(step: number) {
+    if (triggers.length < 2) return;
+    current = (current + step + triggers.length) % triggers.length;
+    applyPhoto(true);
+  }
+
+  dialog?.querySelector('[data-lb-prev]')?.addEventListener('click', () => go(-1));
+  dialog?.querySelector('[data-lb-next]')?.addEventListener('click', () => go(1));
+
+  // teclado: las flechas recorren la serie sin salir del diálogo
+  dialog?.addEventListener('keydown', (event) => {
+    const key = (event as KeyboardEvent).key;
+    if (key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+    if (key === 'ArrowRight') { event.preventDefault(); go(1); }
+  });
+
+  // gesto: deslizar en el teléfono
+  if (dialog) {
+    let startX = 0;
+    let startY = 0;
+    dialog.addEventListener('pointerdown', (event) => {
+      startX = event.clientX;
+      startY = event.clientY;
+    });
+    dialog.addEventListener('pointerup', (event) => {
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    });
+  }
+
   if (dialog && img && caption && sources.length === 2) {
-    for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-lightbox]')) {
+    for (const [index, button] of triggers.entries()) {
       button.addEventListener('click', () => {
-        const d = button.dataset;
-        sources[0].srcset = d.lbAvif ?? '';
-        sources[1].srcset = d.lbWebp ?? '';
-        sources[0].sizes = d.lbSizes ?? '';
-        sources[1].sizes = d.lbSizes ?? '';
-        img.src = d.lbSrc ?? '';
-        img.alt = d.lbAlt ?? '';
-        img.width = Number(d.lbWidth);
-        img.height = Number(d.lbHeight);
-        caption.textContent = d.lbAlt ?? '';
+        current = index;
+        applyPhoto();
         dialog.showModal();
+        drawConstructionBox();
       });
     }
 
@@ -235,3 +372,69 @@ const lightbox = await Promise.all(
     }
   }
 </script>
+
+<style>
+  /* Navegación de la serie: fuera de la foto en pantallas anchas, encima en
+     las angostas, siempre sobre el fondo oscuro del diálogo. */
+  .photo-lightbox {
+    position: relative;
+  }
+
+  .photo-lightbox__nav {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(26 26 24 / 0.2);
+    border-radius: 2px;
+    background: rgb(250 250 248 / 0.94);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .photo-lightbox__nav:hover {
+    border-color: rgb(26 26 24 / 0.5);
+    background: var(--color-background);
+  }
+
+  .photo-lightbox__nav:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .photo-lightbox__nav--prev { left: 14px; }
+  .photo-lightbox__nav--next { right: 14px; }
+
+  @media (max-width: 640px) {
+    .photo-lightbox__nav { width: 40px; height: 40px; }
+  }
+
+  /* La caja se apoya sobre el fondo oscuro del diálogo, en el color del papel. */
+  .photo-lightbox__box {
+    position: absolute;
+    /* la posición y el tamaño los fija el script contra la foto */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease-out;
+  }
+
+  .photo-lightbox__box :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo-lightbox__box :global(path) {
+    stroke: rgb(250 250 248 / 0.42);
+    stroke-width: 1.2;
+    fill: none;
+  }
+
+  .photo-lightbox figure {
+    transition: opacity 260ms ease-out;
+  }
+</style>

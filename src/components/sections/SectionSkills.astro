@@ -50,14 +50,19 @@ const categoryKeys = ['frontend', 'backend', 'cloud', 'ai'] as const;
 
       <div>
         {
-          categoryKeys.map((key) => (
+          categoryKeys.map((key, index) => (
             /*
              * Ledger row: the hairline rules are pseudo-elements
              * (.ledger-row in global.css) so they can draw in on scroll;
              * the row itself rises. Same visual hairline as the removed
              * `border-t border-ink/10` / `last:border-b`.
              */
-            <div class="ledger-row relative py-7">
+            <div
+              class:list={[
+                'ledger-row relative py-7',
+                index % 2 === 1 && 'ledger-row--hatch',
+              ]}
+            >
               <h3 class="mb-4 text-category text-ink">
                 {t.skills.categories[key]}
               </h3>

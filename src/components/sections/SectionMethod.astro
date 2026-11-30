@@ -1,0 +1,48 @@
+---
+// El método, dibujado a mano.
+//
+// Dos orientaciones del mismo diagrama: vertical en el teléfono, donde un
+// flowchart horizontal sólo se puede desplazar o encoger hasta no leerse; y
+// horizontal desde 768 px. Las formas vienen de
+// scripts/generate-method-diagram.mjs, trazadas con roughjs.
+import layout from '../../assets/sketches/method-diagram.json';
+import Diagram from '../method/Diagram.astro';
+
+interface Props {
+  t: {
+    method: {
+      title: string;
+      intro: string;
+      steps: { title: string; sub: string }[];
+      edges: string[];
+      retry: string;
+      owner: string;
+      band: string;
+    };
+  };
+}
+
+const { t } = Astro.props;
+const m = t.method;
+---
+
+<section id="method" class="px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal-unmask mb-10 grid gap-4 md:mb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-baseline md:gap-16">
+      <h2 class="font-serif text-heading text-ink">{m.title}</h2>
+      <p class="text-narrative text-slate">{m.intro}</p>
+    </div>
+
+    <!-- teléfono: el flujo se lee de arriba hacia abajo y entra completo -->
+    <div class="md:hidden">
+      <Diagram layout={layout.vertical} m={m} />
+    </div>
+
+    <!-- tablet y escritorio: la fila completa; por debajo de 1024 se desplaza -->
+    <div class="hidden md:block">
+      <div class="overflow-x-auto pb-2">
+        <Diagram layout={layout.horizontal} m={m} minWidth="880px" />
+      </div>
+    </div>
+  </div>
+</section>

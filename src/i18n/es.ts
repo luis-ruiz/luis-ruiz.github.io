@@ -1,4 +1,24 @@
 export const es = {
+  intro: {
+    words: 'aprender · construir · enseñar',
+  },
+  method: {
+    title: 'Cómo trabajo con agentes',
+    intro:
+      'Un problema entra. Los agentes exploran y construyen, pero cada paso ocurre dentro de límites y permisos definidos antes, y lo que no me corresponde decidir vuelve a quien corresponde. Se entrega con evidencia, no con opinión.',
+    steps: [
+      { title: 'Pedido', sub: 'qué hay que lograr' },
+      { title: 'Explorar', sub: 'leer antes de tocar' },
+      { title: 'Decidir', sub: 'lo tuyo, no lo mío' },
+      { title: 'Construir', sub: 'unidades chicas' },
+      { title: 'Verificar', sub: 'evidencia, no opinión' },
+      { title: 'Entrega', sub: 'probada y documentada' },
+    ],
+    edges: ['entender', 'acordar', 'acotar', 'medir', 'pasa'],
+    retry: 'si no pasa, vuelve',
+    owner: 'no me corresponde',
+    band: 'límites y permisos',
+  },
   meta: {
     title: 'Luis Ruiz — Director de Desarrollo de Software & Entusiasta de TI',
     description:
@@ -14,7 +34,10 @@ export const es = {
     name: 'Luis Ruiz',
     title: 'Director de Desarrollo de Software & Entusiasta de TI',
     passion:
-      '+25 años construyendo tecnología para la educación. Hoy en el cruce entre IA, equipos autónomos de agentes y sistemas que realmente importan.',
+      '+25 años construyendo tecnología para la {rotate}. Hoy en el cruce entre IA, equipos autónomos de agentes y sistemas que realmente importan.',
+    // La palabra que rota: variantes verdaderas, de largo parecido, para que el
+    // párrafo no se reacomode en cada cambio.
+    rotate: ['educación', 'enseñanza', 'formación'],
     cta: 'Ver habilidades',
   },
   skills: {
@@ -33,6 +56,8 @@ export const es = {
     title: 'Fotografía',
     intro:
       'Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.',
+    previous: 'Fotografía anterior',
+    next: 'Fotografía siguiente',
     close: 'Cerrar',
     // Alt de las seis fotos, en el orden del grid de SectionPhotography.
     // Solo lo visible en el cuadro: sin lugares, fechas ni datos de cámara.

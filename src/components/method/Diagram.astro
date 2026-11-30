@@ -1,0 +1,122 @@
+---
+// Un diagrama del método en una orientación. El mismo componente sirve para la
+// versión horizontal y la vertical: comparten anclas y textos, cambia sólo la
+// geometría que emite scripts/generate-method-diagram.mjs.
+interface LayoutNode {
+  cx: number;
+  titleY: number;
+  subY: number;
+  kind: 'start' | 'step' | 'decision' | 'end';
+}
+
+interface LayoutLabel {
+  cx: number;
+  y: number;
+  id: number | string;
+  anchor: 'start' | 'middle' | 'end';
+}
+
+interface Layout {
+  width: number;
+  height: number;
+  paths: { d: string; stroke: string; strokeWidth: number; fill: string }[];
+  nodes: LayoutNode[];
+  labels: LayoutLabel[];
+  band: { cx: number; y: number };
+}
+
+interface Method {
+  title: string;
+  steps: { title: string; sub: string }[];
+  edges: string[];
+  retry: string;
+  owner: string;
+  band: string;
+}
+
+interface Props {
+  layout: Layout;
+  m: Method;
+  class?: string;
+  minWidth?: string;
+}
+
+const { layout, m, class: className = '', minWidth } = Astro.props;
+
+const labelFor = (id: number | string) => {
+  if (id === 'owner') return m.owner;
+  if (id === 'retry') return m.retry;
+  return m.edges[Number(id)] ?? '';
+};
+---
+
+<svg
+  class:list={['block h-auto w-full font-hand', className]}
+  style={minWidth ? `min-width: ${minWidth}` : undefined}
+  viewBox={`0 0 ${layout.width} ${layout.height}`}
+  role="img"
+  aria-label={`${m.title}: ${m.steps.map((s) => s.title).join(' → ')}`}
+  fill="none"
+>
+  {
+    layout.paths.map((path) => (
+      <path
+        d={path.d}
+        stroke={path.stroke}
+        stroke-width={path.strokeWidth}
+        fill={path.fill}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    ))
+  }
+
+  {
+    layout.nodes.map((node, i) => (
+      <g>
+        <text
+          x={node.cx}
+          y={node.titleY}
+          text-anchor="middle"
+          class="fill-ink text-[15px] uppercase"
+          letter-spacing="0.06em"
+        >
+          {m.steps[i].title}
+        </text>
+        {node.kind !== 'decision' && (
+          <text
+            x={node.cx}
+            y={node.subY}
+            text-anchor="middle"
+            class="fill-slate text-[12.5px]"
+          >
+            {m.steps[i].sub}
+          </text>
+        )}
+      </g>
+    ))
+  }
+
+  {
+    layout.labels.map((edge) => (
+      <text
+        x={edge.cx}
+        y={edge.y}
+        text-anchor={edge.anchor}
+        class="fill-slate text-[12px]"
+      >
+        {labelFor(edge.id)}
+      </text>
+    ))
+  }
+
+  <text
+    x={layout.band.cx}
+    y={layout.band.y}
+    text-anchor="middle"
+    class="fill-ink text-[12.5px] uppercase"
+    letter-spacing="0.08em"
+  >
+    {m.band}
+  </text>
+</svg>

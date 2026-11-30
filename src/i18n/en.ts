@@ -1,4 +1,24 @@
 export const en = {
+  intro: {
+    words: 'learn · build · teach',
+  },
+  method: {
+    title: 'How I work with agents',
+    intro:
+      'A problem arrives. Agents explore and build, but every step runs inside limits and permissions set beforehand, and what is not mine to decide goes back to whoever owns it. It ships with evidence, not opinion.',
+    steps: [
+      { title: 'Request', sub: 'what must be achieved' },
+      { title: 'Explore', sub: 'read before touching' },
+      { title: 'Decide', sub: 'yours, not mine' },
+      { title: 'Build', sub: 'small units' },
+      { title: 'Verify', sub: 'evidence, not opinion' },
+      { title: 'Deliver', sub: 'proven and documented' },
+    ],
+    edges: ['understand', 'agree', 'bound', 'measure', 'passes'],
+    retry: 'if it fails, go back',
+    owner: 'not mine to decide',
+    band: 'limits and permissions',
+  },
   meta: {
     title: 'Luis Ruiz — Software Development Manager & IT Enthusiast',
     description:
@@ -14,7 +34,10 @@ export const en = {
     name: 'Luis Ruiz',
     title: 'Software Development Manager & IT Enthusiast',
     passion:
-      '+25 years building technology for education. Now at the intersection of AI, autonomous agent teams, and systems that actually matter.',
+      '+25 years building technology for {rotate}. Now at the intersection of AI, autonomous agent teams, and systems that actually matter.',
+    // The rotating word: true variants of similar length, so the paragraph does
+    // not reflow on every swap.
+    rotate: ['education', 'teaching', 'training'],
     cta: 'View skills',
   },
   skills: {
@@ -33,6 +56,8 @@ export const en = {
     title: 'Photography',
     intro:
       'Capturing moments that tell stories. Black and white photography lets me focus on what matters: light, form, and emotion.',
+    previous: 'Previous photograph',
+    next: 'Next photograph',
     close: 'Close',
     // Alt text for the six photographs, in the grid order of SectionPhotography.
     // Only what is visible in the frame: no places, dates or camera details.
