@@ -12,9 +12,11 @@ export const es = {
       { title: 'Decidir', sub: 'lo tuyo, no lo mío' },
       { title: 'Construir', sub: 'unidades chicas' },
       { title: 'Verificar', sub: 'evidencia, no opinión' },
+      { title: 'Entrega', sub: 'probada y documentada' },
     ],
-    edges: ['entender', 'acordar', 'acotar', 'medir'],
-    feedback: 'si falla, vuelve',
+    edges: ['entender', 'acordar', 'acotar', 'medir', 'pasa'],
+    retry: 'si no pasa, vuelve',
+    owner: 'no me corresponde',
     band: 'límites y permisos',
   },
   meta: {

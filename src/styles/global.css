@@ -15,6 +15,8 @@
 
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
+  /* la voz de los dibujos: rotulación de plano, no de pantalla */
+  --font-hand: 'Architects Daughter', ui-rounded, cursive;
 
   /*
    * Editorial type scale (design/v2-directions/01-editorial-press.html).
@@ -382,6 +384,19 @@
   right: 0;
   height: 1px;
   background: rgb(26 26 24 / 0.1);
+}
+
+/*
+ * Filete tramado: el sombreado del dibujo técnico reducido a tres píxeles.
+ * Va en las filas impares, no en todas: si todas lo llevan deja de distinguir.
+ */
+.ledger-row--hatch::before {
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(26 26 24 / 0.45) 0 1px,
+    transparent 1px 4px
+  );
 }
 
 .ledger-row::before {

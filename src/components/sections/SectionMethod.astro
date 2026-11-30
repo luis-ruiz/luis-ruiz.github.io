@@ -1,9 +1,10 @@
 ---
 // El método, dibujado a mano.
 //
-// Las formas y las flechas vienen de scripts/generate-method-diagram.mjs, que las
-// traza con roughjs: el mismo pulso de las decoraciones, sin librería en el
-// navegador. Los textos se ponen acá, desde i18n, sobre las anclas del generador.
+// Las formas vienen de scripts/generate-method-diagram.mjs, que las traza con
+// roughjs: el mismo pulso de las decoraciones, sin librería en el navegador.
+// Los textos se ponen acá, desde i18n, sobre las anclas del generador, y van
+// rotulados a mano: es la voz de los dibujos, no la del sitio.
 import layout from '../../assets/sketches/method-diagram.json';
 
 interface Step {
@@ -16,7 +17,8 @@ interface Method {
   intro: string;
   steps: Step[];
   edges: string[];
-  feedback: string;
+  retry: string;
+  owner: string;
   band: string;
 }
 
@@ -26,6 +28,12 @@ interface Props {
 
 const { t } = Astro.props;
 const m = t.method;
+
+const label = (id: number | string) => {
+  if (id === 'owner') return m.owner;
+  if (id === 'retry') return m.retry;
+  return m.edges[Number(id)] ?? '';
+};
 ---
 
 <section id="method" class="px-6 py-24 md:py-32">
@@ -38,7 +46,7 @@ const m = t.method;
     <!-- en pantallas chicas el diagrama se desplaza; nunca se achica hasta ser ilegible -->
     <div class="-mx-6 overflow-x-auto px-6 pb-2">
       <svg
-        class="block h-auto w-full min-w-[720px]"
+        class="block h-auto w-full min-w-[760px]"
         viewBox={`0 0 ${layout.width} ${layout.height}`}
         role="img"
         aria-label={`${m.title}: ${m.steps.map((s) => s.title).join(' → ')}`}
@@ -59,58 +67,50 @@ const m = t.method;
 
         {
           layout.nodes.map((node, i) => (
-            <g>
+            <g class="font-hand">
               <text
                 x={node.cx}
                 y={node.titleY}
                 text-anchor="middle"
-                class="fill-ink font-sans text-[13px] font-medium tracking-[0.1em] uppercase"
+                class="fill-ink text-[15px] uppercase"
+                letter-spacing="0.06em"
               >
                 {m.steps[i].title}
               </text>
-              <text
-                x={node.cx}
-                y={node.subY}
-                text-anchor="middle"
-                class="fill-slate font-sans text-[11.5px]"
-              >
-                {m.steps[i].sub}
-              </text>
+              {/* el rombo no tiene ancho para el subtítulo: la rama lo dice */}
+              {node.kind !== 'decision' && (
+                <text
+                  x={node.cx}
+                  y={node.subY}
+                  text-anchor="middle"
+                  class="fill-slate text-[12.5px]"
+                >
+                  {m.steps[i].sub}
+                </text>
+              )}
             </g>
           ))
         }
 
         {
-          layout.edges.map((edge, i) => (
+          layout.labels.map((edge) => (
             <text
               x={edge.cx}
               y={edge.y}
               text-anchor="middle"
-              class="fill-slate font-mono text-[9px] tracking-[0.12em] uppercase"
+              class="font-hand fill-slate text-[12px]"
             >
-              {m.edges[i]}
+              {label(edge.id)}
             </text>
           ))
         }
 
         <text
-          x={layout.feedback.cx}
-          y={layout.feedback.y}
-          text-anchor="middle"
-          class="fill-slate font-mono text-[9px] tracking-[0.12em] uppercase"
-        >
-          {m.feedback}
-        </text>
-
-        <text
           x={layout.band.cx}
           y={layout.band.y}
           text-anchor="middle"
-          class="fill-ink font-mono text-[10px] tracking-[0.16em] uppercase"
-          stroke="var(--color-background)"
-          stroke-width="5"
-          paint-order="stroke"
-          stroke-linejoin="round"
+          class="font-hand fill-ink text-[12.5px] uppercase"
+          letter-spacing="0.08em"
         >
           {m.band}
         </text>

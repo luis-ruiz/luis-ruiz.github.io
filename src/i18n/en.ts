@@ -12,9 +12,11 @@ export const en = {
       { title: 'Decide', sub: 'yours, not mine' },
       { title: 'Build', sub: 'small units' },
       { title: 'Verify', sub: 'evidence, not opinion' },
+      { title: 'Deliver', sub: 'proven and documented' },
     ],
-    edges: ['understand', 'agree', 'bound', 'measure'],
-    feedback: 'if it fails, go back',
+    edges: ['understand', 'agree', 'bound', 'measure', 'passes'],
+    retry: 'if it fails, go back',
+    owner: 'not mine to decide',
     band: 'limits and permissions',
   },
   meta: {
