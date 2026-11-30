@@ -1,120 +1,48 @@
 ---
 // El método, dibujado a mano.
 //
-// Las formas vienen de scripts/generate-method-diagram.mjs, que las traza con
-// roughjs: el mismo pulso de las decoraciones, sin librería en el navegador.
-// Los textos se ponen acá, desde i18n, sobre las anclas del generador, y van
-// rotulados a mano: es la voz de los dibujos, no la del sitio.
+// Dos orientaciones del mismo diagrama: vertical en el teléfono, donde un
+// flowchart horizontal sólo se puede desplazar o encoger hasta no leerse; y
+// horizontal desde 768 px. Las formas vienen de
+// scripts/generate-method-diagram.mjs, trazadas con roughjs.
 import layout from '../../assets/sketches/method-diagram.json';
-
-interface Step {
-  title: string;
-  sub: string;
-}
-
-interface Method {
-  title: string;
-  intro: string;
-  steps: Step[];
-  edges: string[];
-  retry: string;
-  owner: string;
-  band: string;
-}
+import Diagram from '../method/Diagram.astro';
 
 interface Props {
-  t: { method: Method };
+  t: {
+    method: {
+      title: string;
+      intro: string;
+      steps: { title: string; sub: string }[];
+      edges: string[];
+      retry: string;
+      owner: string;
+      band: string;
+    };
+  };
 }
 
 const { t } = Astro.props;
 const m = t.method;
-
-const label = (id: number | string) => {
-  if (id === 'owner') return m.owner;
-  if (id === 'retry') return m.retry;
-  return m.edges[Number(id)] ?? '';
-};
 ---
 
 <section id="method" class="px-6 py-24 md:py-32">
   <div class="mx-auto max-w-5xl">
-    <div class="mb-12 grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-end md:gap-16">
+    <div class="mb-10 grid gap-6 md:mb-12 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-end md:gap-16">
       <h2 class="font-serif text-heading text-ink">{m.title}</h2>
       <p class="text-narrative text-slate">{m.intro}</p>
     </div>
 
-    <!-- en pantallas chicas el diagrama se desplaza; nunca se achica hasta ser ilegible -->
-    <div class="-mx-6 overflow-x-auto px-6 pb-2">
-      <svg
-        class="block h-auto w-full min-w-[760px]"
-        viewBox={`0 0 ${layout.width} ${layout.height}`}
-        role="img"
-        aria-label={`${m.title}: ${m.steps.map((s) => s.title).join(' → ')}`}
-        fill="none"
-      >
-        {
-          layout.paths.map((path) => (
-            <path
-              d={path.d}
-              stroke={path.stroke}
-              stroke-width={path.strokeWidth}
-              fill={path.fill}
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          ))
-        }
+    <!-- teléfono: el flujo se lee de arriba hacia abajo y entra completo -->
+    <div class="md:hidden">
+      <Diagram layout={layout.vertical} m={m} />
+    </div>
 
-        {
-          layout.nodes.map((node, i) => (
-            <g class="font-hand">
-              <text
-                x={node.cx}
-                y={node.titleY}
-                text-anchor="middle"
-                class="fill-ink text-[15px] uppercase"
-                letter-spacing="0.06em"
-              >
-                {m.steps[i].title}
-              </text>
-              {/* el rombo no tiene ancho para el subtítulo: la rama lo dice */}
-              {node.kind !== 'decision' && (
-                <text
-                  x={node.cx}
-                  y={node.subY}
-                  text-anchor="middle"
-                  class="fill-slate text-[12.5px]"
-                >
-                  {m.steps[i].sub}
-                </text>
-              )}
-            </g>
-          ))
-        }
-
-        {
-          layout.labels.map((edge) => (
-            <text
-              x={edge.cx}
-              y={edge.y}
-              text-anchor="middle"
-              class="font-hand fill-slate text-[12px]"
-            >
-              {label(edge.id)}
-            </text>
-          ))
-        }
-
-        <text
-          x={layout.band.cx}
-          y={layout.band.y}
-          text-anchor="middle"
-          class="font-hand fill-ink text-[12.5px] uppercase"
-          letter-spacing="0.08em"
-        >
-          {m.band}
-        </text>
-      </svg>
+    <!-- tablet y escritorio: la fila completa; por debajo de 1024 se desplaza -->
+    <div class="hidden md:block">
+      <div class="overflow-x-auto pb-2">
+        <Diagram layout={layout.horizontal} m={m} minWidth="880px" />
+      </div>
     </div>
   </div>
 </section>
