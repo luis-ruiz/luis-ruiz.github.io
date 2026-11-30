@@ -1,6 +1,29 @@
 ---
 import '../styles/global.css';
 
+// Self-hosted fonts (replaces fonts.googleapis.com). Latin subsets only — the
+// site is ES/EN. @font-face rules carry `font-display: swap`. Only the weights
+// used above the fold are preloaded: Lora 400 (hero name/headings), Inter 400
+// (body) and Inter 500 (hero CTA). Lora 600 is hosted but never preloaded.
+import '@fontsource/lora/latin-400.css';
+import '@fontsource/lora/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import lora400Woff2 from '@fontsource/lora/files/lora-latin-400-normal.woff2?url';
+import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter500Woff2 from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
+
+import { es } from '../i18n/es';
+import { en as enDict } from '../i18n/en';
+import avatar from '../assets/avatar.webp';
+import logo from '../assets/logo.webp';
+import photo1 from '../assets/photos/landscape-01.webp';
+import photo2 from '../assets/photos/landscape-02.webp';
+import photo3 from '../assets/photos/landscape-03.webp';
+import photo4 from '../assets/photos/landscape-04.webp';
+import photo5 from '../assets/photos/landscape-05.webp';
+import photo6 from '../assets/photos/landscape-06.webp';
+
 export interface Props {
   title: string;
   description: string;
@@ -17,6 +40,81 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogLocale = lang === 'es' ? 'es_MX' : 'en_US';
+
+// Copy for the skip link comes from the same i18n dictionaries the sections
+// use, so it stays translated without changing the page-level props.
+const t = lang === 'es' ? es : enDict;
+
+/*
+ * JSON-LD (schema.org), one graph per language so /en/ never emits Spanish
+ * copy. Person facts come from src/i18n and the real profiles; knowsAbout
+ * mirrors the actual skills list rendered by SectionSkills (frontend:
+ * Angular/React/TypeScript, backend: .NET/Node.js/Python, cloud: Azure/AWS/
+ * Oracle/Snowflake, AI: OpenAI/Claude/Anthropic/Azure AI). Photography is one
+ * CreativeWork referencing the six real photographs; the author points back
+ * to the Person by @id.
+ */
+const siteUrl = new URL(Astro.site);
+const personId = `${siteUrl}#luis-ruiz`;
+const absolute = (path: string) => new URL(path, siteUrl).href;
+const knowsAbout = [
+  'Angular',
+  'React',
+  'TypeScript',
+  '.NET',
+  'Node.js',
+  'Python',
+  'Azure',
+  'AWS',
+  'Oracle',
+  'Snowflake',
+  'OpenAI',
+  'Claude/Anthropic',
+  'Azure AI',
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: t.hero.name,
+      jobTitle: t.hero.title,
+      description: t.about.body,
+      url: canonical,
+      image: absolute(avatar.src),
+      logo: absolute(logo.src),
+      sameAs: [
+        'https://www.linkedin.com/in/luis-ruiz',
+        'https://github.com/luis-ruiz',
+      ],
+      knowsAbout,
+      mainEntityOfPage: canonical,
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${siteUrl}#photography`,
+      name: t.photography.title,
+      description: t.photography.intro,
+      image: [
+        photo1,
+        photo2,
+        photo3,
+        photo4,
+        photo5,
+        photo6,
+      ].map((photo) => absolute(photo.src)),
+      author: { '@type': 'Person', '@id': personId },
+    },
+  ],
+};
+
+/*
+ * Serialized for a <script> context: JSON.stringify escapes quotes but not
+ * the `</script>` / `<!--` sequences, so any `<' in the output is rewritten
+ * to \u003c. All values here are static site copy, never user-controlled.
+ */
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -24,6 +122,7 @@ const ogLocale = lang === 'es' ? 'es_MX' : 'en_US';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAFAF8" />
     <meta name="description" content={description} />
 
     <title>{title}</title>
@@ -48,16 +147,39 @@ const ogLocale = lang === 'es' ? 'es_MX' : 'en_US';
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={jsonLdHtml} />
+
+    <!-- Fonts: preconnect removed, families are self-hosted below -->
+    <link rel="preload" as="font" type="font/woff2" href={lora400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={inter400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={inter500Woff2} crossorigin />
+
+    <!--
+      Cross-document view transitions: keep the incoming page's snapshot
+      stable. global.css opts in with `@view-transition { navigation: auto }`
+      (both routes share this layout); #hero marks the end of the
+      above-the-fold content, so the transition does not animate to a
+      partially parsed page. Browsers without rel=expect ignore it and just
+      navigate normally. See the consistent-cross-document-transitions guide.
+    -->
+    <link rel="expect" href="#hero" blocking="render" />
 
   </head>
   <body>
-    <slot />
+    <!-- Skip link: first focusable element, visible only on focus -->
+    <a href="#content" class="skip-link">{t.a11y.skipToContent}</a>
+
+    <!--
+      Focus target for the skip link. Wrapping the slot in <main> gives the
+      page its single main landmark; tabindex="-1" makes it programmatically
+      focusable without entering the tab order. The site footer is rendered
+      through the named slot below so it stays outside <main> and keeps being
+      exposed as its own landmark.
+    -->
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
   </body>
 </html>

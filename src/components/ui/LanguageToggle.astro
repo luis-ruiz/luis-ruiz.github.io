@@ -26,11 +26,15 @@ if (!isHomeEs && !isHomeEn) {
 }
 ---
 
-<nav class="flex items-center gap-1 text-sm font-medium" aria-label="Language selector">
+<!--
+  .lang-toggle carries the view-transition-name that keeps the toggle pinned
+  across the ES/EN cross-fade (global.css).
+-->
+<nav class="lang-toggle flex items-center gap-1 text-sm font-medium" aria-label="Language selector">
   <a
     href={linkEs}
     class:list={[
-      'px-1 py-0.5 transition-colors duration-200',
+      'px-1.5 py-2 transition-colors duration-200',
       currentLang === 'es'
         ? 'text-accent border-b-2 border-accent'
         : 'text-slate hover:text-ink',
@@ -44,7 +48,7 @@ if (!isHomeEs && !isHomeEn) {
   <a
     href={linkEn}
     class:list={[
-      'px-1 py-0.5 transition-colors duration-200',
+      'px-1.5 py-2 transition-colors duration-200',
       currentLang === 'en'
         ? 'text-accent border-b-2 border-accent'
         : 'text-slate hover:text-ink',

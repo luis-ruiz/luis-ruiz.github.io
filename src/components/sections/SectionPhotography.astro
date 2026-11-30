@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
+import SketchSVG from '../sketch/SketchSVG.astro';
 import photo1 from '../../assets/photos/landscape-01.webp';
 import photo2 from '../../assets/photos/landscape-02.webp';
 import photo3 from '../../assets/photos/landscape-03.webp';
@@ -11,6 +12,9 @@ interface Translations {
   photography: {
     title: string;
     intro: string;
+    close: string;
+    /** Alt for each photograph, in this component's grid order; shared with the lightbox caption. */
+    photos: string[];
   };
 }
 
@@ -20,89 +24,213 @@ interface Props {
 
 const { t } = Astro.props;
 
+/*
+ * `sizes`, derived from the grid (not guessed):
+ * - < 768px: 1 column. Each cell is the full grid width = 100vw - 48px
+ *   (the section has px-6).
+ * - >= 768px: 3 columns, 16px (gap-4) gutters, inside max-w-5xl (1024px).
+ *   The grid caps at 1024px once the viewport reaches 1024 + 48 = 1072px.
+ *   1-col cell = (grid - 32px) / 3; 2-col cell (photo 1) = 2 cols + one gutter.
+ */
+const oneColSizes =
+  '(min-width: 1072px) 330px, (min-width: 768px) calc((100vw - 80px) / 3), calc(100vw - 48px)';
+const twoColSizes =
+  '(min-width: 1072px) 677px, (min-width: 768px) calc((100vw - 80px) * 2 / 3 + 16px), calc(100vw - 48px)';
+
+/*
+ * Generated variants are center-cropped to the grid cell aspect: 1.653 for
+ * 1-col cells (330.67×200), 0.795 for photo 4 (1 col × 2 rows), 1.628 for the
+ * 2×2 cell (677.33×416). `object-cover` center-crops what is displayed and
+ * center-crops compose, so the pixels served are exactly the pixels shown —
+ * no visual change, fewer bytes.
+ */
+const photoAlts = t.photography.photos;
+
 const photos = [
-  { src: photo1, alt: 'Landscape 1', colSpan: 'md:col-span-2 md:row-span-2' },
-  { src: photo2, alt: 'Landscape 2', colSpan: '' },
-  { src: photo3, alt: 'Landscape 3', colSpan: '' },
-  { src: photo4, alt: 'Landscape 4', colSpan: 'md:row-span-2' },
-  { src: photo5, alt: 'Landscape 5', colSpan: '' },
-  { src: photo6, alt: 'Landscape 6', colSpan: '' },
+  { src: photo1, alt: photoAlts[0], colSpan: 'md:col-span-2 md:row-span-2', sizes: twoColSizes, widths: [720, 960], width: 960, height: 590 },
+  { src: photo2, alt: photoAlts[1], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo3, alt: photoAlts[2], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo4, alt: photoAlts[3], colSpan: 'md:row-span-2', sizes: oneColSizes, widths: [480, 640], width: 640, height: 805 },
+  { src: photo5, alt: photoAlts[4], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo6, alt: photoAlts[5], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
 ];
----
+
+/*
+ * Lightbox variants. The grid serves cropped 480–960px variants; the dialog
+ * must never upscale a thumbnail, so each photograph gets genuinely larger
+ * uncropped variants (960/1280, original 4:3 aspect kept) generated at build
+ * time. Nothing is loaded until the dialog opens: the browser picks one
+ * variant from the srcset, one per photograph. Quality is 60, one step below
+ * the grid's measured q65: at 1280w the worst photograph (landscape 4) hits
+ * 218 KB at q65, over the spec's 200 KB cap on any emitted asset — q60 keeps
+ * it at 193 KB and is indistinguishable at lightbox size. The caption reuses
+ * the photograph's alt text from the i18n dictionaries (photography.photos) —
+ * a description of the frame, no invented titles.
+ */
+const LB_WIDTHS = [960, 1280];
+const lbSizes = '(min-width: 768px) 880px, 92vw';
+
+const lightbox = await Promise.all(
+  photos.map(async (photo) => {
+    const variants = await Promise.all(
+      LB_WIDTHS.map(async (width) => ({
+        width,
+        avif: await getImage({ src: photo.src, width, format: 'avif', quality: 60 }),
+        webp: await getImage({ src: photo.src, width, format: 'webp', quality: 60 }),
+      })),
+    );
+    const largest = variants[variants.length - 1];
+    return {
+      avifSrcset: variants.map((v) => `${v.avif.src} ${v.width}w`).join(', '),
+      webpSrcset: variants.map((v) => `${v.webp.src} ${v.width}w`).join(', '),
+      sizes: lbSizes,
+      src: largest.webp.src,
+      alt: photo.alt,
+      width: largest.width,
+      height: Math.round((largest.width * photo.src.height) / photo.src.width),
+    };
+  }),
+);
 ---
 
-<section id="photography" class="py-24 md:py-32 px-6 bg-background">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-16">
-      <h2 class="font-serif text-3xl md:text-4xl text-ink mb-4">
-        {t.photography.title}
-      </h2>
-      <p class="font-sans text-base md:text-lg text-slate max-w-lg mx-auto">
-        {t.photography.intro}
-      </p>
+<!--
+  Parrilla fotográfica (design/v2-directions/01-editorial-press.html): the
+  production grid geometry on the paper margins — same columns, spans and
+  aspect crops as before. Photographs live on the page; the scroll-driven
+  entrance is revelado (unmask + settle from oversize), never a fade. Each
+  cell is a native button that opens the shared lightbox <dialog> below.
+-->
+<section id="photography" class="bg-background px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div
+      class="reveal-unmask mb-10 grid gap-4 md:mb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] md:items-baseline md:gap-16"
+    >
+      <h2 class="text-heading text-ink">{t.photography.title}</h2>
+      <p class="max-w-[34em] text-base text-slate">{t.photography.intro}</p>
     </div>
 
     <!-- Asymmetric photo grid -->
-    <div
-      class="grid grid-cols-1 md:grid-cols-3 auto-rows-[200px] gap-4"
-      data-photo-grid
-    >
+    <div class="grid auto-rows-[200px] grid-cols-1 gap-4 md:grid-cols-3">
       {
-        photos.map((photo) => (
-          <div
+        photos.map((photo, i) => (
+          <button
+            type="button"
             class:list={[
-              'photo-item relative overflow-hidden',
+              'photo-item relative block overflow-hidden cursor-zoom-in',
               photo.colSpan,
             ]}
-            data-photo-item
+            data-lightbox
+            data-lb-avif={lightbox[i].avifSrcset}
+            data-lb-webp={lightbox[i].webpSrcset}
+            data-lb-sizes={lightbox[i].sizes}
+            data-lb-src={lightbox[i].src}
+            data-lb-alt={photo.alt}
+            data-lb-width={lightbox[i].width}
+            data-lb-height={lightbox[i].height}
           >
-            <Image
+            <Picture
               src={photo.src}
               alt={photo.alt}
-              class="w-full h-full object-cover grayscale contrast-[1.1] hover:grayscale-0 transition-all duration-500"
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={photo.widths}
+              sizes={photo.sizes}
+              width={photo.width}
+              height={photo.height}
+              fit="cover"
+              quality={65}
+              decoding="sync"
+              class="h-full w-full object-cover grayscale contrast-[1.1] transition-all duration-500 hover:scale-[1.03] hover:grayscale-0"
               loading="lazy"
             />
-          </div>
+          </button>
         ))
       }
     </div>
+
+    <!-- Closing mountain stroke, as on the artboard; draws in on scroll -->
+    <div class="mt-18 flex justify-center opacity-90" aria-hidden="true">
+      <SketchSVG
+        svgPath="src/assets/sketches/about-decoration.svg"
+        animateDraw={true}
+        drawOn="scroll"
+        class="w-40"
+      />
+    </div>
+
+    <!--
+      Shared lightbox: one native modal <dialog> for the whole grid. showModal()
+      puts it in the top layer, moves focus in, makes the page inert and
+      returns focus to the opening thumbnail on close; Esc is native. The
+      script only copies the large variant onto the <picture> before opening
+      and adds the closedby="any" backdrop-click fallback for Safari.
+    -->
+    <dialog
+      id="photo-lightbox"
+      class="photo-lightbox"
+      closedby="any"
+      aria-labelledby="photo-lightbox-caption"
+    >
+      <figure>
+        <picture>
+          <source type="image/avif" />
+          <source type="image/webp" />
+          <!-- alt starts empty: the dialog ships closed and decorative; the
+               script writes the photograph's alt before showModal(). -->
+          <img decoding="async" alt="" />
+        </picture>
+        <figcaption id="photo-lightbox-caption"></figcaption>
+      </figure>
+      <form method="dialog">
+        <button type="submit" autofocus>{t.photography.close}</button>
+      </form>
+    </dialog>
   </div>
 </section>
 
 <script>
-  import { inView, animate, stagger } from 'motion';
+  const dialog = document.getElementById('photo-lightbox');
+  const picture = dialog?.querySelector('picture');
+  const sources = picture?.querySelectorAll('source') ?? [];
+  const img = picture?.querySelector('img');
+  const caption = document.getElementById('photo-lightbox-caption');
 
-  const grid = document.querySelector('[data-photo-grid]');
-  if (grid) {
-    const items = grid.querySelectorAll('[data-photo-item]');
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (reducedMotion) {
-      // Show everything immediately
-      items.forEach((el) => {
-        (el as HTMLElement).style.opacity = '1';
+  if (dialog && img && caption && sources.length === 2) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-lightbox]')) {
+      button.addEventListener('click', () => {
+        const d = button.dataset;
+        sources[0].srcset = d.lbAvif ?? '';
+        sources[1].srcset = d.lbWebp ?? '';
+        sources[0].sizes = d.lbSizes ?? '';
+        sources[1].sizes = d.lbSizes ?? '';
+        img.src = d.lbSrc ?? '';
+        img.alt = d.lbAlt ?? '';
+        img.width = Number(d.lbWidth);
+        img.height = Number(d.lbHeight);
+        caption.textContent = d.lbAlt ?? '';
+        dialog.showModal();
       });
-    } else {
-      // Start invisible, reveal on scroll
-      items.forEach((el) => {
-        (el as HTMLElement).style.opacity = '0';
-      });
+    }
 
-      inView(grid, () => {
-        if (items.length) {
-          animate(
-            items,
-            { opacity: [0, 1], y: [24, 0] },
-            {
-              delay: stagger(0.1),
-              duration: 0.5,
-              easing: [0.25, 0.1, 0.25, 1],
-            },
-          );
-        }
-        return () => {};
+    /*
+     * closedby="any" fallback (Safari): close on backdrop click. Test the
+     * pointer position, not event.target — the dialog is also the target for
+     * its own padding, and require press AND release outside so a drag that
+     * ends on the backdrop does not dismiss (light-dismiss-a-dialog guide).
+     */
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return (
+          e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+        );
+      };
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e as PointerEvent);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e as PointerEvent)) dialog.close();
       });
     }
   }

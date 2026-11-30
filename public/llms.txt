@@ -1,0 +1,12 @@
+# Luis Ruiz — Software Development Manager
+
+> Bilingual single-page portfolio: +25 years building technology for education, now at the intersection of AI, autonomous agent teams, and educational software, with a black-and-white photography section.
+
+## Pages
+
+- [Home (Español)](https://lruiz.mx/): Spanish home page — profile, skills (frontend, backend, cloud & data, AI & ML), black-and-white photography, and bio.
+- [Home (English)](https://lruiz.mx/en/): English version of the same page.
+
+## About this site
+
+The site is a single-page portfolio served in two languages: Spanish at `/` and English at `/en/`. Both routes render the same sections (hero, skills, photography, about) plus footer links to LinkedIn and GitHub; there are no other pages.

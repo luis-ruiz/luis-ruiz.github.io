@@ -5,6 +5,7 @@ export const en = {
       '+25 years building technology for education. AI, autonomous agent teams, and systems that actually matter.',
   },
   nav: {
+    label: 'Sections',
     skills: 'Skills',
     photography: 'Photography',
     about: 'About',
@@ -17,6 +18,8 @@ export const en = {
     cta: 'View skills',
   },
   skills: {
+    title: 'Skills',
+    intro: 'Frontend, backend, cloud and data, and artificial intelligence.',
     narrative:
       "At the intersection of artificial intelligence, autonomous agent teams, and educational technology. I build systems that don't just work — they transform how we learn and teach.",
     categories: {
@@ -30,6 +33,17 @@ export const en = {
     title: 'Photography',
     intro:
       'Capturing moments that tell stories. Black and white photography lets me focus on what matters: light, form, and emotion.',
+    close: 'Close',
+    // Alt text for the six photographs, in the grid order of SectionPhotography.
+    // Only what is visible in the frame: no places, dates or camera details.
+    photos: [
+      'A dirt path winding through open moorland toward the horizon under a sky full of cloud',
+      'A still lake reflecting jagged peaks through low mist, evergreens on the shores',
+      'Surf breaking over dark layered rocks at the foot of a cliff under storm clouds',
+      'Sunlight falling through a misty forest of tall trunks and ferns',
+      'A lone dead tree on cracked dry earth under a heavy sky',
+      'Sun low over craggy peaks above a valley filled with cloud, boulders in the foreground',
+    ],
   },
   about: {
     title: 'About',
@@ -38,5 +52,8 @@ export const en = {
   footer: {
     linkedin: 'LinkedIn',
     github: 'GitHub',
+  },
+  a11y: {
+    skipToContent: 'Skip to content',
   },
 };

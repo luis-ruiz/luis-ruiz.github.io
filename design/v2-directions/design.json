@@ -1,0 +1,28 @@
+{
+  "title": "Rediseño v2 — tres direcciones",
+  "brief": "Contrato de sistema (design/system.md + system.html) y tres direcciones comparables para la piel v2 de lruiz.mx. Ancla: el contenido verbatim y las cuatro firmas del sitio (fotografía B/N real, trazos rough.js a mano, papel cálido con tinta negra cálida, contraste editorial serif/sans). 'Rediseño libre, contenido como ancla'.",
+  "feature": "odd/tasks/refactor-v2-astro7-motion.md",
+  "artboards": [
+    {
+      "file": "01-editorial-press.html",
+      "title": "Prensa editorial",
+      "tradeoff": "Profundiza el papel y el oficio tipográfico (ritmo, filetes, subrayado dibujado) — la fotografía cede protagonismo inicial y entra en su sección",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-darkroom-plates.html",
+      "title": "Cuarto de pruebas",
+      "tradeoff": "Cinemático: la copia B/N a sangre lleva la composición y el texto se retira al margen — la voz tipográfica queda subordinada al ritmo de las placas",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-working-desk.html",
+      "title": "Mesa de trabajo",
+      "tradeoff": "Cuaderno de operador con dos voces (serif humana, mono de máquina) sobre papel cálido — menos atmósfera inmediata; convence por estructura y honestidad",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

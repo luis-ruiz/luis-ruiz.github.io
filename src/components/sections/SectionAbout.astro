@@ -1,6 +1,4 @@
 ---
-import SketchSVG from '../sketch/SketchSVG.astro';
-
 interface Translations {
   about: {
     title: string;
@@ -15,23 +13,19 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section id="about" class="py-24 md:py-32 px-6">
-  <div class="max-w-2xl mx-auto text-center">
-    <!-- About decoration (static, no animation) -->
-    <div class="flex justify-center mb-10">
-      <SketchSVG
-        svgPath="src/assets/sketches/about-decoration.svg"
-        animateDraw={false}
-        class="w-20 h-20 opacity-60"
-      />
+<!--
+  About on the editorial rhythm (design/v2-directions/01-editorial-press.html):
+  serif heading over the ledger measure, same narrative voice as the skills
+  ledger. The closing mountain stroke now ends the photography section. Copy
+  unchanged.
+-->
+<section id="about" class="px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal-unmask max-w-3xl">
+      <h2 class="mb-6 text-heading text-ink">{t.about.title}</h2>
+      <p class="max-w-[38em] font-serif text-narrative text-ink/85">
+        {t.about.body}
+      </p>
     </div>
-
-    <h2 class="font-serif text-3xl md:text-4xl text-ink mb-8">
-      {t.about.title}
-    </h2>
-
-    <p class="font-serif text-base md:text-lg text-ink/80 leading-relaxed max-w-prose mx-auto">
-      {t.about.body}
-    </p>
   </div>
 </section>

@@ -5,6 +5,7 @@ export const es = {
       '+25 años construyendo tecnología para la educación. IA, equipos autónomos de agentes y sistemas que realmente importan.',
   },
   nav: {
+    label: 'Secciones',
     skills: 'Habilidades',
     photography: 'Fotografía',
     about: 'Sobre mí',
@@ -17,6 +18,8 @@ export const es = {
     cta: 'Ver habilidades',
   },
   skills: {
+    title: 'Habilidades',
+    intro: 'Frontend, backend, cloud y datos, e inteligencia artificial.',
     narrative:
       'En la intersección entre la inteligencia artificial, los equipos autónomos de agentes y la tecnología educativa. Construyo sistemas que no solo funcionan — transforman cómo aprendemos y enseñamos.',
     categories: {
@@ -30,6 +33,17 @@ export const es = {
     title: 'Fotografía',
     intro:
       'Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.',
+    close: 'Cerrar',
+    // Alt de las seis fotos, en el orden del grid de SectionPhotography.
+    // Solo lo visible en el cuadro: sin lugares, fechas ni datos de cámara.
+    photos: [
+      'Sendero de tierra que serpentea entre matorral abierto hacia el horizonte, bajo un cielo lleno de nubes',
+      'Lago en calma que refleja cumbres escarpadas entre niebla baja y coníferas',
+      'Oleaje rompiendo sobre rocas oscuras al pie de un acantilado, bajo nubes de tormenta',
+      'Luz de sol filtrándose entre un bosque brumoso de troncos altos y helechos',
+      'Árbol seco solitario sobre tierra agrietada, bajo un cielo cargado',
+      'Sol bajo sobre cumbres escarpadas y un valle lleno de nubes, con rocas en primer plano',
+    ],
   },
   about: {
     title: 'Sobre mí',
@@ -38,5 +52,8 @@ export const es = {
   footer: {
     linkedin: 'LinkedIn',
     github: 'GitHub',
+  },
+  a11y: {
+    skipToContent: 'Saltar al contenido',
   },
 };

@@ -7,6 +7,10 @@ dist/
 # generated sketches (built at prebuild time)
 src/assets/sketches/
 
+# project-scoped agent skills (vendored third-party; see .agents/skills/PROVENANCE.md)
+# PROVENANCE.md itself stays tracked so the pilot can be rebuilt from the repo.
+.agents/
+
 # dependencies
 node_modules/
 .pnp
@@ -41,3 +45,9 @@ coverage/
 # .pnpm-patches/ → intentionally committed
 
 .atl
+
+# duplicated image copies for self-contained design artboards (originals live in src/assets)
+design/**/assets/
+
+# design-taste-frontend checker profile and reports
+.taste-skill/

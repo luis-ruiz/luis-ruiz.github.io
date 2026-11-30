@@ -1,12 +1,13 @@
 import { defineConfig } from 'astro/config'
-import tailwind from '@astrojs/tailwind'
 import sitemap from '@astrojs/sitemap'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   site: 'https://lruiz.mx',
   output: 'static',
-  integrations: [tailwind(), sitemap()],
+  integrations: [sitemap()],
   vite: {
+    plugins: [tailwindcss()],
     server: {
       allowedHosts: ['lruiz.mx'],
     },
