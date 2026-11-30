@@ -45,6 +45,38 @@ export const es = {
       'Sol bajo sobre cumbres escarpadas y un valle lleno de nubes, con rocas en primer plano',
     ],
   },
+  playground: {
+    title: 'El modelo en tu navegador',
+    intro:
+      'Una demostración honesta del trabajo con IA: un modelo de 0,5 mil millones de parámetros corre dentro de tu navegador y responde solo con lo que este sitio cuenta de mí. No hay servidor detrás; solo tu GPU.',
+    unsupported:
+      'Tu navegador no soporta WebGPU, así que el modelo no puede correr aquí. Chrome, Edge, Firefox (en escritorio) y Safari 26 sí lo traen; esta demostración no ofrece alternativa.',
+    startButton:
+      'Descargar el modelo (~276 MB) y ejecutarlo aquí',
+    downloadNote:
+      'Se descarga una sola vez y queda en la caché de tu navegador. Durante la descarga no se envía nada: la respuesta se genera en tu máquina.',
+    loading: 'Preparando el modelo…',
+    inputLabel: 'Tu pregunta',
+    inputPlaceholder: '¿Qué tecnología usa? ¿Qué fotografía?',
+    askButton: 'Preguntar',
+    stopButton: 'Detener',
+    thinking: 'Generando…',
+    errorDevice:
+      'La GPU perdió el dispositivo y la generación se detuvo. Recarga la página para reintentar.',
+    errorMemory:
+      'La GPU se quedó sin memoria para correr el modelo en esta máquina.',
+    errorQuota:
+      'Tu navegador no tiene almacenamiento suficiente para guardar el modelo. Libera espacio y reintenta.',
+    errorGeneric: 'Algo falló al ejecutar el modelo.',
+    errorDetailLabel: 'Detalle técnico:',
+    firstTokenLabel: 'Primer token',
+    tokensPerSecLabel: 'tokens/s',
+    contextNote:
+      'Las respuestas salen únicamente del texto curado de este sitio; si algo no está ahí, el modelo dice que no lo sabe.',
+    attribution:
+      'Modelo: Qwen2.5-0.5B-Instruct (Apache-2.0), ejecutado en tu navegador con WebLLM.',
+    privacy: 'Nada sale de tu navegador: ni la pregunta ni la respuesta tocan un servidor.',
+  },
   about: {
     title: 'Sobre mí',
     body: 'Más de 25 años en tecnología, siempre cerca de la educación. He liderado equipos de desarrollo, diseñado arquitecturas y construido plataformas que impactan a millones de estudiantes. Hoy exploro el cruce entre inteligencia artificial y equipos autónomos de agentes — porque creo que el futuro del software está en sistemas que piensan, colaboran y evolucionan.',
