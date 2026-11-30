@@ -38,7 +38,7 @@ S9. **Verificación.** Los 5 tests de paridad i18n y los 9 smoke de Playwright s
 | T4 | F2 | `llms.txt`, JSON-LD, skip-link | S7, S8 | worker | `c2b99ab` ✅ |
 | T5 | F3 | Sistema visual v2 + dirección 01 implementada | S5 | worker | `bc61a58` + `b8d92f1` ✅ |
 | T6 | F4 | Movimiento: View Transitions, scroll-driven CSS, lightbox de fotografía | S4, S8 | worker | `e4bb324` ✅ |
-| T7 | F6 | Gates de `taste-skill` + `web-features` en verificación local/CI | S9 | inline | — |
+| T7 | F6 | Gates de `taste-skill` + auditoría Baseline + cadena de suministro | S8, S9 | worker | ✅ |
 
 ## Log
 
@@ -104,3 +104,7 @@ L14 (T6 cerrado): transición cross-document por CSS (`@view-transition { naviga
 Dos trampas resueltas: Lightning CSS pliega `animation-timeline` dentro del shorthand `animation`, que Chromium rechaza —se resolvió con indirección por `var()`—; y el preflight de Tailwind anula el centrado nativo del `dialog`, restaurado explícitamente. Guarda de impresión para que las secciones no salgan en blanco.
 Verificación del padre: build propio, `srcset="` = 27 (el conteo de 29 incluye dos asignaciones `.srcset=` en el JS del lightbox), 1 ld+json, 0 fuentes externas, 5 Vitest + 9 Playwright, re-ejecución del chequeo de 15 aserciones en navegador (todas PASS) y revisión visual del lightbox.
 L15 (deuda técnica del piloto, cerrada sin parchear terceros): `scripts/gate.mjs` dejó de vendorizarse. No es un workaround para el linter: es el gate del *build-loop* interactivo, que exige un ledger `.taste-skill/build.json` que `--start` crea y que este flujo —tareas y commits— nunca produce. `consistency.mjs` es el auditor que sí corre y produce PASS/WARN/FAIL por regla. Con eso desapareció el hallazgo de severidad alta que se venía arrastrando sobre código vendorizado.
+
+L16 (T7 cerrado): los seis `alt` pasaron de «Landscape N» a descripciones de lo que hay en el cuadro, en ambos idiomas vía `photography.photos`, y el caption del lightbox las hereda. `consistency.mjs` a 1440/1024/768/390: 17 reglas FAIL y 9 WARN (106/47 hallazgos). **Un solo defecto real**: el `<img>` del lightbox salía sin atributo `alt` (WCAG F65) — corregido. Las otras 16 reglas se clasificaron como desviaciones justificadas por el artboard (sin barra persistente, split del hero apoyado abajo, ledger solo texto, secciones de altura de contenido, contraste 4,55:1 que cumple AA aunque no el listón de la casa). Tabla de Baseline por feature: `@view-transition` (Firefox sin soporte → navegación instantánea), `animation-timeline: view()` (Baseline 2026-10-27, guardado por `@supports`, decorativo), `dialog` + `closedby` (Safari sin `closedby` → fallback del guide), `text-wrap` (ignorado sin soporte).
+Cadena de suministro: `blockExoticSubdeps: true` y `minimumReleaseAge: 1440` en `pnpm-workspace.yaml`, con install+build verificados. **No** se agregó `strictDepBuilds`: rompería cualquier install desde cero porque `sharp` trae scripts de build no aprobados — decisión pendiente del humano.
+Mejoras del padre sobre los WARN: objetivo de toque de los links de nav, toggle y footer llevado por encima de 24×24 (WCAG 2.5.8) y `<meta name="theme-color">` con el token de papel.

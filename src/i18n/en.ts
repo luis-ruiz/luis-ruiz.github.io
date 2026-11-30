@@ -34,6 +34,16 @@ export const en = {
     intro:
       'Capturing moments that tell stories. Black and white photography lets me focus on what matters: light, form, and emotion.',
     close: 'Close',
+    // Alt text for the six photographs, in the grid order of SectionPhotography.
+    // Only what is visible in the frame: no places, dates or camera details.
+    photos: [
+      'A dirt path winding through open moorland toward the horizon under a sky full of cloud',
+      'A still lake reflecting jagged peaks through low mist, evergreens on the shores',
+      'Surf breaking over dark layered rocks at the foot of a cliff under storm clouds',
+      'Sunlight falling through a misty forest of tall trunks and ferns',
+      'A lone dead tree on cracked dry earth under a heavy sky',
+      'Sun low over craggy peaks above a valley filled with cloud, boulders in the foreground',
+    ],
   },
   about: {
     title: 'About',

@@ -48,3 +48,6 @@ coverage/
 
 # duplicated image copies for self-contained design artboards (originals live in src/assets)
 design/**/assets/
+
+# design-taste-frontend checker profile and reports
+.taste-skill/

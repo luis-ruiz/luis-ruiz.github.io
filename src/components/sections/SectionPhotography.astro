@@ -13,6 +13,8 @@ interface Translations {
     title: string;
     intro: string;
     close: string;
+    /** Alt for each photograph, in this component's grid order; shared with the lightbox caption. */
+    photos: string[];
   };
 }
 
@@ -42,13 +44,15 @@ const twoColSizes =
  * center-crops compose, so the pixels served are exactly the pixels shown —
  * no visual change, fewer bytes.
  */
+const photoAlts = t.photography.photos;
+
 const photos = [
-  { src: photo1, alt: 'Landscape 1', colSpan: 'md:col-span-2 md:row-span-2', sizes: twoColSizes, widths: [720, 960], width: 960, height: 590 },
-  { src: photo2, alt: 'Landscape 2', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
-  { src: photo3, alt: 'Landscape 3', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
-  { src: photo4, alt: 'Landscape 4', colSpan: 'md:row-span-2', sizes: oneColSizes, widths: [480, 640], width: 640, height: 805 },
-  { src: photo5, alt: 'Landscape 5', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
-  { src: photo6, alt: 'Landscape 6', colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo1, alt: photoAlts[0], colSpan: 'md:col-span-2 md:row-span-2', sizes: twoColSizes, widths: [720, 960], width: 960, height: 590 },
+  { src: photo2, alt: photoAlts[1], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo3, alt: photoAlts[2], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo4, alt: photoAlts[3], colSpan: 'md:row-span-2', sizes: oneColSizes, widths: [480, 640], width: 640, height: 805 },
+  { src: photo5, alt: photoAlts[4], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
+  { src: photo6, alt: photoAlts[5], colSpan: '', sizes: oneColSizes, widths: [480, 640], width: 640, height: 387 },
 ];
 
 /*
@@ -59,8 +63,9 @@ const photos = [
  * variant from the srcset, one per photograph. Quality is 60, one step below
  * the grid's measured q65: at 1280w the worst photograph (landscape 4) hits
  * 218 KB at q65, over the spec's 200 KB cap on any emitted asset — q60 keeps
- * it at 193 KB and is indistinguishable at lightbox size. The captions are
- * the existing alt text — no invented titles.
+ * it at 193 KB and is indistinguishable at lightbox size. The caption reuses
+ * the photograph's alt text from the i18n dictionaries (photography.photos) —
+ * a description of the frame, no invented titles.
  */
 const LB_WIDTHS = [960, 1280];
 const lbSizes = '(min-width: 768px) 880px, 92vw';
@@ -170,7 +175,9 @@ const lightbox = await Promise.all(
         <picture>
           <source type="image/avif" />
           <source type="image/webp" />
-          <img decoding="async" />
+          <!-- alt starts empty: the dialog ships closed and decorative; the
+               script writes the photograph's alt before showModal(). -->
+          <img decoding="async" alt="" />
         </picture>
         <figcaption id="photo-lightbox-caption"></figcaption>
       </figure>

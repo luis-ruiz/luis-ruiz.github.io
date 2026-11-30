@@ -34,6 +34,16 @@ export const es = {
     intro:
       'Capturo momentos que cuentan historias. La fotografía en blanco y negro me permite enfocarme en lo esencial: luz, forma y emoción.',
     close: 'Cerrar',
+    // Alt de las seis fotos, en el orden del grid de SectionPhotography.
+    // Solo lo visible en el cuadro: sin lugares, fechas ni datos de cámara.
+    photos: [
+      'Sendero de tierra que serpentea entre matorral abierto hacia el horizonte, bajo un cielo lleno de nubes',
+      'Lago en calma que refleja cumbres escarpadas entre niebla baja y coníferas',
+      'Oleaje rompiendo sobre rocas oscuras al pie de un acantilado, bajo nubes de tormenta',
+      'Luz de sol filtrándose entre un bosque brumoso de troncos altos y helechos',
+      'Árbol seco solitario sobre tierra agrietada, bajo un cielo cargado',
+      'Sol bajo sobre cumbres escarpadas y un valle lleno de nubes, con rocas en primer plano',
+    ],
   },
   about: {
     title: 'Sobre mí',

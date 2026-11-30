@@ -3,3 +3,12 @@ packages:
 
 onlyBuiltDependencies:
   - esbuild
+
+# Supply-chain hardening: refuse any subdependency resolved from a
+# non-registry source (git URLs, plain-http tarballs), the channel
+# script-injection attacks use.
+blockExoticSubdeps: true
+
+# Supply-chain hardening: ignore releases younger than 24 h (1440 min) so a
+# compromised package cannot be pulled the same day it is published.
+minimumReleaseAge: 1440
