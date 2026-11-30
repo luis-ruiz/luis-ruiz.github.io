@@ -201,7 +201,11 @@ const { words } = Astro.props;
     seen = true; // sin almacenamiento no hay ceremonia: mejor no arriesgar
   }
 
-  if (intro && !reduced && !seen) void play(intro);
+  // ?intro fuerza la ceremonia aunque ya se haya visto en esta sesión: sirve
+  // para revisarla sin abrir una ventana privada
+  const forced = new URLSearchParams(window.location.search).has('intro');
+
+  if (intro && !reduced && (!seen || forced)) void play(intro);
 
   async function play(root: HTMLElement) {
     const stage = root.querySelector<HTMLElement>('[data-intro-stage]');
