@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import type { Lang } from '../../i18n/utils';
 import SketchSVG from '../sketch/SketchSVG.astro';
 import LanguageToggle from '../ui/LanguageToggle.astro';
-import heroBg from '../../assets/hero-bg.webp';
+import heroBackground from '../../assets/sketches/hero-background.svg';
 import avatar from '../../assets/avatar.webp';
 import logoLr from '../../assets/logo-lr.svg';
 
@@ -33,28 +33,19 @@ const [passionBefore, passionAfter] = t.hero.passion.split('{rotate}');
 -->
 <section id="hero" class="relative flex min-h-svh flex-col overflow-hidden px-6">
   <!-- Hero background image -->
-  <div class="absolute inset-0 z-0">
-    <Picture
-      src={heroBg}
+  <!--
+    Fondo dibujado, no fotografiado: marcas de esquina, onda, la caja de
+    construcción del monograma y una cordillera. Antes era un WebP tapado por un
+    velo de papel al 90%; ahora es vector y el trazo respira.
+  -->
+  <div class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+    <img
+      src={heroBackground.src}
       alt=""
-      formats={['avif', 'webp']}
-      fallbackFormat="webp"
-      widths={[640, 1080, 1600, 2400]}
-      sizes="100vw"
-      width={2400}
-      priority
-      class="w-full h-full object-cover object-center"
-      loading="eager"
       aria-hidden="true"
+      class="h-full w-full object-cover object-center opacity-[0.18]"
+      loading="eager"
     />
-    <!--
-      Paper overlay for text readability over the picture. The apparatus text
-      sits over the photograph here: the taste-gate measured 4.4:1 at its
-      worst tenth on the previous 60% overlay (needs 4.5:1). 90% paper clears
-      it on every measured viewport and leaves the photograph as a faint
-      trace behind the type, as the paper-first direction wants.
-    -->
-    <div class="absolute inset-0 bg-background/90"></div>
   </div>
 
   <!-- Sketch Decoration -->
