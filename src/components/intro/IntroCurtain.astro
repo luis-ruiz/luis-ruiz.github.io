@@ -191,8 +191,8 @@ const { words } = Astro.props;
     margin: 0;
     text-align: center;
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.34em;
+    font-size: 12px;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
     color: var(--color-slate);
     opacity: 0;
@@ -344,10 +344,10 @@ const { words } = Astro.props;
       logo.style.opacity = '0';
       exact.style.opacity = '1';
 
-      /* 6 · las tres palabras */
+      /* 6 · las tres palabras, con tiempo para leerlas */
       await wait(220);
       words.style.opacity = '1';
-      await wait(760);
+      await wait(1400);
 
       /* 7 · la pausa */
       words.style.opacity = '0';
