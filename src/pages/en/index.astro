@@ -4,6 +4,7 @@ import SectionHero from '../../components/sections/SectionHero.astro';
 import SectionSkills from '../../components/sections/SectionSkills.astro';
 import SectionPhotography from '../../components/sections/SectionPhotography.astro';
 import SectionAbout from '../../components/sections/SectionAbout.astro';
+import SectionPlayground from '../../components/sections/SectionPlayground.astro';
 import FooterLinks from '../../components/ui/FooterLinks.astro';
 import { useTranslations } from '../../i18n/utils';
 
@@ -16,5 +17,6 @@ const t = useTranslations(lang);
   <SectionSkills t={t} />
   <SectionPhotography t={t} />
   <SectionAbout t={t} />
+  <SectionPlayground t={t} lang={lang} />
   <FooterLinks t={t} slot="footer" />
 </BaseLayout>

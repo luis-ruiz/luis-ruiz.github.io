@@ -14,6 +14,9 @@
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 
+  /* The machine's voice: system mono stack, no CDN, per design system. */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
   /*
    * Editorial type scale (design/v2-directions/01-editorial-press.html).
    * Fluid sizes as rem clamps — min/max ≤ 2.5× apart so browser zoom keeps
@@ -393,6 +396,16 @@
 
 .ledger-row:last-child::after {
   display: block;
+}
+
+/*
+ * Playground buttons: keyboard focus stays visible on the paper, same
+ * treatment as the photo grid. No new colours.
+ */
+[data-playground] button:focus-visible,
+[data-playground] input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Grid thumbnails are buttons; keyboard focus stays visible on the paper. */

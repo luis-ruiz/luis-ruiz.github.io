@@ -189,7 +189,7 @@ const lightbox = await Promise.all(
 </section>
 
 <script>
-  const dialog = document.getElementById('photo-lightbox');
+  const dialog = document.querySelector<HTMLDialogElement>('#photo-lightbox');
   const picture = dialog?.querySelector('picture');
   const sources = picture?.querySelectorAll('source') ?? [];
   const img = picture?.querySelector('img');

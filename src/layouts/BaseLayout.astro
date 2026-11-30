@@ -54,7 +54,7 @@ const t = lang === 'es' ? es : enDict;
  * CreativeWork referencing the six real photographs; the author points back
  * to the Person by @id.
  */
-const siteUrl = new URL(Astro.site);
+const siteUrl = Astro.site ?? new URL('https://lruiz.mx');
 const personId = `${siteUrl}#luis-ruiz`;
 const absolute = (path: string) => new URL(path, siteUrl).href;
 const knowsAbout = [
