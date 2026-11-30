@@ -123,7 +123,7 @@ const { words } = Astro.props;
   .seg {
     position: absolute;
     background: var(--color-ink);
-    transition: transform 460ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
   .seg--t,
@@ -150,9 +150,9 @@ const { words } = Astro.props;
 
   .intro.is-drawing .seg { transform: scale(1); }
   .intro.is-drawing .seg--t { transition-delay: 0ms; }
-  .intro.is-drawing .seg--r { transition-delay: 140ms; }
-  .intro.is-drawing .seg--b { transition-delay: 280ms; }
-  .intro.is-drawing .seg--l { transition-delay: 420ms; }
+  .intro.is-drawing .seg--r { transition-delay: 260ms; }
+  .intro.is-drawing .seg--b { transition-delay: 520ms; }
+  .intro.is-drawing .seg--l { transition-delay: 780ms; }
 
   .intro__logo,
   .intro__exact {
@@ -202,12 +202,12 @@ const { words } = Astro.props;
   /* el marco crece hasta salir de la pantalla: no se desvanece, se va */
   .intro.is-expanding .intro__frame {
     inset: -60vh -60vw;
-    transition: inset 620ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: inset 900ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .intro.is-leaving {
     opacity: 0;
-    transition: opacity 240ms ease-out;
+    transition: opacity 320ms ease-out;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -262,42 +262,63 @@ const { words } = Astro.props;
     root.hidden = false;
 
     try {
-      /* 1 · las cruces nacen en las esquinas de la ventana */
+      /* 1 · las cruces nacen en las esquinas de la ventana, quietas */
       const corners = {
-        tl: [40, 40],
-        tr: [window.innerWidth - 40, 40],
-        bl: [40, window.innerHeight - 40],
-        br: [window.innerWidth - 40, window.innerHeight - 40],
+        tl: [44, 44],
+        tr: [window.innerWidth - 44, 44],
+        bl: [44, window.innerHeight - 44],
+        br: [window.innerWidth - 44, window.innerHeight - 44],
       } as const;
       for (const mark of marks) {
         const [x, y] = corners[mark.dataset.mark as keyof typeof corners];
         mark.style.left = `${x}px`;
         mark.style.top = `${y}px`;
-        mark.style.transform = 'scale(1.15)';
+        mark.style.transform = 'scale(1.2)';
       }
-      await wait(520);
+      await wait(700);
 
-      /* 2 · viajan a las esquinas del marco y el marco se dibuja por lados */
+      /* 2 · convergen al centro hasta superponerse */
       const box = stage.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const cy = box.top + box.height / 2;
+      const coll = 'left 760ms cubic-bezier(0.4, 0, 0.2, 1), top 760ms cubic-bezier(0.4, 0, 0.2, 1)';
+      for (const mark of marks) {
+        mark.style.transition = coll;
+        mark.style.left = `${cx}px`;
+        mark.style.top = `${cy}px`;
+        mark.style.transform = 'scale(0.9)';
+      }
+      await wait(780);
+      // una pausa en el centro: el solapamiento tiene que verse, no adivinarse
+      await wait(240);
+
+      /* 3 · desde el centro estallan elásticamente a las esquinas del marco */
       const targets = {
         tl: [box.left, box.top],
         tr: [box.right, box.top],
         bl: [box.left, box.bottom],
         br: [box.right, box.bottom],
       } as const;
+      const burst = 'left 820ms cubic-bezier(0.34, 1.56, 0.64, 1), top 820ms cubic-bezier(0.34, 1.56, 0.64, 1), transform 820ms cubic-bezier(0.34, 1.56, 0.64, 1)';
       for (const mark of marks) {
         const [x, y] = targets[mark.dataset.mark as keyof typeof targets];
-        mark.style.transition =
-          'left 640ms cubic-bezier(0.22, 0.61, 0.36, 1), top 640ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 300ms 420ms';
+        mark.style.transition = burst;
         mark.style.left = `${x}px`;
         mark.style.top = `${y}px`;
+        mark.style.transform = 'scale(1)';
+      }
+      await wait(860);
+
+      /* 4 · recién cuando están en su lugar, el marco se delinea */
+      for (const mark of marks) {
+        mark.style.transition = 'opacity 320ms ease-out';
         mark.style.opacity = '0';
       }
-      await wait(280);
       root.classList.add('is-drawing');
-      await wait(640);
+      // 620 ms por lado + 780 ms de desfase = 1400 ms hasta cerrar el rectángulo
+      await wait(1440);
 
-      /* 3 · el monograma se escribe */
+      /* 5 · con el marco cerrado, el monograma se escribe */
       logo.style.opacity = '1';
       const t0 = performance.now();
       await new Promise<void>((resolve) => {
@@ -323,16 +344,16 @@ const { words } = Astro.props;
       logo.style.opacity = '0';
       exact.style.opacity = '1';
 
-      /* 4 · las tres palabras */
+      /* 6 · las tres palabras */
       await wait(220);
       words.style.opacity = '1';
       await wait(760);
 
-      /* 5 · la pausa */
+      /* 7 · la pausa */
       words.style.opacity = '0';
       await wait(120);
 
-      /* 6 · el marco se vuelve la página y la marca migra a la cabecera */
+      /* 8 · el marco se vuelve la página y la marca migra a la cabecera */
       const masthead = document.querySelector<HTMLElement>('[data-masthead-mark]');
       if (masthead) {
         const from = exact.getBoundingClientRect();
@@ -341,7 +362,7 @@ const { words } = Astro.props;
         const dy = to.top - from.top;
         const scale = to.width / from.width;
         exact.style.transformOrigin = 'top left';
-        exact.style.transition = 'transform 620ms cubic-bezier(0.65, 0, 0.35, 1)';
+        exact.style.transition = 'transform 900ms cubic-bezier(0.65, 0, 0.35, 1)';
         exact.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
       }
       root.classList.add('is-expanding');
