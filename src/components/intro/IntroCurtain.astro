@@ -1,0 +1,293 @@
+---
+// La entrada de v3: la marca se escribe y el marco se vuelve la página.
+//
+// Se sirve oculta y sin contenido oculto: el script la muestra y la quita. Sin
+// JS, o con prefers-reduced-motion, el sitio aparece armado y no hay ceremonia.
+import {
+  LOGO_DOT,
+  LOGO_STROKES,
+  LOGO_STROKE,
+  LOGO_VIEWBOX,
+} from '../../data/logo-strokes';
+import logoExact from '../../assets/logo-lr.svg';
+
+interface Props {
+  words: string;
+}
+
+const { words } = Astro.props;
+---
+
+<div class="intro" data-intro hidden aria-hidden="true">
+  <div class="intro__stage" data-intro-stage>
+    <!-- cuatro marcas de registro: convergen y forman el marco -->
+    <span class="intro__mark" data-mark="tl"></span>
+    <span class="intro__mark" data-mark="tr"></span>
+    <span class="intro__mark" data-mark="bl"></span>
+    <span class="intro__mark" data-mark="br"></span>
+
+    <div class="intro__frame" data-intro-frame></div>
+
+    <svg
+      class="intro__logo"
+      data-intro-logo
+      viewBox={`0 0 ${LOGO_VIEWBOX.width} ${LOGO_VIEWBOX.height}`}
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width={LOGO_STROKE}
+      aria-hidden="true"
+    >
+      {
+        LOGO_STROKES.map((stroke) => (
+          <path
+            class:list={['intro__stroke', { 'is-accent': stroke.accent }]}
+            d={stroke.d}
+          />
+        ))
+      }
+      <circle
+        class="intro__dot"
+        cx={LOGO_DOT.cx}
+        cy={LOGO_DOT.cy}
+        r={LOGO_DOT.r}
+      />
+    </svg>
+
+    <img
+      class="intro__exact"
+      data-intro-exact
+      src={logoExact.src}
+      alt=""
+      width={LOGO_VIEWBOX.width}
+      height={LOGO_VIEWBOX.height}
+    />
+
+    <p class="intro__words" data-intro-words>{words}</p>
+  </div>
+</div>
+
+<style>
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-background);
+  }
+
+  .intro__stage {
+    position: relative;
+    width: min(90vw, 640px);
+    aspect-ratio: 16 / 10;
+    pointer-events: none;
+  }
+
+  /* marcas de registro: viven en las esquinas y se mueven al centro */
+  .intro__mark {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    opacity: 0.55;
+    transition: transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 400ms;
+  }
+
+  .intro__mark::before,
+  .intro__mark::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto 0;
+    height: 1px;
+    background: var(--color-ink);
+  }
+
+  .intro__mark::after {
+    inset: 0 50% auto auto;
+    width: 1px;
+    height: 100%;
+  }
+
+  .intro__mark[data-mark='tl'] { top: 0; left: 0; }
+  .intro__mark[data-mark='tr'] { top: 0; right: 0; }
+  .intro__mark[data-mark='bl'] { bottom: 0; left: 0; }
+  .intro__mark[data-mark='br'] { bottom: 0; right: 0; }
+
+  /* el marco: nace donde convergen las marcas y después crece a la página */
+  .intro__frame {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--color-ink);
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+  }
+
+  .intro__logo,
+  .intro__exact {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42%;
+    height: auto;
+    translate: -50% -50%;
+  }
+
+  .intro__logo {
+    stroke: var(--color-ink);
+    opacity: 0;
+  }
+
+  .intro__stroke.is-accent,
+  .intro__dot {
+    stroke: var(--color-mark);
+    fill: none;
+  }
+
+  .intro__dot {
+    fill: var(--color-mark);
+    stroke: none;
+    opacity: 0;
+  }
+
+  .intro__exact {
+    opacity: 0;
+  }
+
+  .intro__words {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2.2rem;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    opacity: 0;
+    transition: opacity 380ms ease-out;
+  }
+
+
+  /* el marco ocupa la página: no se ve borde, se ve el cambio de escala */
+  .intro.is-expanding .intro__frame {
+    inset: -50vh -50vw;
+    transition: inset 640ms cubic-bezier(0.65, 0, 0.35, 1), opacity 480ms 200ms;
+    opacity: 0;
+  }
+
+  .intro.is-leaving {
+    opacity: 0;
+    transition: opacity 260ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro { display: none; }
+  }
+</style>
+
+<script>
+  import { LOGO_STROKES } from '../../data/logo-strokes';
+
+  const KEY = 'lr-intro-seen';
+  const intro = document.querySelector<HTMLElement>('[data-intro]');
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = true;
+  try {
+    seen = sessionStorage.getItem(KEY) === '1';
+  } catch {
+    seen = true; // sin almacenamiento no hay ceremonia: mejor no arriesgar
+  }
+
+  if (intro && !reduced && !seen) void play(intro);
+
+  async function play(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>('[data-intro-stage]');
+    const frame = root.querySelector<HTMLElement>('[data-intro-frame]');
+    const logo = root.querySelector<SVGSVGElement>('[data-intro-logo]');
+    const exact = root.querySelector<HTMLImageElement>('[data-intro-exact]');
+    const words = root.querySelector<HTMLElement>('[data-intro-words]');
+    const dot = root.querySelector<SVGCircleElement>('.intro__dot');
+    if (!stage || !frame || !logo || !exact || !words || !dot) return;
+
+    const paths = Array.from(logo.querySelectorAll<SVGPathElement>('path'));
+    const lengths = paths.map((p) => p.getTotalLength());
+    const total = lengths.reduce((a, b) => a + b, 0);
+    const accentIndex = LOGO_STROKES.findIndex((s) => s.accent);
+    const accentStart =
+      accentIndex < 0
+        ? 1
+        : lengths.slice(0, accentIndex).reduce((a, b) => a + b, 0) / total;
+
+    for (const [i, path] of paths.entries()) {
+      path.style.strokeDasharray = String(lengths[i]);
+      path.style.strokeDashoffset = String(lengths[i]);
+    }
+
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    root.hidden = false;
+    root.setAttribute('aria-hidden', 'true');
+
+    try {
+      await wait(900); // marcas de registro en el papel
+      root.dataset.phase = 'converge';
+      for (const mark of stage.querySelectorAll<HTMLElement>('[data-mark]')) {
+        mark.style.transform = 'translate(50%, 50%) scale(0.4)';
+        mark.style.opacity = '0';
+      }
+      await wait(700);
+      frame.style.opacity = '1';
+
+      // el monograma se escribe
+      logo.style.opacity = '1';
+      const drawStart = performance.now();
+      const DURATION = 1000;
+      await new Promise<void>((resolve) => {
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - drawStart) / DURATION);
+          let acc = 0;
+          for (let i = 0; i < paths.length; i++) {
+            const start = acc / total;
+            const end = (acc + lengths[i]) / total;
+            acc += lengths[i];
+            const local = Math.min(1, Math.max(0, (t - start) / (end - start || 1)));
+            const eased = 1 - Math.pow(1 - local, 3);
+            paths[i].style.strokeDashoffset = String(lengths[i] * (1 - eased));
+          }
+          dot.style.opacity = t >= accentStart ? '1' : '0';
+          if (t < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+
+      // el último cuadro es el vector exacto, en un solo frame
+      logo.style.opacity = '0';
+      exact.style.opacity = '1';
+
+      await wait(600);
+      words.style.opacity = '1';
+      await wait(700); // la pausa que hace que el cuadro siguiente sea consecuencia
+      words.style.opacity = '0';
+      root.classList.add('is-expanding');
+      await wait(520);
+      root.classList.add('is-leaving');
+      await wait(280);
+      finish(root);
+    } catch {
+      finish(root);
+    }
+  }
+
+  function finish(root: HTMLElement) {
+    try {
+      sessionStorage.setItem(KEY, '1');
+    } catch {
+      /* sin almacenamiento, se repite en la próxima navegación */
+    }
+    root.remove();
+  }
+</script>

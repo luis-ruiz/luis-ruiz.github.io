@@ -5,7 +5,7 @@ import SketchSVG from '../sketch/SketchSVG.astro';
 import LanguageToggle from '../ui/LanguageToggle.astro';
 import heroBg from '../../assets/hero-bg.webp';
 import avatar from '../../assets/avatar.webp';
-import logo from '../../assets/logo.webp';
+import logoLr from '../../assets/logo-lr.svg';
 
 interface Props {
   t: ReturnType<typeof import('../../i18n/utils').useTranslations>;
@@ -69,14 +69,13 @@ const currentPath = lang === 'es' ? '/' : '/en/';
   <div
     class="rise rise-d1 relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-7"
   >
-    <Picture
-      src={logo}
-      alt="Luis Ruiz logo"
-      width={80}
-      densities={[1, 2]}
-      formats={['avif', 'webp']}
-      fallbackFormat="webp"
-      class="h-10 w-10 object-contain md:h-12 md:w-12"
+    <!-- La marca ya es vectorial: un <img> del SVG, no una imagen optimizada -->
+    <img
+      src={logoLr.src}
+      alt="Luis Ruiz"
+      width="80"
+      height="80"
+      class="h-10 w-auto md:h-12"
       loading="eager"
     />
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate">

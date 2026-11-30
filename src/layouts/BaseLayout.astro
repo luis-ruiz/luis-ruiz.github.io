@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import IntroCurtain from '../components/intro/IntroCurtain.astro';
 
 // Self-hosted fonts (replaces fonts.googleapis.com). Latin subsets only — the
 // site is ES/EN. @font-face rules carry `font-display: swap`. Only the weights
@@ -168,6 +169,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   </head>
   <body>
     <!-- Skip link: first focusable element, visible only on focus -->
+    <IntroCurtain words={t.intro.words} />
     <a href="#content" class="skip-link">{t.a11y.skipToContent}</a>
 
     <!--

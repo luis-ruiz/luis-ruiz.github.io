@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LR — variantes sobre el logo original</title>
+<style>
+  :root {
+    --paper: #fafaf8; --ink: #1a1a18; --slate: #64748b; --accent: #2b3a52;
+    --serif: 'Lora', Georgia, serif; --sans: 'Inter', system-ui, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { max-width: 1180px; margin: 0 auto; padding: 72px 32px 120px; }
+  .lede { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: end; border-bottom: 1px solid rgb(26 26 24 / .12); padding-bottom: 28px; margin-bottom: 20px; }
+  h1 { font-family: var(--serif); font-size: 52px; line-height: 1.04; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+  .lede p { margin: 0; color: var(--slate); font-size: 15px; line-height: 1.6; }
+  .note { font-family: var(--mono); font-size: 11.5px; color: var(--slate); line-height: 1.7; margin: 26px 0 0; }
+  .var { display: grid; grid-template-columns: 340px 1fr 250px; gap: 44px; padding: 40px 0; border-bottom: 1px solid rgb(26 26 24 / .1); align-items: start; }
+  .var:last-of-type { border-bottom: 0; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+  .name { font-family: var(--serif); font-size: 22px; margin: 8px 0 16px; }
+  .scale { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 16px; flex-wrap: wrap; }
+  .scale figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scale figcaption { font-family: var(--mono); font-size: 10px; color: var(--slate); }
+  .grounds { display: flex; gap: 12px; }
+  .ground { width: 74px; height: 74px; display: flex; align-items: center; justify-content: center; }
+  .on-paper { border: 1px solid rgb(26 26 24 / .14); }
+  .on-ink { background: var(--ink); }
+  svg { display: block; }
+  /* doble línea: un trazo grueso en tinta y otro fino del color del fondo encima.
+     Así el hueco es del fondo, no una segunda geometría que hay que calcular. */
+  .dl  { fill: none; stroke: var(--ink);  stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+  .dli { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.3; }
+  .on-ink .dl  { stroke: var(--paper); }
+  .on-ink .dli { stroke: var(--ink); }
+  .tick { stroke: var(--slate); stroke-width: 1.6; stroke-linecap: round; }
+  .arg { font-size: 14px; line-height: 1.65; margin: 0 0 12px; }
+  .cost { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin: 0; }
+  .verdict { font-family: var(--mono); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+  .verdict.ok { color: var(--accent); }
+  .verdict.no { color: #9a3412; }
+  .verdict.mid { color: var(--slate); }
+  .ref img { display: block; max-width: 100%; }
+  .old { margin-top: 62px; border-top: 1px solid rgb(26 26 24 / .16); padding-top: 32px; }
+  .old h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 6px; }
+  .old p { color: var(--slate); font-size: 13.5px; margin: 0 0 22px; max-width: 62ch; line-height: 1.6; }
+  .row { display: flex; gap: 38px; align-items: flex-end; flex-wrap: wrap; }
+  .row figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .row figcaption { font-family: var(--mono); font-size: 10px; color: var(--slate); }
+  footer { margin-top: 48px; font-family: var(--mono); font-size: 11px; color: var(--slate); line-height: 1.7; }
+  @media (max-width: 980px) { .lede, .var { grid-template-columns: 1fr; gap: 24px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+
+<!-- Geometría del logo actual, reconstruida una sola vez y reusada por <use>.
+     Ojo: es una reconstrucción fiel de la silueta, no el archivo del diseñador. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <path id="mkL" d="M20 10V74H62"/>
+    <path id="mkR" d="M40 10H62C76 10 84 18 84 27C84 36 76 44 62 44L82 74H70L52 45H46V74H40Z"/>
+    <g id="mkAll">
+      <use href="#mkL"/><use href="#mkR"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="board">
+
+  <div class="lede">
+    <h1>El original, defensor del título</h1>
+    <p>La pregunta cambia: no es qué otra marca, sino cómo hacer que <em>esta</em> sobreviva a 16 px sin dejar de ser ella. Cinco variantes sobre la misma geometría: doble línea, asta duplicada, contorno hueco y tick gris.</p>
+  </div>
+  <p class="note">El doble trazo se logra con dos trazos superpuestos —uno grueso en tinta y uno fino del color del fondo— así el hueco es del papel, no una segunda geometría que haya que calcular a mano.</p>
+
+  <!-- A0 · referencia -->
+  <div class="var ref">
+    <div>
+      <div class="tag">A0 · referencia</div>
+      <h2 class="name">El actual, sin tocar</h2>
+      <div class="scale">
+        <figure><img src="assets/logo.webp" alt="Monograma LR actual" width="150" height="150"><figcaption>150</figcaption></figure>
+        <figure><img src="assets/logo.webp" alt="" width="32" height="32"><figcaption>32</figcaption></figure>
+        <figure><img src="assets/logo.webp" alt="" width="16" height="16"><figcaption>16</figcaption></figure>
+      </div>
+      <div class="grounds">
+        <div class="ground on-paper"><img src="assets/logo.webp" alt="" width="58" height="58"></div>
+        <div class="ground on-ink"><img src="assets/logo.webp" alt="" width="58" height="58" style="filter:invert(1)"></div>
+      </div>
+    </div>
+    <div>
+      <p class="arg"><strong>El punto de partida, medido.</strong> A 150 px es lo que es: un monograma de plano técnico, con el asta duplicada en la L, la R dibujada como contorno hueco y un tick gris que baja del pie.</p>
+      <p class="cost">A 32 px las dos líneas del asta se tocan; a 16 no hay letras. Todas las variantes de abajo atacan ese punto y sólo ese.</p>
+    </div>
+    <div><p class="verdict mid">el que hay que salvar</p></div>
+  </div>
+
+  <!-- O1 -->
+  <div class="var">
+    <div>
+      <div class="tag">O1</div>
+      <h2 class="name">Separación óptica</h2>
+      <div class="scale">
+        <figure><svg width="150" height="150" viewBox="0 0 100 100"><g class="dl" stroke-width="7.6"><use href="#mkAll"/></g><g class="dli" stroke-width="3.8"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>150</figcaption></figure>
+        <figure><svg width="96" height="96" viewBox="0 0 100 100"><g class="dl" stroke-width="7.6"><use href="#mkAll"/></g><g class="dli" stroke-width="3.8"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>96</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100"><g class="dl" stroke-width="7.6"><use href="#mkAll"/></g><g class="dli" stroke-width="3.8"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>32</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100"><g class="dl" stroke-width="7.6"><use href="#mkAll"/></g><g class="dli" stroke-width="3.8"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>16</figcaption></figure>
+      </div>
+      <div class="grounds">
+        <div class="ground on-paper"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl" stroke-width="7.6"><use href="#mkAll"/></g><g class="dli" stroke-width="3.8"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg></div>
+        <div class="ground on-ink"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl" stroke-width="7.6"><use href="#mkAll"/></g><g class="dli" stroke-width="3.8"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="arg"><strong>El cambio mínimo.</strong> El hueco crece de 2,3 a 3,8 y el trazo baja de 6 a 5,2 en proporción: las dos líneas dejan de tocarse antes y la marca gana un tamaño más de vida. Sigue siendo exactamente el mismo dibujo.</p>
+      <p class="cost">Cuesta peso: a igual tamaño las líneas se ven más finas, así que a 16 px el hueco todavía se cierra.</p>
+    </div>
+    <div><p class="verdict mid">16 px · gana un paso, no la pelea</p></div>
+  </div>
+
+  <!-- O2 -->
+  <div class="var">
+    <div>
+      <div class="tag">O2</div>
+      <h2 class="name">Extremos abiertos</h2>
+      <div class="scale">
+        <figure><svg width="150" height="150" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli" stroke-dasharray="14 2.6"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>150</figcaption></figure>
+        <figure><svg width="96" height="96" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli" stroke-dasharray="14 2.6"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>96</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g></svg><figcaption>32</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g></svg><figcaption>16</figcaption></figure>
+      </div>
+      <div class="grounds">
+        <div class="ground on-paper"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli" stroke-dasharray="14 2.6"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg></div>
+        <div class="ground on-ink"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli" stroke-dasharray="14 2.6"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="arg"><strong>El hueco se abre en los vértices.</strong> La línea interior no cierra las esquinas: se corta un poco antes de cada quiebre. La marca empieza a leerse como dibujada con un plotter, con los trazos respirando en los encuentros.</p>
+      <p class="cost">Cuesta cohesión: es la variante con más carácter y la que más se aleja del logo que ya tenés. Y a 16 px igual hay que soltar el hueco.</p>
+    </div>
+    <div><p class="verdict mid">16 px · necesita la versión sólida igual</p></div>
+  </div>
+
+  <!-- O3 -->
+  <div class="var">
+    <div>
+      <div class="tag">O3</div>
+      <h2 class="name">Dos tamaños ópticos</h2>
+      <div class="scale">
+        <figure><svg width="150" height="150" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>150 · hueco</figcaption></figure>
+        <figure><svg width="96" height="96" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>96 · hueco</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100"><g class="dl" stroke-width="11"><use href="#mkAll"/></g></svg><figcaption>32 · sólido</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100"><g class="dl" stroke-width="13"><use href="#mkAll"/></g></svg><figcaption>16 · sólido</figcaption></figure>
+      </div>
+      <div class="grounds">
+        <div class="ground on-paper"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg></div>
+        <div class="ground on-ink"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/></svg></div>
+        <div class="ground on-ink"><svg width="18" height="18" viewBox="0 0 100 100"><g class="dl" stroke-width="13"><use href="#mkAll"/></g></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="arg"><strong>La solución de oficio.</strong> La marca tiene dos dibujos del mismo logo: grande con el hueco, chico sólido y más grueso. El cambio ocurre en 48 px. No es una marca nueva, es la misma con dos cortes ópticos — lo que hacen los tipos y las marcas bien hechas.</p>
+      <p class="cost">Cuesta disciplina: hay dos archivos que mantener sincronizados, y el sólido de 16 px deja de ser «doble línea». Pero es la única variante en la que el logo sigue siendo reconocible en la pestaña.</p>
+    </div>
+    <div><p class="verdict ok">16 px · funciona, y sigue siendo el original</p></div>
+  </div>
+
+  <!-- O4 -->
+  <div class="var">
+    <div>
+      <div class="tag">O4</div>
+      <h2 class="name">El tick se vuelve estructura</h2>
+      <div class="scale">
+        <figure><svg width="150" height="150" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/><path class="tick" d="M20 6v-6M62 6v-6M20 6h42" stroke-width="1.1" opacity=".8"/></svg><figcaption>150</figcaption></figure>
+        <figure><svg width="96" height="96" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/><path class="tick" d="M20 6v-6M62 6v-6M20 6h42" stroke-width="1.1" opacity=".8"/></svg><figcaption>96</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100"><g class="dl" stroke-width="11"><use href="#mkAll"/></g></svg><figcaption>32</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100"><g class="dl" stroke-width="13"><use href="#mkAll"/></g></svg><figcaption>16</figcaption></figure>
+      </div>
+      <div class="grounds">
+        <div class="ground on-paper"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/><path class="tick" d="M20 6v-6M62 6v-6M20 6h42" stroke-width="1.1" opacity=".8"/></svg></div>
+        <div class="ground on-ink"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl"><use href="#mkAll"/></g><g class="dli"><use href="#mkAll"/></g><path class="tick" d="M56 74v16"/><path class="tick" d="M20 6v-6M62 6v-6M20 6h42" stroke-width="1.1" opacity=".8"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="arg"><strong>El tick deja de ser un detalle y se vuelve el sistema.</strong> Una línea de cota sobre el ancho de la L, con sus topes, y el tick que ya tenías colgando del pie: la marca completa se lee como un plano acotado, con la misma lógica en los dos ejes.</p>
+      <p class="cost">Cuesta limpieza: son dos elementos más que a 32 px desaparecen. Es la más expresiva de las cinco y la que más depende del tamaño grande.</p>
+    </div>
+    <div><p class="verdict mid">16 px · la cota se pierde, el monograma queda</p></div>
+  </div>
+
+  <!-- O5 -->
+  <div class="var">
+    <div>
+      <div class="tag">O5</div>
+      <h2 class="name">Hueco solo en el asta</h2>
+      <div class="scale">
+        <figure><svg width="150" height="150" viewBox="0 0 100 100"><g class="dl" stroke-width="6.6"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dli" stroke-width="2.4"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dl" stroke-width="6.6"><path d="M20 10V74"/></g><g class="dli" stroke-width="3.4"><path d="M20 10V74"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>150</figcaption></figure>
+        <figure><svg width="96" height="96" viewBox="0 0 100 100"><g class="dl" stroke-width="6.6"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dli" stroke-width="2.4"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dl" stroke-width="6.6"><path d="M20 10V74"/></g><g class="dli" stroke-width="3.4"><path d="M20 10V74"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>96</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 100 100"><g class="dl" stroke-width="9"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dli" stroke-width="4.6"><path d="M20 10V74"/></g><path class="tick" d="M56 74v16"/></svg><figcaption>32</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 100 100"><g class="dl" stroke-width="12"><use href="#mkAll"/></g></svg><figcaption>16</figcaption></figure>
+      </div>
+      <div class="grounds">
+        <div class="ground on-paper"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl" stroke-width="6.6"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dli" stroke-width="2.4"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dl" stroke-width="6.6"><path d="M20 10V74"/></g><g class="dli" stroke-width="3.4"><path d="M20 10V74"/></g><path class="tick" d="M56 74v16"/></svg></div>
+        <div class="ground on-ink"><svg width="58" height="58" viewBox="0 0 100 100"><g class="dl" stroke-width="6.6"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dli" stroke-width="2.4"><path d="M20 74H62"/><use href="#mkR"/></g><g class="dl" stroke-width="6.6"><path d="M20 10V74"/></g><g class="dli" stroke-width="3.4"><path d="M20 10V74"/></g><path class="tick" d="M56 74v16"/></svg></div>
+      </div>
+    </div>
+    <div>
+      <p class="arg"><strong>El hueco sobrevive donde importa.</strong> El asta de la L —que es lo que se pierde primero— conserva su doble línea más tiempo porque el hueco se agranda sólo ahí, y la R se vuelve un contorno más apretado. A 32 px ya funciona sin tocar el dibujo.</p>
+      <p class="cost">Cuesta consistencia: dos grosores de hueco distintos en la misma marca. Se nota cuando se compara al lado del original, no cuando se mira sola.</p>
+    </div>
+    <div><p class="verdict ok">16 px · llega a 32 con hueco; el 16 es sólido</p></div>
+  </div>
+
+  <div class="old">
+    <h2>Las de trazo a mano, para comparar</h2>
+    <p>Quedan acá como referencia: son las que exploramos antes de que el original ganara. Ninguna es el mismo logo.</p>
+    <div class="row">
+      <figure><svg width="76" height="76" viewBox="0 0 100 100"><g class="dl" stroke-width="6"><path d="M24.4 12.3C21.8 34.1 22.6 60.2 23.3 85.7L59.6 86.2"/><path d="M35.2 12.1C42.3 11.5 56.8 12.7 62.9 20.2C68.8 27.7 66.3 39.8 57.9 44.4C52.1 47.5 44.2 47.3 37.3 47.1"/><path d="M41.2 47.2C50.1 60.1 57.1 72.3 63.8 85.8"/></g></svg><figcaption>A1 · temblor</figcaption></figure>
+      <figure><svg width="76" height="76" viewBox="0 0 100 100"><path fill="none" stroke="#1a1a18" stroke-width="2.6" d="M24 12 22 86 60 86"/><path fill="#1a1a18" d="M38 12h14c10 0 16 6 16 15 0 8-5 13-11 15 7 2 10 7 12 14l4 12h-11l-3-11c-2-6-5-8-9-8v-8c5 0 7-2 7-7 0-4-2-7-7-7h-3v41h-9z"/></svg><figcaption>A3 · contorno + relleno</figcaption></figure>
+      <figure><svg width="76" height="76" viewBox="0 0 100 100"><path fill="#1a1a18" d="M20 10c3 0 5 1 5 4-1 22-1 51-1 74h34c3 0 4 2 4 6 0 2-1 4-4 4H20c-2 0-3-2-3-4 0-26 0-55 1-80 0-2 1-4 2-4z"/><path fill="#1a1a18" d="M36 10c14 0 24 1 29 8 5 8 2 17-6 22 8 4 11 10 13 18l4 12h-9l-4-12c-2-8-6-11-13-11v-7c7 0 10-3 10-9 0-6-4-9-11-9h-6v38h-7z"/></svg><figcaption>A5 · pluma</figcaption></figure>
+      <figure><svg width="76" height="76" viewBox="0 0 100 100"><path fill="#1a1a18" d="M20 8h13v71h30v13H20z"/><path fill="#1a1a18" d="M39 8h17c11.6 0 18 7.4 18 17.4 0 8.6-4.6 14-11.4 16 7.4 2.4 10.6 7.6 12.6 15.6l4 15h-14l-3.6-14.4c-1.8-7.2-4.6-9.6-10.4-9.6v-11c5.6 0 8.6-2.6 8.6-8.2 0-5.4-3-8.2-8.6-8.2H52v51.4h-13z"/></svg><figcaption>C · lomo compartido</figcaption></figure>
+    </div>
+  </div>
+
+  <footer>
+    La geometría de <code>#mkL</code> y <code>#mkR</code> es una reconstrucción fiel de la silueta del logo actual, no el archivo original: si elegís una variante, el siguiente paso es redibujarla desde el SVG real del diseñador.<br>
+    Todas usan los cuatro colores del sistema y ninguna depende de una fuente.
+  </footer>
+</div>
+</body>
+</html>

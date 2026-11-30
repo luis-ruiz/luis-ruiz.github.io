@@ -10,6 +10,8 @@
   --color-ink: #1a1a18;
   --color-slate: #64748b;
   --color-accent: #2b3a52;
+  /* acento de la marca: el punto y la línea del monograma */
+  --color-mark: #b3261e;
 
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;

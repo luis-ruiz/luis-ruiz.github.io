@@ -1,4 +1,7 @@
 export const es = {
+  intro: {
+    words: 'aprender · construir · enseñar',
+  },
   meta: {
     title: 'Luis Ruiz — Director de Desarrollo de Software & Entusiasta de TI',
     description:

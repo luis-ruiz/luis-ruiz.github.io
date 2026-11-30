@@ -1,4 +1,7 @@
 export const en = {
+  intro: {
+    words: 'learn · build · teach',
+  },
   meta: {
     title: 'Luis Ruiz — Software Development Manager & IT Enthusiast',
     description:
