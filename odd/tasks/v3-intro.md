@@ -24,13 +24,16 @@ S8. **Paleta intacta.** El rojo `#B3261E` es el acento de la marca; `#2B3A52` si
 
 | ID | Qué | Specs |
 |---|---|---|
-| E1 | Módulo de datos del trazo + SVG del logo en `src/assets` | S4 |
-| E2 | Componente de la entrada con la secuencia y el guard de sesión | S1, S2, S3, S5 |
-| E3 | Integración en el layout, cabecera con el logo nuevo, reduced-motion y sin-JS | S6, S7, S8 |
-| E4 | La palabra que rota en el titular | S2 |
+| E1 | Módulo de datos del trazo + SVG del logo en `src/assets` | S4 | ✅ `1208bb9` |
+| E2 | Componente de la entrada con la secuencia y el guard de sesión | S1, S2, S3, S5 | ✅ `1208bb9` |
+| E3 | Integración en el layout, cabecera con el logo nuevo, reduced-motion y sin-JS | S6, S7, S8 | ✅ `1208bb9` |
+| E4 | La palabra que rota en la frase del hero | S2 | ✅ `5936309` |
 
 ## Log
 
 L1 (pedido del dueño, verbatim): «ahora está perfecto, continua».
 
 L2 (decisiones acumuladas): rojo `#B3261E` para el acento y la paleta del sitio sin cambios (`#2B3A52` sigue siendo interacción); trazo escribiéndose con cambio al vector exacto en el último cuadro; el logo es el archivo trazado, no una reconstrucción geométrica.
+
+L3 (cierre): las cuatro tareas quedaron en `feat/v3-intro`. Verificado en navegador: la entrada corre en siete cuadros con el monograma escribiéndose y el acento rojo desde el primer píxel; la cabecera usa el SVG vectorial; la palabra del hero rota cada 1,8 s sin que el párrafo se reacomode (ancho reservado medido con la tipografía real: 83 px).
+El ancho se mide en runtime con `canvas.measureText`: una reserva fija de 9ch dejaba aire visible a los costados de la palabra, y sin reserva el párrafo saltaba de línea en cada cambio.
