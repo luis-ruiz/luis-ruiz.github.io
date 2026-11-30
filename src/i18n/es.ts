@@ -3,9 +3,9 @@ export const es = {
     words: 'aprender · construir · enseñar',
   },
   method: {
-    title: 'Cómo trabajo',
+    title: 'Cómo trabajo con agentes',
     intro:
-      'Un problema entra, se explora antes de tocarlo, las decisiones que no son mías vuelven a quien corresponde, se construye en unidades chicas y se entrega con evidencia. Nada de eso ocurre fuera de los límites y permisos que alguien definió antes.',
+      'Un problema entra. Los agentes exploran y construyen, pero cada paso ocurre dentro de límites y permisos definidos antes, y lo que no me corresponde decidir vuelve a quien corresponde. Se entrega con evidencia, no con opinión.',
     steps: [
       { title: 'Pedido', sub: 'qué hay que lograr' },
       { title: 'Explorar', sub: 'leer antes de tocar' },

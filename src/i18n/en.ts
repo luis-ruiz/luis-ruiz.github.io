@@ -3,9 +3,9 @@ export const en = {
     words: 'learn · build · teach',
   },
   method: {
-    title: 'How I work',
+    title: 'How I work with agents',
     intro:
-      'A problem arrives, the ground is read before anything is touched, the decisions that are not mine go back to whoever owns them, the work is built in small units, and it ships with evidence. None of that happens outside the limits and permissions someone set first.',
+      'A problem arrives. Agents explore and build, but every step runs inside limits and permissions set beforehand, and what is not mine to decide goes back to whoever owns it. It ships with evidence, not opinion.',
     steps: [
       { title: 'Request', sub: 'what must be achieved' },
       { title: 'Explore', sub: 'read before touching' },
